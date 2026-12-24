@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al-Ghafūr — Verses of Seeking &amp; Receiving Forgiveness</title>
+  <meta name="description" content="All 202 verses of the Holy Quran containing the root غ ف ر (istighfar &amp; forgiveness) in an aesthetic, serene single-page app with Light and Dark modes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f5ee;
+      --bg-subtle: #f1ece0;
+      --surface: #ffffff;
+      --surface-elevated: #fffdf9;
+      --text: #1b2a24;
+      --text-secondary: #4e635a;
+      --text-muted: #768880;
+      --accent: #0d5c46;
+      --accent-hover: #094534;
+      --accent-soft: #e6f2ed;
+      --gold: #a98126;
+      --gold-soft: #f9f1dc;
+      --border: #e4dcc8;
+      --border-strong: #d2c7ac;
+      --highlight-bg: #f7eed3;
+      --highlight-text: #0b4d3b;
+      --shadow-sm: 0 2px 10px rgba(20, 42, 34, 0.05);
+      --shadow-md: 0 8px 28px rgba(20, 42, 34, 0.08);
+      --shadow-lg: 0 18px 48px rgba(20, 42, 34, 0.14);
+      --hero-grad: linear-gradient(145deg, #0b4f3c 0%, #0f6b51 55%, #165e4d 100%);
+      --arabic-size: 1.72rem;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1411;
+      --bg-subtle: #101c18;
+      --surface: #13221d;
+      --surface-elevated: #172a24;
+      --text: #efeae0;
+      --text-secondary: #b1c4bc;
+      --text-muted: #7f968c;
+      --accent: #4ec69e;
+      --accent-hover: #6ad3b0;
+      --accent-soft: rgba(78, 198, 158, 0.13);
+      --gold: #d9b45e;
+      --gold-soft: rgba(217, 180, 94, 0.14);
+      --border: #223830;
+      --border-strong: #314e43;
+      --highlight-bg: rgba(217, 180, 94, 0.18);
+      --highlight-text: #f3d280;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 22px 56px rgba(0, 0, 0, 0.55);
+      --hero-grad: linear-gradient(145deg, #0a2a21 0%, #0f3d30 55%, #0c2f27 100%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background var(--transition), color var(--transition);
+      min-height: 100vh;
+    }
+
+    /* Top sticky bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .icon-btn svg { width: 15px; height: 15px; }
+
+    /* Hero header with subtle Islamic 8-point geometric pattern */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--hero-grad);
+      color: #f8f5ee;
+      padding: 3.1rem 1.25rem 3.4rem;
+      text-align: center;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f6e4b5' stroke-width='1.1'%3E%3Cpath d='M36 4l9 23 23 9-23 9-9 23-9-23-23-9 23-9z'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 72px 72px;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .bismillah {
+      font-family: 'Amiri Quran', 'Amiri', serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      color: #f4d993;
+      margin-bottom: 0.7rem;
+      line-height: 1.7;
+      direction: rtl;
+    }
+    .hero h1 {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-weight: 700;
+      margin: 0 0 0.55rem;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .hero p {
+      margin: 0 auto 1.4rem;
+      max-width: 620px;
+      font-size: 0.98rem;
+      color: rgba(248, 245, 238, 0.86);
+    }
+    .hero-stats {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+    .stat-pill {
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(244, 217, 147, 0.32);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #fff8e7;
+    }
+    .stat-pill strong { color: #f4d993; font-weight: 700; }
+
+    /* Main container */
+    .container {
+      max-width: 1200px;
+      margin: -1.6rem auto 4rem;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Featured reflection card */
+    .featured {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .featured::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--gold), var(--accent));
+    }
+    .featured-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .featured-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .featured-ar {
+      font-family: 'Amiri Quran', 'Amiri', serif;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      line-height: 2.1;
+      direction: rtl;
+      text-align: right;
+      color: var(--text);
+    }
+    .featured-en {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .featured-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Controls panel */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 0.65rem;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .search-row { grid-template-columns: 1fr 1fr; }
+      .search-box { grid-column: 1 / -1; }
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 0.85rem;
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.65rem 2.4rem 0.65rem 2.45rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: all var(--transition);
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .clear-btn {
+      position: absolute;
+      right: 0.6rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      display: none;
+      padding: 0.2rem 0.4rem;
+    }
+    .select-input {
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+    }
+    .select-input:focus { border-color: var(--accent); }
+
+    .font-controls {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+    .font-controls button {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 0.58rem 0.72rem;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+    .font-controls button:hover { background: var(--accent-soft); color: var(--accent); }
+    .font-controls button + button { border-left: 1px solid var(--border); }
+
+    /* Category pills */
+    .tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .tab-btn {
+      padding: 0.42rem 0.82rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all var(--transition);
+    }
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .tab-btn.active { color: #091511; }
+    .tab-count {
+      font-size: 0.72rem;
+      opacity: 0.8;
+      font-weight: 700;
+    }
+
+    /* Results bar */
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 0.9rem 0 1rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .toggles {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-label input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+
+    /* Verse grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(490px, 1fr));
+      gap: 1rem;
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem 1.1rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.95rem;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .ref-group {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .ayah-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    .surah-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .surah-ar {
+      font-family: 'Amiri', serif;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      direction: rtl;
+    }
+    .cat-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .arabic {
+      font-family: 'Amiri Quran', 'Amiri', serif;
+      font-size: var(--arabic-size);
+      line-height: 2.15;
+      direction: rtl;
+      text-align: right;
+      color: var(--text);
+      margin: 0.2rem 0;
+      word-spacing: 0.06em;
+    }
+    .arabic .hl {
+      background: var(--highlight-bg);
+      color: var(--highlight-text);
+      padding: 0.05rem 0.26rem;
+      border-radius: 6px;
+    }
+    .translation {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+      margin: 0;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border);
+    }
+    body.hide-en .translation { display: none; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.35rem;
+    }
+    .meta-mini {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .action-btn {
+      border: 1px solid transparent;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 0.34rem 0.55rem;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      text-decoration: none;
+      transition: all var(--transition);
+    }
+    .action-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--border);
+    }
+    .action-btn.fav-active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: color-mix(in srgb, var(--gold) 40%, transparent);
+    }
+    .action-btn svg { width: 14px; height: 14px; }
+
+    /* Empty state */
+    .empty {
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      grid-column: 1 / -1;
+    }
+    .empty-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.6rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Focus Reading Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(8, 18, 14, 0.65);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .modal-ar {
+      font-family: 'Amiri Quran', 'Amiri', serif;
+      font-size: clamp(1.7rem, 3.4vw, 2.55rem);
+      line-height: 2.25;
+      direction: rtl;
+      text-align: right;
+      color: var(--text);
+    }
+    .modal-ar .hl {
+      background: var(--highlight-bg);
+      color: var(--highlight-text);
+      padding: 0.08rem 0.3rem;
+      border-radius: 8px;
+    }
+    .modal-en {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      margin: 0;
+    }
+    .modal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 240ms ease;
+      z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 1.75rem 1.25rem 2.5rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2.5l2.6 6.4 6.9.6-5.2 4.5 1.6 6.7L12 17.1l-5.9 3.6 1.6-6.7-5.2-4.5 6.9-.6L12 2.5z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Al-Ghafūr &middot; الغَفُور</div>
+          <div class="brand-sub">Root <bdi dir="rtl">غ ف ر</bdi> &middot; 202 Verses of Forgiveness</div>
+        </div>
+      </a>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="randomBtn" title="Show a random verse in focus mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          <span>Reflect</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle light or dark theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+      <h1>Verses of Seeking &amp; Receiving Forgiveness</h1>
+      <p>Every verse in the Holy Quran containing the root <strong><bdi dir="rtl">غ ف ر</bdi> (ghafara)</strong> — gathered in one serene place for reading, reflection, and quick reference.</p>
+      <div class="hero-stats">
+        <span class="stat-pill"><strong>202</strong> Unique Verses</span>
+        <span class="stat-pill"><strong>234</strong> Occurrences of <bdi dir="rtl">غ ف ر</bdi></span>
+        <span class="stat-pill"><strong>85</strong> Curated Highlights</span>
+        <span class="stat-pill"><strong>60</strong> Word Forms</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="featured" aria-label="Featured reflection verse">
+      <div class="featured-top">
+        <div class="featured-label">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <span>Verse for Reflection</span>
+        </div>
+        <button class="action-btn" id="shuffleFeatured">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+          Another Verse
+        </button>
+      </div>
+      <div class="featured-ar" id="featuredAr"></div>
+      <p class="featured-en" id="featuredEn"></p>
+      <div class="featured-meta">
+        <span id="featuredRef"></span>
+        <div style="display:flex;gap:0.45rem;">
+          <button class="action-btn" id="featuredCopy">Copy</button>
+          <a class="action-btn" id="featuredLink" target="_blank" rel="noopener">Quran.com &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Search and filter verses">
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" id="searchInput" placeholder="Search Arabic, English, Surah, or verse (e.g. 39:53, استغفر, mercy)..." />
+          <button class="clear-btn" id="clearSearch" aria-label="Clear search">&times;</button>
+        </div>
+        <select id="surahFilter" class="select-input" aria-label="Filter by Surah">
+          <option value="all">All Surahs</option>
+        </select>
+        <select id="revFilter" class="select-input" aria-label="Filter by revelation period">
+          <option value="all">All Periods</option>
+          <option value="Meccan">Meccan</option>
+          <option value="Medinan">Medinan</option>
+        </select>
+        <div class="font-controls" aria-label="Arabic font size">
+          <button id="fontDown" title="Decrease Arabic font size">A&minus;</button>
+          <button id="fontUp" title="Increase Arabic font size">A+</button>
+        </div>
+      </div>
+      <div class="tabs" id="categoryTabs" role="tablist"></div>
+    </section>
+
+    <div class="results-bar">
+      <div id="resultsCount">Showing 202 verses</div>
+      <div class="toggles">
+        <label class="toggle-label"><input type="checkbox" id="toggleHighlight" checked /> Highlight root words</label>
+        <label class="toggle-label"><input type="checkbox" id="toggleTranslation" checked /> Show English translation</label>
+      </div>
+    </div>
+
+    <section class="grid" id="verseGrid" aria-live="polite"></section>
+  </main>
+
+  <div class="modal-backdrop" id="focusModal" role="dialog" aria-modal="true" aria-labelledby="modalRef">
+    <div class="modal">
+      <div class="card-header">
+        <div class="ref-group">
+          <span class="ayah-badge" id="modalRef"></span>
+          <span class="surah-label" id="modalSurah"></span>
+          <span class="cat-tag" id="modalCat"></span>
+        </div>
+        <button class="action-btn" id="closeModal" aria-label="Close focus view">Close &times;</button>
+      </div>
+      <div class="modal-ar" id="modalAr"></div>
+      <p class="modal-en" id="modalEn"></p>
+      <div class="modal-nav">
+        <div style="display:flex;gap:0.45rem;">
+          <button class="action-btn" id="prevVerse">&larr; Previous</button>
+          <button class="action-btn" id="nextVerse">Next &rarr;</button>
+        </div>
+        <div style="display:flex;gap:0.45rem;">
+          <button class="action-btn" id="modalFav">Save</button>
+          <button class="action-btn" id="modalCopy">Copy</button>
+          <a class="action-btn" id="modalLink" target="_blank" rel="noopener">Quran.com &nearr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <footer>
+    Text: Uthmani Script &amp; Saheeh International Translation &middot; Reference: <a href="https://quran.com/ar" target="_blank" rel="noopener">Quran.com</a>
+    &middot; Root <strong><bdi dir="rtl">غ ف ر</bdi></strong> Complete Concordance (202 Verses)
+  </footer>
+
+  <script>
+    const VERSES = [{"k": "2:58", "s": 2, "a": 58, "sa": "سُورَةُ البَقَرَةِ", "se": "Al-Baqara", "st": "The Cow", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["نغفر"], "ar": "وَإِذْ قُلْنَا ٱدْخُلُوا۟ هَٰذِهِ ٱلْقَرْيَةَ فَكُلُوا۟ مِنْهَا حَيْثُ شِئْتُمْ رَغَدًۭا وَٱدْخُلُوا۟ ٱلْبَابَ سُجَّدًۭا وَقُولُوا۟ حِطَّةٌۭ نَّغْفِرْ لَكُمْ خَطَٰيَٰكُمْ ۚ وَسَنَزِيدُ ٱلْمُحْسِنِينَ", "si": "وإذ قلنا ادخلوا هذه القرية فكلوا منها حيث شئتم رغدا وادخلوا الباب سجدا وقولوا حطة نغفر لكم خطاياكم ۚ وسنزيد المحسنين", "en": "And [recall] when We said, \"Enter this city and eat from it wherever you will in [ease and] abundance, and enter the gate bowing humbly and say, 'Relieve us of our burdens.' We will [then] forgive your sins for you, and We will increase the doers of good [in goodness and reward].\"", "u": "https://quran.com/ar/2/58"}, {"k": "2:173", "s": 2, "a": 173, "sa": "سُورَةُ البَقَرَةِ", "se": "Al-Baqara", "st": "The Cow", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "إِنَّمَا حَرَّمَ عَلَيْكُمُ ٱلْمَيْتَةَ وَٱلدَّمَ وَلَحْمَ ٱلْخِنزِيرِ وَمَآ أُهِلَّ بِهِۦ لِغَيْرِ ٱللَّهِ ۖ فَمَنِ ٱضْطُرَّ غَيْرَ بَاغٍۢ وَلَا عَادٍۢ فَلَآ إِثْمَ عَلَيْهِ ۚ إِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌ", "si": "إنما حرم عليكم الميتة والدم ولحم الخنزير وما أهل به لغير الله ۖ فمن اضطر غير باغ ولا عاد فلا إثم عليه ۚ إن الله غفور رحيم", "en": "He has only forbidden to you dead animals, blood, the flesh of swine, and that which has been dedicated to other than Allah. But whoever is forced [by necessity], neither desiring [it] nor transgressing [its limit], there is no sin upon him. Indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/2/173"}, {"k": "2:175", "s": 2, "a": 175, "sa": "سُورَةُ البَقَرَةِ", "se": "Al-Baqara", "st": "The Cow", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": false, "mw": ["بالمغفرة"], "ar": "أُو۟لَٰٓئِكَ ٱلَّذِينَ ٱشْتَرَوُا۟ ٱلضَّلَٰلَةَ بِٱلْهُدَىٰ وَٱلْعَذَابَ بِٱلْمَغْفِرَةِ ۚ فَمَآ أَصْبَرَهُمْ عَلَى ٱلنَّارِ", "si": "أولئك الذين اشتروا الضلالة بالهدى والعذاب بالمغفرة ۚ فما أصبرهم على النار", "en": "Those are the ones who have exchanged guidance for error and forgiveness for punishment. How patient they are in pursuit of the Fire!", "u": "https://quran.com/ar/2/175"}, {"k": "2:182", "s": 2, "a": 182, "sa": "سُورَةُ البَقَرَةِ", "se": "Al-Baqara", "st": "The Cow", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "فَمَنْ خَافَ مِن مُّوصٍۢ جَنَفًا أَوْ إِثْمًۭا فَأَصْلَحَ بَيْنَهُمْ فَلَآ إِثْمَ عَلَيْهِ ۚ إِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ", "si": "فمن خاف من موص جنفا أو إثما فأصلح بينهم فلا إثم عليه ۚ إن الله غفور رحيم", "en": "But if one fears from the bequeather [some] error or sin and corrects that which is between them, there is no sin upon him. Indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/2/182"}, {"k": "2:192", "s": 2, "a": 192, "sa": "سُورَةُ البَقَرَةِ", "se": "Al-Baqara", "st": "The Cow", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "فَإِنِ ٱنتَهَوْا۟ فَإِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ", "si": "فإن انتهوا فإن الله غفور رحيم", "en": "And if they cease, then indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/2/192"}, {"k": "2:199", "s": 2, "a": 199, "sa": "سُورَةُ البَقَرَةِ", "se": "Al-Baqara", "st": "The Cow", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["واستغفروا", "غفور"], "ar": "ثُمَّ أَفِيضُوا۟ مِنْ حَيْثُ أَفَاضَ ٱلنَّاسُ وَٱسْتَغْفِرُوا۟ ٱللَّهَ ۚ إِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ", "si": "ثم أفيضوا من حيث أفاض الناس واستغفروا الله ۚ إن الله غفور رحيم", "en": "Then depart from the place from where [all] the people depart and ask forgiveness of Allah. Indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/2/199"}, {"k": "2:218", "s": 2, "a": 218, "sa": "سُورَةُ البَقَرَةِ", "se": "Al-Baqara", "st": "The Cow", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَٱلَّذِينَ هَاجَرُوا۟ وَجَٰهَدُوا۟ فِى سَبِيلِ ٱللَّهِ أُو۟لَٰٓئِكَ يَرْجُونَ رَحْمَتَ ٱللَّهِ ۚ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ", "si": "إن الذين آمنوا والذين هاجروا وجاهدوا في سبيل الله أولئك يرجون رحمت الله ۚ والله غفور رحيم", "en": "Indeed, those who have believed and those who have emigrated and fought in the cause of Allah - those expect the mercy of Allah. And Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/2/218"}, {"k": "2:221", "s": 2, "a": 221, "sa": "سُورَةُ البَقَرَةِ", "se": "Al-Baqara", "st": "The Cow", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": false, "mw": ["والمغفرة"], "ar": "وَلَا تَنكِحُوا۟ ٱلْمُشْرِكَٰتِ حَتَّىٰ يُؤْمِنَّ ۚ وَلَأَمَةٌۭ مُّؤْمِنَةٌ خَيْرٌۭ مِّن مُّشْرِكَةٍۢ وَلَوْ أَعْجَبَتْكُمْ ۗ وَلَا تُنكِحُوا۟ ٱلْمُشْرِكِينَ حَتَّىٰ يُؤْمِنُوا۟ ۚ وَلَعَبْدٌۭ مُّؤْمِنٌ خَيْرٌۭ مِّن مُّشْرِكٍۢ وَلَوْ أَعْجَبَكُمْ ۗ أُو۟لَٰٓئِكَ يَدْعُونَ إِلَى ٱلنَّارِ ۖ وَٱللَّهُ يَدْعُوٓا۟ إِلَى ٱلْجَنَّةِ وَٱلْمَغْفِرَةِ بِإِذْنِهِۦ ۖ وَيُبَيِّنُ ءَايَٰتِهِۦ لِلنَّاسِ لَعَلَّهُمْ يَتَذَكَّرُونَ", "si": "ولا تنكحوا المشركات حتى يؤمن ۚ ولأمة مؤمنة خير من مشركة ولو أعجبتكم ۗ ولا تنكحوا المشركين حتى يؤمنوا ۚ ولعبد مؤمن خير من مشرك ولو أعجبكم ۗ أولئك يدعون إلى النار ۖ والله يدعو إلى الجنة والمغفرة بإذنه ۖ ويبين آياته للناس لعلهم يتذكرون", "en": "And do not marry polytheistic women until they believe. And a believing slave woman is better than a polytheist, even though she might please you. And do not marry polytheistic men [to your women] until they believe. And a believing slave is better than a polytheist, even though he might please you. Those invite [you] to the Fire, but Allah invites to Paradise and to forgiveness, by His permission. And He makes clear His verses to the people that perhaps they may remember.", "u": "https://quran.com/ar/2/221"}, {"k": "2:225", "s": 2, "a": 225, "sa": "سُورَةُ البَقَرَةِ", "se": "Al-Baqara", "st": "The Cow", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "لَّا يُؤَاخِذُكُمُ ٱللَّهُ بِٱللَّغْوِ فِىٓ أَيْمَٰنِكُمْ وَلَٰكِن يُؤَاخِذُكُم بِمَا كَسَبَتْ قُلُوبُكُمْ ۗ وَٱللَّهُ غَفُورٌ حَلِيمٌۭ", "si": "لا يؤاخذكم الله باللغو في أيمانكم ولكن يؤاخذكم بما كسبت قلوبكم ۗ والله غفور حليم", "en": "Allah does not impose blame upon you for what is unintentional in your oaths, but He imposes blame upon you for what your hearts have earned. And Allah is Forgiving and Forbearing.", "u": "https://quran.com/ar/2/225"}, {"k": "2:226", "s": 2, "a": 226, "sa": "سُورَةُ البَقَرَةِ", "se": "Al-Baqara", "st": "The Cow", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "لِّلَّذِينَ يُؤْلُونَ مِن نِّسَآئِهِمْ تَرَبُّصُ أَرْبَعَةِ أَشْهُرٍۢ ۖ فَإِن فَآءُو فَإِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ", "si": "للذين يؤلون من نسائهم تربص أربعة أشهر ۖ فإن فاءوا فإن الله غفور رحيم", "en": "For those who swear not to have sexual relations with their wives is a waiting time of four months, but if they return [to normal relations] - then indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/2/226"}, {"k": "2:235", "s": 2, "a": 235, "sa": "سُورَةُ البَقَرَةِ", "se": "Al-Baqara", "st": "The Cow", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "وَلَا جُنَاحَ عَلَيْكُمْ فِيمَا عَرَّضْتُم بِهِۦ مِنْ خِطْبَةِ ٱلنِّسَآءِ أَوْ أَكْنَنتُمْ فِىٓ أَنفُسِكُمْ ۚ عَلِمَ ٱللَّهُ أَنَّكُمْ سَتَذْكُرُونَهُنَّ وَلَٰكِن لَّا تُوَاعِدُوهُنَّ سِرًّا إِلَّآ أَن تَقُولُوا۟ قَوْلًۭا مَّعْرُوفًۭا ۚ وَلَا تَعْزِمُوا۟ عُقْدَةَ ٱلنِّكَاحِ حَتَّىٰ يَبْلُغَ ٱلْكِتَٰبُ أَجَلَهُۥ ۚ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ يَعْلَمُ مَا فِىٓ أَنفُسِكُمْ فَٱحْذَرُوهُ ۚ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ غَفُورٌ حَلِيمٌۭ", "si": "ولا جناح عليكم فيما عرضتم به من خطبة النساء أو أكننتم في أنفسكم ۚ علم الله أنكم ستذكرونهن ولكن لا تواعدوهن سرا إلا أن تقولوا قولا معروفا ۚ ولا تعزموا عقدة النكاح حتى يبلغ الكتاب أجله ۚ واعلموا أن الله يعلم ما في أنفسكم فاحذروه ۚ واعلموا أن الله غفور حليم", "en": "There is no blame upon you for that to which you [indirectly] allude concerning a proposal to women or for what you conceal within yourselves. Allah knows that you will have them in mind. But do not promise them secretly except for saying a proper saying. And do not determine to undertake a marriage contract until the decreed period reaches its end. And know that Allah knows what is within yourselves, so beware of Him. And know that Allah is Forgiving and Forbearing.", "u": "https://quran.com/ar/2/235"}, {"k": "2:263", "s": 2, "a": 263, "sa": "سُورَةُ البَقَرَةِ", "se": "Al-Baqara", "st": "The Cow", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": false, "mw": ["ومغفرة"], "ar": "۞ قَوْلٌۭ مَّعْرُوفٌۭ وَمَغْفِرَةٌ خَيْرٌۭ مِّن صَدَقَةٍۢ يَتْبَعُهَآ أَذًۭى ۗ وَٱللَّهُ غَنِىٌّ حَلِيمٌۭ", "si": "۞ قول معروف ومغفرة خير من صدقة يتبعها أذى ۗ والله غني حليم", "en": "Kind speech and forgiveness are better than charity followed by injury. And Allah is Free of need and Forbearing.", "u": "https://quran.com/ar/2/263"}, {"k": "2:268", "s": 2, "a": 268, "sa": "سُورَةُ البَقَرَةِ", "se": "Al-Baqara", "st": "The Cow", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": true, "mw": ["مغفرة"], "ar": "ٱلشَّيْطَٰنُ يَعِدُكُمُ ٱلْفَقْرَ وَيَأْمُرُكُم بِٱلْفَحْشَآءِ ۖ وَٱللَّهُ يَعِدُكُم مَّغْفِرَةًۭ مِّنْهُ وَفَضْلًۭا ۗ وَٱللَّهُ وَٰسِعٌ عَلِيمٌۭ", "si": "الشيطان يعدكم الفقر ويأمركم بالفحشاء ۖ والله يعدكم مغفرة منه وفضلا ۗ والله واسع عليم", "en": "Satan threatens you with poverty and orders you to immorality, while Allah promises you forgiveness from Him and bounty. And Allah is all-Encompassing and Knowing.", "u": "https://quran.com/ar/2/268"}, {"k": "2:284", "s": 2, "a": 284, "sa": "سُورَةُ البَقَرَةِ", "se": "Al-Baqara", "st": "The Cow", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": true, "mw": ["فيغفر"], "ar": "لِّلَّهِ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ وَإِن تُبْدُوا۟ مَا فِىٓ أَنفُسِكُمْ أَوْ تُخْفُوهُ يُحَاسِبْكُم بِهِ ٱللَّهُ ۖ فَيَغْفِرُ لِمَن يَشَآءُ وَيُعَذِّبُ مَن يَشَآءُ ۗ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ", "si": "لله ما في السماوات وما في الأرض ۗ وإن تبدوا ما في أنفسكم أو تخفوه يحاسبكم به الله ۖ فيغفر لمن يشاء ويعذب من يشاء ۗ والله على كل شيء قدير", "en": "To Allah belongs whatever is in the heavens and whatever is in the earth. Whether you show what is within yourselves or conceal it, Allah will bring you to account for it. Then He will forgive whom He wills and punish whom He wills, and Allah is over all things competent.", "u": "https://quran.com/ar/2/284"}, {"k": "2:285", "s": 2, "a": 285, "sa": "سُورَةُ البَقَرَةِ", "se": "Al-Baqara", "st": "The Cow", "r": "Medinan", "c": "Ghufranaka (Dua)", "cu": true, "mw": ["غفرانك"], "ar": "ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيْهِ مِن رَّبِّهِۦ وَٱلْمُؤْمِنُونَ ۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيْنَ أَحَدٍۢ مِّن رُّسُلِهِۦ ۚ وَقَالُوا۟ سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ", "si": "آمن الرسول بما أنزل إليه من ربه والمؤمنون ۚ كل آمن بالله وملائكته وكتبه ورسله لا نفرق بين أحد من رسله ۚ وقالوا سمعنا وأطعنا ۖ غفرانك ربنا وإليك المصير", "en": "The Messenger has believed in what was revealed to him from his Lord, and [so have] the believers. All of them have believed in Allah and His angels and His books and His messengers, [saying], \"We make no distinction between any of His messengers.\" And they say, \"We hear and we obey. [We seek] Your forgiveness, our Lord, and to You is the [final] destination.\"", "u": "https://quran.com/ar/2/285"}, {"k": "2:286", "s": 2, "a": 286, "sa": "سُورَةُ البَقَرَةِ", "se": "Al-Baqara", "st": "The Cow", "r": "Medinan", "c": "Ighfir (Imperative)", "cu": true, "mw": ["واغفر"], "ar": "لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًۭا كَمَا حَمَلْتَهُۥ عَلَى ٱلَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِۦ ۖ وَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ ۚ أَنتَ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَٰفِرِينَ", "si": "لا يكلف الله نفسا إلا وسعها ۚ لها ما كسبت وعليها ما اكتسبت ۗ ربنا لا تؤاخذنا إن نسينا أو أخطأنا ۚ ربنا ولا تحمل علينا إصرا كما حملته على الذين من قبلنا ۚ ربنا ولا تحملنا ما لا طاقة لنا به ۖ واعف عنا واغفر لنا وارحمنا ۚ أنت مولانا فانصرنا على القوم الكافرين", "en": "Allah does not charge a soul except [with that within] its capacity. It will have [the consequence of] what [good] it has gained, and it will bear [the consequence of] what [evil] it has earned. \"Our Lord, do not impose blame upon us if we have forgotten or erred. Our Lord, and lay not upon us a burden like that which You laid upon those before us. Our Lord, and burden us not with that which we have no ability to bear. And pardon us; and forgive us; and have mercy upon us. You are our protector, so give us victory over the disbelieving people.\"", "u": "https://quran.com/ar/2/286"}, {"k": "3:16", "s": 3, "a": 16, "sa": "سُورَةُ آلِ عِمۡرَانَ", "se": "Aal-i-Imraan", "st": "The Family of Imraan", "r": "Medinan", "c": "Ighfir (Imperative)", "cu": true, "mw": ["فاغفر"], "ar": "ٱلَّذِينَ يَقُولُونَ رَبَّنَآ إِنَّنَآ ءَامَنَّا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ ٱلنَّارِ", "si": "الذين يقولون ربنا إننا آمنا فاغفر لنا ذنوبنا وقنا عذاب النار", "en": "Those who say, \"Our Lord, indeed we have believed, so forgive us our sins and protect us from the punishment of the Fire,\"", "u": "https://quran.com/ar/3/16"}, {"k": "3:17", "s": 3, "a": 17, "sa": "سُورَةُ آلِ عِمۡرَانَ", "se": "Aal-i-Imraan", "st": "The Family of Imraan", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["والمستغفرين"], "ar": "ٱلصَّٰبِرِينَ وَٱلصَّٰدِقِينَ وَٱلْقَٰنِتِينَ وَٱلْمُنفِقِينَ وَٱلْمُسْتَغْفِرِينَ بِٱلْأَسْحَارِ", "si": "الصابرين والصادقين والقانتين والمنفقين والمستغفرين بالأسحار", "en": "The patient, the true, the obedient, those who spend [in the way of Allah], and those who seek forgiveness before dawn.", "u": "https://quran.com/ar/3/17"}, {"k": "3:31", "s": 3, "a": 31, "sa": "سُورَةُ آلِ عِمۡرَانَ", "se": "Aal-i-Imraan", "st": "The Family of Imraan", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["ويغفر", "غفور"], "ar": "قُلْ إِن كُنتُمْ تُحِبُّونَ ٱللَّهَ فَٱتَّبِعُونِى يُحْبِبْكُمُ ٱللَّهُ وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ ۗ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ", "si": "قل إن كنتم تحبون الله فاتبعوني يحببكم الله ويغفر لكم ذنوبكم ۗ والله غفور رحيم", "en": "Say, [O Muhammad], \"If you should love Allah, then follow me, [so] Allah will love you and forgive you your sins. And Allah is Forgiving and Merciful.\"", "u": "https://quran.com/ar/3/31"}, {"k": "3:89", "s": 3, "a": 89, "sa": "سُورَةُ آلِ عِمۡرَانَ", "se": "Aal-i-Imraan", "st": "The Family of Imraan", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "إِلَّا ٱلَّذِينَ تَابُوا۟ مِنۢ بَعْدِ ذَٰلِكَ وَأَصْلَحُوا۟ فَإِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌ", "si": "إلا الذين تابوا من بعد ذلك وأصلحوا فإن الله غفور رحيم", "en": "Except for those who repent after that and correct themselves. For indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/3/89"}, {"k": "3:129", "s": 3, "a": 129, "sa": "سُورَةُ آلِ عِمۡرَانَ", "se": "Aal-i-Imraan", "st": "The Family of Imraan", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["يغفر", "غفور"], "ar": "وَلِلَّهِ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۚ يَغْفِرُ لِمَن يَشَآءُ وَيُعَذِّبُ مَن يَشَآءُ ۚ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ", "si": "ولله ما في السماوات وما في الأرض ۚ يغفر لمن يشاء ويعذب من يشاء ۚ والله غفور رحيم", "en": "And to Allah belongs whatever is in the heavens and whatever is on the earth. He forgives whom He wills and punishes whom He wills. And Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/3/129"}, {"k": "3:133", "s": 3, "a": 133, "sa": "سُورَةُ آلِ عِمۡرَانَ", "se": "Aal-i-Imraan", "st": "The Family of Imraan", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": false, "mw": ["مغفرة"], "ar": "۞ وَسَارِعُوٓا۟ إِلَىٰ مَغْفِرَةٍۢ مِّن رَّبِّكُمْ وَجَنَّةٍ عَرْضُهَا ٱلسَّمَٰوَٰتُ وَٱلْأَرْضُ أُعِدَّتْ لِلْمُتَّقِينَ", "si": "۞ وسارعوا إلى مغفرة من ربكم وجنة عرضها السماوات والأرض أعدت للمتقين", "en": "And hasten to forgiveness from your Lord and a garden as wide as the heavens and earth, prepared for the righteous", "u": "https://quran.com/ar/3/133"}, {"k": "3:135", "s": 3, "a": 135, "sa": "سُورَةُ آلِ عِمۡرَانَ", "se": "Aal-i-Imraan", "st": "The Family of Imraan", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["فاستغفروا", "يغفر"], "ar": "وَٱلَّذِينَ إِذَا فَعَلُوا۟ فَٰحِشَةً أَوْ ظَلَمُوٓا۟ أَنفُسَهُمْ ذَكَرُوا۟ ٱللَّهَ فَٱسْتَغْفَرُوا۟ لِذُنُوبِهِمْ وَمَن يَغْفِرُ ٱلذُّنُوبَ إِلَّا ٱللَّهُ وَلَمْ يُصِرُّوا۟ عَلَىٰ مَا فَعَلُوا۟ وَهُمْ يَعْلَمُونَ", "si": "والذين إذا فعلوا فاحشة أو ظلموا أنفسهم ذكروا الله فاستغفروا لذنوبهم ومن يغفر الذنوب إلا الله ولم يصروا على ما فعلوا وهم يعلمون", "en": "And those who, when they commit an immorality or wrong themselves [by transgression], remember Allah and seek forgiveness for their sins - and who can forgive sins except Allah? - and [who] do not persist in what they have done while they know.", "u": "https://quran.com/ar/3/135"}, {"k": "3:136", "s": 3, "a": 136, "sa": "سُورَةُ آلِ عِمۡرَانَ", "se": "Aal-i-Imraan", "st": "The Family of Imraan", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": false, "mw": ["مغفرة"], "ar": "أُو۟لَٰٓئِكَ جَزَآؤُهُم مَّغْفِرَةٌۭ مِّن رَّبِّهِمْ وَجَنَّٰتٌۭ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَا ۚ وَنِعْمَ أَجْرُ ٱلْعَٰمِلِينَ", "si": "أولئك جزاؤهم مغفرة من ربهم وجنات تجري من تحتها الأنهار خالدين فيها ۚ ونعم أجر العاملين", "en": "Those - their reward is forgiveness from their Lord and gardens beneath which rivers flow [in Paradise], wherein they will abide eternally; and excellent is the reward of the [righteous] workers.", "u": "https://quran.com/ar/3/136"}, {"k": "3:147", "s": 3, "a": 147, "sa": "سُورَةُ آلِ عِمۡرَانَ", "se": "Aal-i-Imraan", "st": "The Family of Imraan", "r": "Medinan", "c": "Ighfir (Imperative)", "cu": true, "mw": ["اغفر"], "ar": "وَمَا كَانَ قَوْلَهُمْ إِلَّآ أَن قَالُوا۟ رَبَّنَا ٱغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِىٓ أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا وَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَٰفِرِينَ", "si": "وما كان قولهم إلا أن قالوا ربنا اغفر لنا ذنوبنا وإسرافنا في أمرنا وثبت أقدامنا وانصرنا على القوم الكافرين", "en": "And their words were not but that they said, \"Our Lord, forgive us our sins and the excess [committed] in our affairs and plant firmly our feet and give us victory over the disbelieving people.\"", "u": "https://quran.com/ar/3/147"}, {"k": "3:155", "s": 3, "a": 155, "sa": "سُورَةُ آلِ عِمۡرَانَ", "se": "Aal-i-Imraan", "st": "The Family of Imraan", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "إِنَّ ٱلَّذِينَ تَوَلَّوْا۟ مِنكُمْ يَوْمَ ٱلْتَقَى ٱلْجَمْعَانِ إِنَّمَا ٱسْتَزَلَّهُمُ ٱلشَّيْطَٰنُ بِبَعْضِ مَا كَسَبُوا۟ ۖ وَلَقَدْ عَفَا ٱللَّهُ عَنْهُمْ ۗ إِنَّ ٱللَّهَ غَفُورٌ حَلِيمٌۭ", "si": "إن الذين تولوا منكم يوم التقى الجمعان إنما استزلهم الشيطان ببعض ما كسبوا ۖ ولقد عفا الله عنهم ۗ إن الله غفور حليم", "en": "Indeed, those of you who turned back on the day the two armies met, it was Satan who caused them to slip because of some [blame] they had earned. But Allah has already forgiven them. Indeed, Allah is Forgiving and Forbearing.", "u": "https://quran.com/ar/3/155"}, {"k": "3:157", "s": 3, "a": 157, "sa": "سُورَةُ آلِ عِمۡرَانَ", "se": "Aal-i-Imraan", "st": "The Family of Imraan", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": false, "mw": ["لمغفرة"], "ar": "وَلَئِن قُتِلْتُمْ فِى سَبِيلِ ٱللَّهِ أَوْ مُتُّمْ لَمَغْفِرَةٌۭ مِّنَ ٱللَّهِ وَرَحْمَةٌ خَيْرٌۭ مِّمَّا يَجْمَعُونَ", "si": "ولئن قتلتم في سبيل الله أو متم لمغفرة من الله ورحمة خير مما يجمعون", "en": "And if you are killed in the cause of Allah or die - then forgiveness from Allah and mercy are better than whatever they accumulate [in this world].", "u": "https://quran.com/ar/3/157"}, {"k": "3:159", "s": 3, "a": 159, "sa": "سُورَةُ آلِ عِمۡرَانَ", "se": "Aal-i-Imraan", "st": "The Family of Imraan", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["واستغفر"], "ar": "فَبِمَا رَحْمَةٍۢ مِّنَ ٱللَّهِ لِنتَ لَهُمْ ۖ وَلَوْ كُنتَ فَظًّا غَلِيظَ ٱلْقَلْبِ لَٱنفَضُّوا۟ مِنْ حَوْلِكَ ۖ فَٱعْفُ عَنْهُمْ وَٱسْتَغْفِرْ لَهُمْ وَشَاوِرْهُمْ فِى ٱلْأَمْرِ ۖ فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى ٱللَّهِ ۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُتَوَكِّلِينَ", "si": "فبما رحمة من الله لنت لهم ۖ ولو كنت فظا غليظ القلب لانفضوا من حولك ۖ فاعف عنهم واستغفر لهم وشاورهم في الأمر ۖ فإذا عزمت فتوكل على الله ۚ إن الله يحب المتوكلين", "en": "So by mercy from Allah, [O Muhammad], you were lenient with them. And if you had been rude [in speech] and harsh in heart, they would have disbanded from about you. So pardon them and ask forgiveness for them and consult them in the matter. And when you have decided, then rely upon Allah. Indeed, Allah loves those who rely [upon Him].", "u": "https://quran.com/ar/3/159"}, {"k": "3:193", "s": 3, "a": 193, "sa": "سُورَةُ آلِ عِمۡرَانَ", "se": "Aal-i-Imraan", "st": "The Family of Imraan", "r": "Medinan", "c": "Ighfir (Imperative)", "cu": true, "mw": ["فاغفر"], "ar": "رَّبَّنَآ إِنَّنَا سَمِعْنَا مُنَادِيًۭا يُنَادِى لِلْإِيمَٰنِ أَنْ ءَامِنُوا۟ بِرَبِّكُمْ فَـَٔامَنَّا ۚ رَبَّنَا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّـَٔاتِنَا وَتَوَفَّنَا مَعَ ٱلْأَبْرَارِ", "si": "ربنا إننا سمعنا مناديا ينادي للإيمان أن آمنوا بربكم فآمنا ۚ ربنا فاغفر لنا ذنوبنا وكفر عنا سيئاتنا وتوفنا مع الأبرار", "en": "Our Lord, indeed we have heard a caller calling to faith, [saying], 'Believe in your Lord,' and we have believed. Our Lord, so forgive us our sins and remove from us our misdeeds and cause us to die with the righteous.", "u": "https://quran.com/ar/3/193"}, {"k": "4:23", "s": 4, "a": 23, "sa": "سُورَةُ النِّسَاءِ", "se": "An-Nisaa", "st": "The Women", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفورا"], "ar": "حُرِّمَتْ عَلَيْكُمْ أُمَّهَٰتُكُمْ وَبَنَاتُكُمْ وَأَخَوَٰتُكُمْ وَعَمَّٰتُكُمْ وَخَٰلَٰتُكُمْ وَبَنَاتُ ٱلْأَخِ وَبَنَاتُ ٱلْأُخْتِ وَأُمَّهَٰتُكُمُ ٱلَّٰتِىٓ أَرْضَعْنَكُمْ وَأَخَوَٰتُكُم مِّنَ ٱلرَّضَٰعَةِ وَأُمَّهَٰتُ نِسَآئِكُمْ وَرَبَٰٓئِبُكُمُ ٱلَّٰتِى فِى حُجُورِكُم مِّن نِّسَآئِكُمُ ٱلَّٰتِى دَخَلْتُم بِهِنَّ فَإِن لَّمْ تَكُونُوا۟ دَخَلْتُم بِهِنَّ فَلَا جُنَاحَ عَلَيْكُمْ وَحَلَٰٓئِلُ أَبْنَآئِكُمُ ٱلَّذِينَ مِنْ أَصْلَٰبِكُمْ وَأَن تَجْمَعُوا۟ بَيْنَ ٱلْأُخْتَيْنِ إِلَّا مَا قَدْ سَلَفَ ۗ إِنَّ ٱللَّهَ كَانَ غَفُورًۭا رَّحِيمًۭا", "si": "حرمت عليكم أمهاتكم وبناتكم وأخواتكم وعماتكم وخالاتكم وبنات الأخ وبنات الأخت وأمهاتكم اللاتي أرضعنكم وأخواتكم من الرضاعة وأمهات نسائكم وربائبكم اللاتي في حجوركم من نسائكم اللاتي دخلتم بهن فإن لم تكونوا دخلتم بهن فلا جناح عليكم وحلائل أبنائكم الذين من أصلابكم وأن تجمعوا بين الأختين إلا ما قد سلف ۗ إن الله كان غفورا رحيما", "en": "Prohibited to you [for marriage] are your mothers, your daughters, your sisters, your father's sisters, your mother's sisters, your brother's daughters, your sister's daughters, your [milk] mothers who nursed you, your sisters through nursing, your wives' mothers, and your step-daughters under your guardianship [born] of your wives unto whom you have gone in. But if you have not gone in unto them, there is no sin upon you. And [also prohibited are] the wives of your sons who are from your [own] loins, and that you take [in marriage] two sisters simultaneously, except for what has already occurred. Indeed, Allah is ever Forgiving and Merciful.", "u": "https://quran.com/ar/4/23"}, {"k": "4:25", "s": 4, "a": 25, "sa": "سُورَةُ النِّسَاءِ", "se": "An-Nisaa", "st": "The Women", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "وَمَن لَّمْ يَسْتَطِعْ مِنكُمْ طَوْلًا أَن يَنكِحَ ٱلْمُحْصَنَٰتِ ٱلْمُؤْمِنَٰتِ فَمِن مَّا مَلَكَتْ أَيْمَٰنُكُم مِّن فَتَيَٰتِكُمُ ٱلْمُؤْمِنَٰتِ ۚ وَٱللَّهُ أَعْلَمُ بِإِيمَٰنِكُم ۚ بَعْضُكُم مِّنۢ بَعْضٍۢ ۚ فَٱنكِحُوهُنَّ بِإِذْنِ أَهْلِهِنَّ وَءَاتُوهُنَّ أُجُورَهُنَّ بِٱلْمَعْرُوفِ مُحْصَنَٰتٍ غَيْرَ مُسَٰفِحَٰتٍۢ وَلَا مُتَّخِذَٰتِ أَخْدَانٍۢ ۚ فَإِذَآ أُحْصِنَّ فَإِنْ أَتَيْنَ بِفَٰحِشَةٍۢ فَعَلَيْهِنَّ نِصْفُ مَا عَلَى ٱلْمُحْصَنَٰتِ مِنَ ٱلْعَذَابِ ۚ ذَٰلِكَ لِمَنْ خَشِىَ ٱلْعَنَتَ مِنكُمْ ۚ وَأَن تَصْبِرُوا۟ خَيْرٌۭ لَّكُمْ ۗ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ", "si": "ومن لم يستطع منكم طولا أن ينكح المحصنات المؤمنات فمن ما ملكت أيمانكم من فتياتكم المؤمنات ۚ والله أعلم بإيمانكم ۚ بعضكم من بعض ۚ فانكحوهن بإذن أهلهن وآتوهن أجورهن بالمعروف محصنات غير مسافحات ولا متخذات أخدان ۚ فإذا أحصن فإن أتين بفاحشة فعليهن نصف ما على المحصنات من العذاب ۚ ذلك لمن خشي العنت منكم ۚ وأن تصبروا خير لكم ۗ والله غفور رحيم", "en": "And whoever among you cannot [find] the means to marry free, believing women, then [he may marry] from those whom your right hands possess of believing slave girls. And Allah is most knowing about your faith. You [believers] are of one another. So marry them with the permission of their people and give them their due compensation according to what is acceptable. [They should be] chaste, neither [of] those who commit unlawful intercourse randomly nor those who take [secret] lovers. But once they are sheltered in marriage, if they should commit adultery, then for them is half the punishment for free [unmarried] women. This [allowance] is for him among you who fears sin, but to be patient is better for you. And Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/4/25"}, {"k": "4:43", "s": 4, "a": 43, "sa": "سُورَةُ النِّسَاءِ", "se": "An-Nisaa", "st": "The Women", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفورا"], "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَقْرَبُوا۟ ٱلصَّلَوٰةَ وَأَنتُمْ سُكَٰرَىٰ حَتَّىٰ تَعْلَمُوا۟ مَا تَقُولُونَ وَلَا جُنُبًا إِلَّا عَابِرِى سَبِيلٍ حَتَّىٰ تَغْتَسِلُوا۟ ۚ وَإِن كُنتُم مَّرْضَىٰٓ أَوْ عَلَىٰ سَفَرٍ أَوْ جَآءَ أَحَدٌۭ مِّنكُم مِّنَ ٱلْغَآئِطِ أَوْ لَٰمَسْتُمُ ٱلنِّسَآءَ فَلَمْ تَجِدُوا۟ مَآءًۭ فَتَيَمَّمُوا۟ صَعِيدًۭا طَيِّبًۭا فَٱمْسَحُوا۟ بِوُجُوهِكُمْ وَأَيْدِيكُمْ ۗ إِنَّ ٱللَّهَ كَانَ عَفُوًّا غَفُورًا", "si": "يا أيها الذين آمنوا لا تقربوا الصلاة وأنتم سكارى حتى تعلموا ما تقولون ولا جنبا إلا عابري سبيل حتى تغتسلوا ۚ وإن كنتم مرضى أو على سفر أو جاء أحد منكم من الغائط أو لامستم النساء فلم تجدوا ماء فتيمموا صعيدا طيبا فامسحوا بوجوهكم وأيديكم ۗ إن الله كان عفوا غفورا", "en": "O you who have believed, do not approach prayer while you are intoxicated until you know what you are saying or in a state of janabah, except those passing through [a place of prayer], until you have washed [your whole body]. And if you are ill or on a journey or one of you comes from the place of relieving himself or you have contacted women and find no water, then seek clean earth and wipe over your faces and your hands [with it]. Indeed, Allah is ever Pardoning and Forgiving.", "u": "https://quran.com/ar/4/43"}, {"k": "4:48", "s": 4, "a": 48, "sa": "سُورَةُ النِّسَاءِ", "se": "An-Nisaa", "st": "The Women", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["يغفر", "ويغفر"], "ar": "إِنَّ ٱللَّهَ لَا يَغْفِرُ أَن يُشْرَكَ بِهِۦ وَيَغْفِرُ مَا دُونَ ذَٰلِكَ لِمَن يَشَآءُ ۚ وَمَن يُشْرِكْ بِٱللَّهِ فَقَدِ ٱفْتَرَىٰٓ إِثْمًا عَظِيمًا", "si": "إن الله لا يغفر أن يشرك به ويغفر ما دون ذلك لمن يشاء ۚ ومن يشرك بالله فقد افترى إثما عظيما", "en": "Indeed, Allah does not forgive association with Him, but He forgives what is less than that for whom He wills. And he who associates others with Allah has certainly fabricated a tremendous sin.", "u": "https://quran.com/ar/4/48"}, {"k": "4:64", "s": 4, "a": 64, "sa": "سُورَةُ النِّسَاءِ", "se": "An-Nisaa", "st": "The Women", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["فاستغفروا", "واستغفر"], "ar": "وَمَآ أَرْسَلْنَا مِن رَّسُولٍ إِلَّا لِيُطَاعَ بِإِذْنِ ٱللَّهِ ۚ وَلَوْ أَنَّهُمْ إِذ ظَّلَمُوٓا۟ أَنفُسَهُمْ جَآءُوكَ فَٱسْتَغْفَرُوا۟ ٱللَّهَ وَٱسْتَغْفَرَ لَهُمُ ٱلرَّسُولُ لَوَجَدُوا۟ ٱللَّهَ تَوَّابًۭا رَّحِيمًۭا", "si": "وما أرسلنا من رسول إلا ليطاع بإذن الله ۚ ولو أنهم إذ ظلموا أنفسهم جاءوك فاستغفروا الله واستغفر لهم الرسول لوجدوا الله توابا رحيما", "en": "And We did not send any messenger except to be obeyed by permission of Allah. And if, when they wronged themselves, they had come to you, [O Muhammad], and asked forgiveness of Allah and the Messenger had asked forgiveness for them, they would have found Allah Accepting of repentance and Merciful.", "u": "https://quran.com/ar/4/64"}, {"k": "4:96", "s": 4, "a": 96, "sa": "سُورَةُ النِّسَاءِ", "se": "An-Nisaa", "st": "The Women", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": false, "mw": ["ومغفرة", "غفورا"], "ar": "دَرَجَٰتٍۢ مِّنْهُ وَمَغْفِرَةًۭ وَرَحْمَةًۭ ۚ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًا", "si": "درجات منه ومغفرة ورحمة ۚ وكان الله غفورا رحيما", "en": "Degrees [of high position] from Him and forgiveness and mercy. And Allah is ever Forgiving and Merciful.", "u": "https://quran.com/ar/4/96"}, {"k": "4:99", "s": 4, "a": 99, "sa": "سُورَةُ النِّسَاءِ", "se": "An-Nisaa", "st": "The Women", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفورا"], "ar": "فَأُو۟لَٰٓئِكَ عَسَى ٱللَّهُ أَن يَعْفُوَ عَنْهُمْ ۚ وَكَانَ ٱللَّهُ عَفُوًّا غَفُورًۭا", "si": "فأولئك عسى الله أن يعفو عنهم ۚ وكان الله عفوا غفورا", "en": "For those it is expected that Allah will pardon them, and Allah is ever Pardoning and Forgiving.", "u": "https://quran.com/ar/4/99"}, {"k": "4:100", "s": 4, "a": 100, "sa": "سُورَةُ النِّسَاءِ", "se": "An-Nisaa", "st": "The Women", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفورا"], "ar": "۞ وَمَن يُهَاجِرْ فِى سَبِيلِ ٱللَّهِ يَجِدْ فِى ٱلْأَرْضِ مُرَٰغَمًۭا كَثِيرًۭا وَسَعَةًۭ ۚ وَمَن يَخْرُجْ مِنۢ بَيْتِهِۦ مُهَاجِرًا إِلَى ٱللَّهِ وَرَسُولِهِۦ ثُمَّ يُدْرِكْهُ ٱلْمَوْتُ فَقَدْ وَقَعَ أَجْرُهُۥ عَلَى ٱللَّهِ ۗ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًۭا", "si": "۞ ومن يهاجر في سبيل الله يجد في الأرض مراغما كثيرا وسعة ۚ ومن يخرج من بيته مهاجرا إلى الله ورسوله ثم يدركه الموت فقد وقع أجره على الله ۗ وكان الله غفورا رحيما", "en": "And whoever emigrates for the cause of Allah will find on the earth many [alternative] locations and abundance. And whoever leaves his home as an emigrant to Allah and His Messenger and then death overtakes him - his reward has already become incumbent upon Allah. And Allah is ever Forgiving and Merciful.", "u": "https://quran.com/ar/4/100"}, {"k": "4:106", "s": 4, "a": 106, "sa": "سُورَةُ النِّسَاءِ", "se": "An-Nisaa", "st": "The Women", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["واستغفر", "غفورا"], "ar": "وَٱسْتَغْفِرِ ٱللَّهَ ۖ إِنَّ ٱللَّهَ كَانَ غَفُورًۭا رَّحِيمًۭا", "si": "واستغفر الله ۖ إن الله كان غفورا رحيما", "en": "And seek forgiveness of Allah. Indeed, Allah is ever Forgiving and Merciful.", "u": "https://quran.com/ar/4/106"}, {"k": "4:110", "s": 4, "a": 110, "sa": "سُورَةُ النِّسَاءِ", "se": "An-Nisaa", "st": "The Women", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["يستغفر", "غفورا"], "ar": "وَمَن يَعْمَلْ سُوٓءًا أَوْ يَظْلِمْ نَفْسَهُۥ ثُمَّ يَسْتَغْفِرِ ٱللَّهَ يَجِدِ ٱللَّهَ غَفُورًۭا رَّحِيمًۭا", "si": "ومن يعمل سوءا أو يظلم نفسه ثم يستغفر الله يجد الله غفورا رحيما", "en": "And whoever does a wrong or wrongs himself but then seeks forgiveness of Allah will find Allah Forgiving and Merciful.", "u": "https://quran.com/ar/4/110"}, {"k": "4:116", "s": 4, "a": 116, "sa": "سُورَةُ النِّسَاءِ", "se": "An-Nisaa", "st": "The Women", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["يغفر", "ويغفر"], "ar": "إِنَّ ٱللَّهَ لَا يَغْفِرُ أَن يُشْرَكَ بِهِۦ وَيَغْفِرُ مَا دُونَ ذَٰلِكَ لِمَن يَشَآءُ ۚ وَمَن يُشْرِكْ بِٱللَّهِ فَقَدْ ضَلَّ ضَلَٰلًۢا بَعِيدًا", "si": "إن الله لا يغفر أن يشرك به ويغفر ما دون ذلك لمن يشاء ۚ ومن يشرك بالله فقد ضل ضلالا بعيدا", "en": "Indeed, Allah does not forgive association with Him, but He forgives what is less than that for whom He wills. And he who associates others with Allah has certainly gone far astray.", "u": "https://quran.com/ar/4/116"}, {"k": "4:129", "s": 4, "a": 129, "sa": "سُورَةُ النِّسَاءِ", "se": "An-Nisaa", "st": "The Women", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفورا"], "ar": "وَلَن تَسْتَطِيعُوٓا۟ أَن تَعْدِلُوا۟ بَيْنَ ٱلنِّسَآءِ وَلَوْ حَرَصْتُمْ ۖ فَلَا تَمِيلُوا۟ كُلَّ ٱلْمَيْلِ فَتَذَرُوهَا كَٱلْمُعَلَّقَةِ ۚ وَإِن تُصْلِحُوا۟ وَتَتَّقُوا۟ فَإِنَّ ٱللَّهَ كَانَ غَفُورًۭا رَّحِيمًۭا", "si": "ولن تستطيعوا أن تعدلوا بين النساء ولو حرصتم ۖ فلا تميلوا كل الميل فتذروها كالمعلقة ۚ وإن تصلحوا وتتقوا فإن الله كان غفورا رحيما", "en": "And you will never be able to be equal [in feeling] between wives, even if you should strive [to do so]. So do not incline completely [toward one] and leave another hanging. And if you amend [your affairs] and fear Allah - then indeed, Allah is ever Forgiving and Merciful.", "u": "https://quran.com/ar/4/129"}, {"k": "4:137", "s": 4, "a": 137, "sa": "سُورَةُ النِّسَاءِ", "se": "An-Nisaa", "st": "The Women", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["ليغفر"], "ar": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ ثُمَّ كَفَرُوا۟ ثُمَّ ءَامَنُوا۟ ثُمَّ كَفَرُوا۟ ثُمَّ ٱزْدَادُوا۟ كُفْرًۭا لَّمْ يَكُنِ ٱللَّهُ لِيَغْفِرَ لَهُمْ وَلَا لِيَهْدِيَهُمْ سَبِيلًۢا", "si": "إن الذين آمنوا ثم كفروا ثم آمنوا ثم كفروا ثم ازدادوا كفرا لم يكن الله ليغفر لهم ولا ليهديهم سبيلا", "en": "Indeed, those who have believed then disbelieved, then believed, then disbelieved, and then increased in disbelief - never will Allah forgive them, nor will He guide them to a way.", "u": "https://quran.com/ar/4/137"}, {"k": "4:152", "s": 4, "a": 152, "sa": "سُورَةُ النِّسَاءِ", "se": "An-Nisaa", "st": "The Women", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفورا"], "ar": "وَٱلَّذِينَ ءَامَنُوا۟ بِٱللَّهِ وَرُسُلِهِۦ وَلَمْ يُفَرِّقُوا۟ بَيْنَ أَحَدٍۢ مِّنْهُمْ أُو۟لَٰٓئِكَ سَوْفَ يُؤْتِيهِمْ أُجُورَهُمْ ۗ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًۭا", "si": "والذين آمنوا بالله ورسله ولم يفرقوا بين أحد منهم أولئك سوف يؤتيهم أجورهم ۗ وكان الله غفورا رحيما", "en": "But they who believe in Allah and His messengers and do not discriminate between any of them - to those He is going to give their rewards. And ever is Allah Forgiving and Merciful.", "u": "https://quran.com/ar/4/152"}, {"k": "4:168", "s": 4, "a": 168, "sa": "سُورَةُ النِّسَاءِ", "se": "An-Nisaa", "st": "The Women", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["ليغفر"], "ar": "إِنَّ ٱلَّذِينَ كَفَرُوا۟ وَظَلَمُوا۟ لَمْ يَكُنِ ٱللَّهُ لِيَغْفِرَ لَهُمْ وَلَا لِيَهْدِيَهُمْ طَرِيقًا", "si": "إن الذين كفروا وظلموا لم يكن الله ليغفر لهم ولا ليهديهم طريقا", "en": "Indeed, those who disbelieve and commit wrong [or injustice] - never will Allah forgive them, nor will He guide them to a path.", "u": "https://quran.com/ar/4/168"}, {"k": "5:3", "s": 5, "a": 3, "sa": "سُورَةُ المَائـِدَةِ", "se": "Al-Maaida", "st": "The Table", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "حُرِّمَتْ عَلَيْكُمُ ٱلْمَيْتَةُ وَٱلدَّمُ وَلَحْمُ ٱلْخِنزِيرِ وَمَآ أُهِلَّ لِغَيْرِ ٱللَّهِ بِهِۦ وَٱلْمُنْخَنِقَةُ وَٱلْمَوْقُوذَةُ وَٱلْمُتَرَدِّيَةُ وَٱلنَّطِيحَةُ وَمَآ أَكَلَ ٱلسَّبُعُ إِلَّا مَا ذَكَّيْتُمْ وَمَا ذُبِحَ عَلَى ٱلنُّصُبِ وَأَن تَسْتَقْسِمُوا۟ بِٱلْأَزْلَٰمِ ۚ ذَٰلِكُمْ فِسْقٌ ۗ ٱلْيَوْمَ يَئِسَ ٱلَّذِينَ كَفَرُوا۟ مِن دِينِكُمْ فَلَا تَخْشَوْهُمْ وَٱخْشَوْنِ ۚ ٱلْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِى وَرَضِيتُ لَكُمُ ٱلْإِسْلَٰمَ دِينًۭا ۚ فَمَنِ ٱضْطُرَّ فِى مَخْمَصَةٍ غَيْرَ مُتَجَانِفٍۢ لِّإِثْمٍۢ ۙ فَإِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ", "si": "حرمت عليكم الميتة والدم ولحم الخنزير وما أهل لغير الله به والمنخنقة والموقوذة والمتردية والنطيحة وما أكل السبع إلا ما ذكيتم وما ذبح على النصب وأن تستقسموا بالأزلام ۚ ذلكم فسق ۗ اليوم يئس الذين كفروا من دينكم فلا تخشوهم واخشون ۚ اليوم أكملت لكم دينكم وأتممت عليكم نعمتي ورضيت لكم الإسلام دينا ۚ فمن اضطر في مخمصة غير متجانف لإثم ۙ فإن الله غفور رحيم", "en": "Prohibited to you are dead animals, blood, the flesh of swine, and that which has been dedicated to other than Allah, and [those animals] killed by strangling or by a violent blow or by a head-long fall or by the goring of horns, and those from which a wild animal has eaten, except what you [are able to] slaughter [before its death], and those which are sacrificed on stone altars, and [prohibited is] that you seek decision through divining arrows. That is grave disobedience. This day those who disbelieve have despaired of [defeating] your religion; so fear them not, but fear Me. This day I have perfected for you your religion and completed My favor upon you and have approved for you Islam as religion. But whoever is forced by severe hunger with no inclination to sin - then indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/5/3"}, {"k": "5:9", "s": 5, "a": 9, "sa": "سُورَةُ المَائـِدَةِ", "se": "Al-Maaida", "st": "The Table", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": true, "mw": ["مغفرة"], "ar": "وَعَدَ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ ۙ لَهُم مَّغْفِرَةٌۭ وَأَجْرٌ عَظِيمٌۭ", "si": "وعد الله الذين آمنوا وعملوا الصالحات ۙ لهم مغفرة وأجر عظيم", "en": "Allah has promised those who believe and do righteous deeds [that] for them there is forgiveness and great reward.", "u": "https://quran.com/ar/5/9"}, {"k": "5:18", "s": 5, "a": 18, "sa": "سُورَةُ المَائـِدَةِ", "se": "Al-Maaida", "st": "The Table", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["يغفر"], "ar": "وَقَالَتِ ٱلْيَهُودُ وَٱلنَّصَٰرَىٰ نَحْنُ أَبْنَٰٓؤُا۟ ٱللَّهِ وَأَحِبَّٰٓؤُهُۥ ۚ قُلْ فَلِمَ يُعَذِّبُكُم بِذُنُوبِكُم ۖ بَلْ أَنتُم بَشَرٌۭ مِّمَّنْ خَلَقَ ۚ يَغْفِرُ لِمَن يَشَآءُ وَيُعَذِّبُ مَن يَشَآءُ ۚ وَلِلَّهِ مُلْكُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَا ۖ وَإِلَيْهِ ٱلْمَصِيرُ", "si": "وقالت اليهود والنصارى نحن أبناء الله وأحباؤه ۚ قل فلم يعذبكم بذنوبكم ۖ بل أنتم بشر ممن خلق ۚ يغفر لمن يشاء ويعذب من يشاء ۚ ولله ملك السماوات والأرض وما بينهما ۖ وإليه المصير", "en": "But the Jews and the Christians say, \"We are the children of Allah and His beloved.\" Say, \"Then why does He punish you for your sins?\" Rather, you are human beings from among those He has created. He forgives whom He wills, and He punishes whom He wills. And to Allah belongs the dominion of the heavens and the earth and whatever is between them, and to Him is the [final] destination.", "u": "https://quran.com/ar/5/18"}, {"k": "5:34", "s": 5, "a": 34, "sa": "سُورَةُ المَائـِدَةِ", "se": "Al-Maaida", "st": "The Table", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "إِلَّا ٱلَّذِينَ تَابُوا۟ مِن قَبْلِ أَن تَقْدِرُوا۟ عَلَيْهِمْ ۖ فَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ", "si": "إلا الذين تابوا من قبل أن تقدروا عليهم ۖ فاعلموا أن الله غفور رحيم", "en": "Except for those who return [repenting] before you apprehend them. And know that Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/5/34"}, {"k": "5:39", "s": 5, "a": 39, "sa": "سُورَةُ المَائـِدَةِ", "se": "Al-Maaida", "st": "The Table", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "فَمَن تَابَ مِنۢ بَعْدِ ظُلْمِهِۦ وَأَصْلَحَ فَإِنَّ ٱللَّهَ يَتُوبُ عَلَيْهِ ۗ إِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌ", "si": "فمن تاب من بعد ظلمه وأصلح فإن الله يتوب عليه ۗ إن الله غفور رحيم", "en": "But whoever repents after his wrongdoing and reforms, indeed, Allah will turn to him in forgiveness. Indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/5/39"}, {"k": "5:40", "s": 5, "a": 40, "sa": "سُورَةُ المَائـِدَةِ", "se": "Al-Maaida", "st": "The Table", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["ويغفر"], "ar": "أَلَمْ تَعْلَمْ أَنَّ ٱللَّهَ لَهُۥ مُلْكُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ يُعَذِّبُ مَن يَشَآءُ وَيَغْفِرُ لِمَن يَشَآءُ ۗ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ", "si": "ألم تعلم أن الله له ملك السماوات والأرض يعذب من يشاء ويغفر لمن يشاء ۗ والله على كل شيء قدير", "en": "Do you not know that to Allah belongs the dominion of the heavens and the earth? He punishes whom He wills and forgives whom He wills, and Allah is over all things competent.", "u": "https://quran.com/ar/5/40"}, {"k": "5:74", "s": 5, "a": 74, "sa": "سُورَةُ المَائـِدَةِ", "se": "Al-Maaida", "st": "The Table", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["ويستغفرونه", "غفور"], "ar": "أَفَلَا يَتُوبُونَ إِلَى ٱللَّهِ وَيَسْتَغْفِرُونَهُۥ ۚ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ", "si": "أفلا يتوبون إلى الله ويستغفرونه ۚ والله غفور رحيم", "en": "So will they not repent to Allah and seek His forgiveness? And Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/5/74"}, {"k": "5:98", "s": 5, "a": 98, "sa": "سُورَةُ المَائـِدَةِ", "se": "Al-Maaida", "st": "The Table", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "ٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ شَدِيدُ ٱلْعِقَابِ وَأَنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ", "si": "اعلموا أن الله شديد العقاب وأن الله غفور رحيم", "en": "Know that Allah is severe in penalty and that Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/5/98"}, {"k": "5:101", "s": 5, "a": 101, "sa": "سُورَةُ المَائـِدَةِ", "se": "Al-Maaida", "st": "The Table", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَسْـَٔلُوا۟ عَنْ أَشْيَآءَ إِن تُبْدَ لَكُمْ تَسُؤْكُمْ وَإِن تَسْـَٔلُوا۟ عَنْهَا حِينَ يُنَزَّلُ ٱلْقُرْءَانُ تُبْدَ لَكُمْ عَفَا ٱللَّهُ عَنْهَا ۗ وَٱللَّهُ غَفُورٌ حَلِيمٌۭ", "si": "يا أيها الذين آمنوا لا تسألوا عن أشياء إن تبد لكم تسؤكم وإن تسألوا عنها حين ينزل القرآن تبد لكم عفا الله عنها ۗ والله غفور حليم", "en": "O you who have believed, do not ask about things which, if they are shown to you, will distress you. But if you ask about them while the Qur'an is being revealed, they will be shown to you. Allah has pardoned that which is past; and Allah is Forgiving and Forbearing.", "u": "https://quran.com/ar/5/101"}, {"k": "5:118", "s": 5, "a": 118, "sa": "سُورَةُ المَائـِدَةِ", "se": "Al-Maaida", "st": "The Table", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": true, "mw": ["تغفر"], "ar": "إِن تُعَذِّبْهُمْ فَإِنَّهُمْ عِبَادُكَ ۖ وَإِن تَغْفِرْ لَهُمْ فَإِنَّكَ أَنتَ ٱلْعَزِيزُ ٱلْحَكِيمُ", "si": "إن تعذبهم فإنهم عبادك ۖ وإن تغفر لهم فإنك أنت العزيز الحكيم", "en": "If You should punish them - indeed they are Your servants; but if You forgive them - indeed it is You who is the Exalted in Might, the Wise.", "u": "https://quran.com/ar/5/118"}, {"k": "6:54", "s": 6, "a": 54, "sa": "سُورَةُ الأَنۡعَامِ", "se": "Al-An'aam", "st": "The Cattle", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "وَإِذَا جَآءَكَ ٱلَّذِينَ يُؤْمِنُونَ بِـَٔايَٰتِنَا فَقُلْ سَلَٰمٌ عَلَيْكُمْ ۖ كَتَبَ رَبُّكُمْ عَلَىٰ نَفْسِهِ ٱلرَّحْمَةَ ۖ أَنَّهُۥ مَنْ عَمِلَ مِنكُمْ سُوٓءًۢا بِجَهَٰلَةٍۢ ثُمَّ تَابَ مِنۢ بَعْدِهِۦ وَأَصْلَحَ فَأَنَّهُۥ غَفُورٌۭ رَّحِيمٌۭ", "si": "وإذا جاءك الذين يؤمنون بآياتنا فقل سلام عليكم ۖ كتب ربكم على نفسه الرحمة ۖ أنه من عمل منكم سوءا بجهالة ثم تاب من بعده وأصلح فأنه غفور رحيم", "en": "And when those come to you who believe in Our verses, say, \"Peace be upon you. Your Lord has decreed upon Himself mercy: that any of you who does wrong out of ignorance and then repents after that and corrects himself - indeed, He is Forgiving and Merciful.\"", "u": "https://quran.com/ar/6/54"}, {"k": "6:145", "s": 6, "a": 145, "sa": "سُورَةُ الأَنۡعَامِ", "se": "Al-An'aam", "st": "The Cattle", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "قُل لَّآ أَجِدُ فِى مَآ أُوحِىَ إِلَىَّ مُحَرَّمًا عَلَىٰ طَاعِمٍۢ يَطْعَمُهُۥٓ إِلَّآ أَن يَكُونَ مَيْتَةً أَوْ دَمًۭا مَّسْفُوحًا أَوْ لَحْمَ خِنزِيرٍۢ فَإِنَّهُۥ رِجْسٌ أَوْ فِسْقًا أُهِلَّ لِغَيْرِ ٱللَّهِ بِهِۦ ۚ فَمَنِ ٱضْطُرَّ غَيْرَ بَاغٍۢ وَلَا عَادٍۢ فَإِنَّ رَبَّكَ غَفُورٌۭ رَّحِيمٌۭ", "si": "قل لا أجد في ما أوحي إلي محرما على طاعم يطعمه إلا أن يكون ميتة أو دما مسفوحا أو لحم خنزير فإنه رجس أو فسقا أهل لغير الله به ۚ فمن اضطر غير باغ ولا عاد فإن ربك غفور رحيم", "en": "Say, \"I do not find within that which was revealed to me [anything] forbidden to one who would eat it unless it be a dead animal or blood spilled out or the flesh of swine - for indeed, it is impure - or it be [that slaughtered in] disobedience, dedicated to other than Allah. But whoever is forced [by necessity], neither desiring [it] nor transgressing [its limit], then indeed, your Lord is Forgiving and Merciful.\"", "u": "https://quran.com/ar/6/145"}, {"k": "6:165", "s": 6, "a": 165, "sa": "سُورَةُ الأَنۡعَامِ", "se": "Al-An'aam", "st": "The Cattle", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["لغفور"], "ar": "وَهُوَ ٱلَّذِى جَعَلَكُمْ خَلَٰٓئِفَ ٱلْأَرْضِ وَرَفَعَ بَعْضَكُمْ فَوْقَ بَعْضٍۢ دَرَجَٰتٍۢ لِّيَبْلُوَكُمْ فِى مَآ ءَاتَىٰكُمْ ۗ إِنَّ رَبَّكَ سَرِيعُ ٱلْعِقَابِ وَإِنَّهُۥ لَغَفُورٌۭ رَّحِيمٌۢ", "si": "وهو الذي جعلكم خلائف الأرض ورفع بعضكم فوق بعض درجات ليبلوكم في ما آتاكم ۗ إن ربك سريع العقاب وإنه لغفور رحيم", "en": "And it is He who has made you successors upon the earth and has raised some of you above others in degrees [of rank] that He may try you through what He has given you. Indeed, your Lord is swift in penalty; but indeed, He is Forgiving and Merciful.", "u": "https://quran.com/ar/6/165"}, {"k": "7:23", "s": 7, "a": 23, "sa": "سُورَةُ الأَعۡرَافِ", "se": "Al-A'raaf", "st": "The Heights", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": true, "mw": ["تغفر"], "ar": "قَالَا رَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ", "si": "قالا ربنا ظلمنا أنفسنا وإن لم تغفر لنا وترحمنا لنكونن من الخاسرين", "en": "They said, \"Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy upon us, we will surely be among the losers.\"", "u": "https://quran.com/ar/7/23"}, {"k": "7:149", "s": 7, "a": 149, "sa": "سُورَةُ الأَعۡرَافِ", "se": "Al-A'raaf", "st": "The Heights", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": true, "mw": ["ويغفر"], "ar": "وَلَمَّا سُقِطَ فِىٓ أَيْدِيهِمْ وَرَأَوْا۟ أَنَّهُمْ قَدْ ضَلُّوا۟ قَالُوا۟ لَئِن لَّمْ يَرْحَمْنَا رَبُّنَا وَيَغْفِرْ لَنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ", "si": "ولما سقط في أيديهم ورأوا أنهم قد ضلوا قالوا لئن لم يرحمنا ربنا ويغفر لنا لنكونن من الخاسرين", "en": "And when regret overcame them and they saw that they had gone astray, they said, \"If our Lord does not have mercy upon us and forgive us, we will surely be among the losers.\"", "u": "https://quran.com/ar/7/149"}, {"k": "7:151", "s": 7, "a": 151, "sa": "سُورَةُ الأَعۡرَافِ", "se": "Al-A'raaf", "st": "The Heights", "r": "Meccan", "c": "Ighfir (Imperative)", "cu": true, "mw": ["اغفر"], "ar": "قَالَ رَبِّ ٱغْفِرْ لِى وَلِأَخِى وَأَدْخِلْنَا فِى رَحْمَتِكَ ۖ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ", "si": "قال رب اغفر لي ولأخي وأدخلنا في رحمتك ۖ وأنت أرحم الراحمين", "en": "[Moses] said, \"My Lord, forgive me and my brother and admit us into Your mercy, for You are the most merciful of the merciful.\"", "u": "https://quran.com/ar/7/151"}, {"k": "7:153", "s": 7, "a": 153, "sa": "سُورَةُ الأَعۡرَافِ", "se": "Al-A'raaf", "st": "The Heights", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["لغفور"], "ar": "وَٱلَّذِينَ عَمِلُوا۟ ٱلسَّيِّـَٔاتِ ثُمَّ تَابُوا۟ مِنۢ بَعْدِهَا وَءَامَنُوٓا۟ إِنَّ رَبَّكَ مِنۢ بَعْدِهَا لَغَفُورٌۭ رَّحِيمٌۭ", "si": "والذين عملوا السيئات ثم تابوا من بعدها وآمنوا إن ربك من بعدها لغفور رحيم", "en": "But those who committed misdeeds and then repented after them and believed - indeed your Lord, thereafter, is Forgiving and Merciful.", "u": "https://quran.com/ar/7/153"}, {"k": "7:155", "s": 7, "a": 155, "sa": "سُورَةُ الأَعۡرَافِ", "se": "Al-A'raaf", "st": "The Heights", "r": "Meccan", "c": "Ighfir (Imperative)", "cu": true, "mw": ["فاغفر", "الغافرين"], "ar": "وَٱخْتَارَ مُوسَىٰ قَوْمَهُۥ سَبْعِينَ رَجُلًۭا لِّمِيقَٰتِنَا ۖ فَلَمَّآ أَخَذَتْهُمُ ٱلرَّجْفَةُ قَالَ رَبِّ لَوْ شِئْتَ أَهْلَكْتَهُم مِّن قَبْلُ وَإِيَّٰىَ ۖ أَتُهْلِكُنَا بِمَا فَعَلَ ٱلسُّفَهَآءُ مِنَّآ ۖ إِنْ هِىَ إِلَّا فِتْنَتُكَ تُضِلُّ بِهَا مَن تَشَآءُ وَتَهْدِى مَن تَشَآءُ ۖ أَنتَ وَلِيُّنَا فَٱغْفِرْ لَنَا وَٱرْحَمْنَا ۖ وَأَنتَ خَيْرُ ٱلْغَٰفِرِينَ", "si": "واختار موسى قومه سبعين رجلا لميقاتنا ۖ فلما أخذتهم الرجفة قال رب لو شئت أهلكتهم من قبل وإياي ۖ أتهلكنا بما فعل السفهاء منا ۖ إن هي إلا فتنتك تضل بها من تشاء وتهدي من تشاء ۖ أنت ولينا فاغفر لنا وارحمنا ۖ وأنت خير الغافرين", "en": "And Moses chose from his people seventy men for Our appointment. And when the earthquake seized them, he said, \"My Lord, if You had willed, You could have destroyed them before and me [as well]. Would You destroy us for what the foolish among us have done? This is not but Your trial by which You send astray whom You will and guide whom You will. You are our Protector, so forgive us and have mercy upon us; and You are the best of forgivers.", "u": "https://quran.com/ar/7/155"}, {"k": "7:161", "s": 7, "a": 161, "sa": "سُورَةُ الأَعۡرَافِ", "se": "Al-A'raaf", "st": "The Heights", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["نغفر"], "ar": "وَإِذْ قِيلَ لَهُمُ ٱسْكُنُوا۟ هَٰذِهِ ٱلْقَرْيَةَ وَكُلُوا۟ مِنْهَا حَيْثُ شِئْتُمْ وَقُولُوا۟ حِطَّةٌۭ وَٱدْخُلُوا۟ ٱلْبَابَ سُجَّدًۭا نَّغْفِرْ لَكُمْ خَطِيٓـَٰٔتِكُمْ ۚ سَنَزِيدُ ٱلْمُحْسِنِينَ", "si": "وإذ قيل لهم اسكنوا هذه القرية وكلوا منها حيث شئتم وقولوا حطة وادخلوا الباب سجدا نغفر لكم خطيئاتكم ۚ سنزيد المحسنين", "en": "And [mention, O Muhammad], when it was said to them, \"Dwell in this city and eat from it wherever you will and say, 'Relieve us of our burdens,' and enter the gate bowing humbly; We will [then] forgive you your sins. We will increase the doers of good [in goodness and reward].\"", "u": "https://quran.com/ar/7/161"}, {"k": "7:167", "s": 7, "a": 167, "sa": "سُورَةُ الأَعۡرَافِ", "se": "Al-A'raaf", "st": "The Heights", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["لغفور"], "ar": "وَإِذْ تَأَذَّنَ رَبُّكَ لَيَبْعَثَنَّ عَلَيْهِمْ إِلَىٰ يَوْمِ ٱلْقِيَٰمَةِ مَن يَسُومُهُمْ سُوٓءَ ٱلْعَذَابِ ۗ إِنَّ رَبَّكَ لَسَرِيعُ ٱلْعِقَابِ ۖ وَإِنَّهُۥ لَغَفُورٌۭ رَّحِيمٌۭ", "si": "وإذ تأذن ربك ليبعثن عليهم إلى يوم القيامة من يسومهم سوء العذاب ۗ إن ربك لسريع العقاب ۖ وإنه لغفور رحيم", "en": "And [mention] when your Lord declared that He would surely [continue to] send upon them until the Day of Resurrection those who would afflict them with the worst torment. Indeed, your Lord is swift in penalty; but indeed, He is Forgiving and Merciful.", "u": "https://quran.com/ar/7/167"}, {"k": "7:169", "s": 7, "a": 169, "sa": "سُورَةُ الأَعۡرَافِ", "se": "Al-A'raaf", "st": "The Heights", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["سيغفر"], "ar": "فَخَلَفَ مِنۢ بَعْدِهِمْ خَلْفٌۭ وَرِثُوا۟ ٱلْكِتَٰبَ يَأْخُذُونَ عَرَضَ هَٰذَا ٱلْأَدْنَىٰ وَيَقُولُونَ سَيُغْفَرُ لَنَا وَإِن يَأْتِهِمْ عَرَضٌۭ مِّثْلُهُۥ يَأْخُذُوهُ ۚ أَلَمْ يُؤْخَذْ عَلَيْهِم مِّيثَٰقُ ٱلْكِتَٰبِ أَن لَّا يَقُولُوا۟ عَلَى ٱللَّهِ إِلَّا ٱلْحَقَّ وَدَرَسُوا۟ مَا فِيهِ ۗ وَٱلدَّارُ ٱلْءَاخِرَةُ خَيْرٌۭ لِّلَّذِينَ يَتَّقُونَ ۗ أَفَلَا تَعْقِلُونَ", "si": "فخلف من بعدهم خلف ورثوا الكتاب يأخذون عرض هذا الأدنى ويقولون سيغفر لنا وإن يأتهم عرض مثله يأخذوه ۚ ألم يؤخذ عليهم ميثاق الكتاب أن لا يقولوا على الله إلا الحق ودرسوا ما فيه ۗ والدار الآخرة خير للذين يتقون ۗ أفلا تعقلون", "en": "And there followed them successors who inherited the Scripture [while] taking the commodities of this lower life and saying, \"It will be forgiven for us.\" And if an offer like it comes to them, they will [again] take it. Was not the covenant of the Scripture taken from them that they would not say about Allah except the truth, and they studied what was in it? And the home of the Hereafter is better for those who fear Allah, so will you not use reason?", "u": "https://quran.com/ar/7/169"}, {"k": "8:4", "s": 8, "a": 4, "sa": "سُورَةُ الأَنفَالِ", "se": "Al-Anfaal", "st": "The Spoils of War", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": true, "mw": ["ومغفرة"], "ar": "أُو۟لَٰٓئِكَ هُمُ ٱلْمُؤْمِنُونَ حَقًّۭا ۚ لَّهُمْ دَرَجَٰتٌ عِندَ رَبِّهِمْ وَمَغْفِرَةٌۭ وَرِزْقٌۭ كَرِيمٌۭ", "si": "أولئك هم المؤمنون حقا ۚ لهم درجات عند ربهم ومغفرة ورزق كريم", "en": "Those are the believers, truly. For them are degrees [of high position] with their Lord and forgiveness and noble provision.", "u": "https://quran.com/ar/8/4"}, {"k": "8:29", "s": 8, "a": 29, "sa": "سُورَةُ الأَنفَالِ", "se": "Al-Anfaal", "st": "The Spoils of War", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": true, "mw": ["ويغفر"], "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِن تَتَّقُوا۟ ٱللَّهَ يَجْعَل لَّكُمْ فُرْقَانًۭا وَيُكَفِّرْ عَنكُمْ سَيِّـَٔاتِكُمْ وَيَغْفِرْ لَكُمْ ۗ وَٱللَّهُ ذُو ٱلْفَضْلِ ٱلْعَظِيمِ", "si": "يا أيها الذين آمنوا إن تتقوا الله يجعل لكم فرقانا ويكفر عنكم سيئاتكم ويغفر لكم ۗ والله ذو الفضل العظيم", "en": "O you who have believed, if you fear Allah, He will grant you a criterion and will remove from you your misdeeds and forgive you. And Allah is the possessor of great bounty.", "u": "https://quran.com/ar/8/29"}, {"k": "8:33", "s": 8, "a": 33, "sa": "سُورَةُ الأَنفَالِ", "se": "Al-Anfaal", "st": "The Spoils of War", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["يستغفرون"], "ar": "وَمَا كَانَ ٱللَّهُ لِيُعَذِّبَهُمْ وَأَنتَ فِيهِمْ ۚ وَمَا كَانَ ٱللَّهُ مُعَذِّبَهُمْ وَهُمْ يَسْتَغْفِرُونَ", "si": "وما كان الله ليعذبهم وأنت فيهم ۚ وما كان الله معذبهم وهم يستغفرون", "en": "But Allah would not punish them while you, [O Muhammad], are among them, and Allah would not punish them while they seek forgiveness.", "u": "https://quran.com/ar/8/33"}, {"k": "8:38", "s": 8, "a": 38, "sa": "سُورَةُ الأَنفَالِ", "se": "Al-Anfaal", "st": "The Spoils of War", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["يغفر"], "ar": "قُل لِّلَّذِينَ كَفَرُوٓا۟ إِن يَنتَهُوا۟ يُغْفَرْ لَهُم مَّا قَدْ سَلَفَ وَإِن يَعُودُوا۟ فَقَدْ مَضَتْ سُنَّتُ ٱلْأَوَّلِينَ", "si": "قل للذين كفروا إن ينتهوا يغفر لهم ما قد سلف وإن يعودوا فقد مضت سنت الأولين", "en": "Say to those who have disbelieved [that] if they cease, what has previously occurred will be forgiven for them. But if they return [to hostility] - then the precedent of the former [rebellious] peoples has already taken place.", "u": "https://quran.com/ar/8/38"}, {"k": "8:69", "s": 8, "a": 69, "sa": "سُورَةُ الأَنفَالِ", "se": "Al-Anfaal", "st": "The Spoils of War", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "فَكُلُوا۟ مِمَّا غَنِمْتُمْ حَلَٰلًۭا طَيِّبًۭا ۚ وَٱتَّقُوا۟ ٱللَّهَ ۚ إِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ", "si": "فكلوا مما غنمتم حلالا طيبا ۚ واتقوا الله ۚ إن الله غفور رحيم", "en": "So consume what you have taken of war booty [as being] lawful and good, and fear Allah. Indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/8/69"}, {"k": "8:70", "s": 8, "a": 70, "sa": "سُورَةُ الأَنفَالِ", "se": "Al-Anfaal", "st": "The Spoils of War", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["ويغفر", "غفور"], "ar": "يَٰٓأَيُّهَا ٱلنَّبِىُّ قُل لِّمَن فِىٓ أَيْدِيكُم مِّنَ ٱلْأَسْرَىٰٓ إِن يَعْلَمِ ٱللَّهُ فِى قُلُوبِكُمْ خَيْرًۭا يُؤْتِكُمْ خَيْرًۭا مِّمَّآ أُخِذَ مِنكُمْ وَيَغْفِرْ لَكُمْ ۗ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ", "si": "يا أيها النبي قل لمن في أيديكم من الأسرى إن يعلم الله في قلوبكم خيرا يؤتكم خيرا مما أخذ منكم ويغفر لكم ۗ والله غفور رحيم", "en": "O Prophet, say to whoever is in your hands of the captives, \"If Allah knows [any] good in your hearts, He will give you [something] better than what was taken from you, and He will forgive you; and Allah is Forgiving and Merciful.\"", "u": "https://quran.com/ar/8/70"}, {"k": "8:74", "s": 8, "a": 74, "sa": "سُورَةُ الأَنفَالِ", "se": "Al-Anfaal", "st": "The Spoils of War", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": true, "mw": ["مغفرة"], "ar": "وَٱلَّذِينَ ءَامَنُوا۟ وَهَاجَرُوا۟ وَجَٰهَدُوا۟ فِى سَبِيلِ ٱللَّهِ وَٱلَّذِينَ ءَاوَوا۟ وَّنَصَرُوٓا۟ أُو۟لَٰٓئِكَ هُمُ ٱلْمُؤْمِنُونَ حَقًّۭا ۚ لَّهُم مَّغْفِرَةٌۭ وَرِزْقٌۭ كَرِيمٌۭ", "si": "والذين آمنوا وهاجروا وجاهدوا في سبيل الله والذين آووا ونصروا أولئك هم المؤمنون حقا ۚ لهم مغفرة ورزق كريم", "en": "But those who have believed and emigrated and fought in the cause of Allah and those who gave shelter and aided - it is they who are the believers, truly. For them is forgiveness and noble provision.", "u": "https://quran.com/ar/8/74"}, {"k": "9:5", "s": 9, "a": 5, "sa": "سُورَةُ التَّوۡبَةِ", "se": "At-Tawba", "st": "The Repentance", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "فَإِذَا ٱنسَلَخَ ٱلْأَشْهُرُ ٱلْحُرُمُ فَٱقْتُلُوا۟ ٱلْمُشْرِكِينَ حَيْثُ وَجَدتُّمُوهُمْ وَخُذُوهُمْ وَٱحْصُرُوهُمْ وَٱقْعُدُوا۟ لَهُمْ كُلَّ مَرْصَدٍۢ ۚ فَإِن تَابُوا۟ وَأَقَامُوا۟ ٱلصَّلَوٰةَ وَءَاتَوُا۟ ٱلزَّكَوٰةَ فَخَلُّوا۟ سَبِيلَهُمْ ۚ إِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ", "si": "فإذا انسلخ الأشهر الحرم فاقتلوا المشركين حيث وجدتموهم وخذوهم واحصروهم واقعدوا لهم كل مرصد ۚ فإن تابوا وأقاموا الصلاة وآتوا الزكاة فخلوا سبيلهم ۚ إن الله غفور رحيم", "en": "And when the sacred months have passed, then kill the polytheists wherever you find them and capture them and besiege them and sit in wait for them at every place of ambush. But if they should repent, establish prayer, and give zakah, let them [go] on their way. Indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/9/5"}, {"k": "9:27", "s": 9, "a": 27, "sa": "سُورَةُ التَّوۡبَةِ", "se": "At-Tawba", "st": "The Repentance", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "ثُمَّ يَتُوبُ ٱللَّهُ مِنۢ بَعْدِ ذَٰلِكَ عَلَىٰ مَن يَشَآءُ ۗ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ", "si": "ثم يتوب الله من بعد ذلك على من يشاء ۗ والله غفور رحيم", "en": "Then Allah will accept repentance after that for whom He wills; and Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/9/27"}, {"k": "9:80", "s": 9, "a": 80, "sa": "سُورَةُ التَّوۡبَةِ", "se": "At-Tawba", "st": "The Repentance", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["استغفر", "تستغفر", "تستغفر", "يغفر"], "ar": "ٱسْتَغْفِرْ لَهُمْ أَوْ لَا تَسْتَغْفِرْ لَهُمْ إِن تَسْتَغْفِرْ لَهُمْ سَبْعِينَ مَرَّةًۭ فَلَن يَغْفِرَ ٱللَّهُ لَهُمْ ۚ ذَٰلِكَ بِأَنَّهُمْ كَفَرُوا۟ بِٱللَّهِ وَرَسُولِهِۦ ۗ وَٱللَّهُ لَا يَهْدِى ٱلْقَوْمَ ٱلْفَٰسِقِينَ", "si": "استغفر لهم أو لا تستغفر لهم إن تستغفر لهم سبعين مرة فلن يغفر الله لهم ۚ ذلك بأنهم كفروا بالله ورسوله ۗ والله لا يهدي القوم الفاسقين", "en": "Ask forgiveness for them, [O Muhammad], or do not ask forgiveness for them. If you should ask forgiveness for them seventy times - never will Allah forgive them. That is because they disbelieved in Allah and His Messenger, and Allah does not guide the defiantly disobedient people.", "u": "https://quran.com/ar/9/80"}, {"k": "9:91", "s": 9, "a": 91, "sa": "سُورَةُ التَّوۡبَةِ", "se": "At-Tawba", "st": "The Repentance", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "لَّيْسَ عَلَى ٱلضُّعَفَآءِ وَلَا عَلَى ٱلْمَرْضَىٰ وَلَا عَلَى ٱلَّذِينَ لَا يَجِدُونَ مَا يُنفِقُونَ حَرَجٌ إِذَا نَصَحُوا۟ لِلَّهِ وَرَسُولِهِۦ ۚ مَا عَلَى ٱلْمُحْسِنِينَ مِن سَبِيلٍۢ ۚ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ", "si": "ليس على الضعفاء ولا على المرضى ولا على الذين لا يجدون ما ينفقون حرج إذا نصحوا لله ورسوله ۚ ما على المحسنين من سبيل ۚ والله غفور رحيم", "en": "There is not upon the weak or upon the ill or upon those who do not find anything to spend any discomfort when they are sincere to Allah and His Messenger. There is not upon the doers of good any cause [for blame]. And Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/9/91"}, {"k": "9:99", "s": 9, "a": 99, "sa": "سُورَةُ التَّوۡبَةِ", "se": "At-Tawba", "st": "The Repentance", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "وَمِنَ ٱلْأَعْرَابِ مَن يُؤْمِنُ بِٱللَّهِ وَٱلْيَوْمِ ٱلْءَاخِرِ وَيَتَّخِذُ مَا يُنفِقُ قُرُبَٰتٍ عِندَ ٱللَّهِ وَصَلَوَٰتِ ٱلرَّسُولِ ۚ أَلَآ إِنَّهَا قُرْبَةٌۭ لَّهُمْ ۚ سَيُدْخِلُهُمُ ٱللَّهُ فِى رَحْمَتِهِۦٓ ۗ إِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ", "si": "ومن الأعراب من يؤمن بالله واليوم الآخر ويتخذ ما ينفق قربات عند الله وصلوات الرسول ۚ ألا إنها قربة لهم ۚ سيدخلهم الله في رحمته ۗ إن الله غفور رحيم", "en": "But among the bedouins are some who believe in Allah and the Last Day and consider what they spend as means of nearness to Allah and of [obtaining] invocations of the Messenger. Unquestionably, it is a means of nearness for them. Allah will admit them to His mercy. Indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/9/99"}, {"k": "9:102", "s": 9, "a": 102, "sa": "سُورَةُ التَّوۡبَةِ", "se": "At-Tawba", "st": "The Repentance", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "وَءَاخَرُونَ ٱعْتَرَفُوا۟ بِذُنُوبِهِمْ خَلَطُوا۟ عَمَلًۭا صَٰلِحًۭا وَءَاخَرَ سَيِّئًا عَسَى ٱللَّهُ أَن يَتُوبَ عَلَيْهِمْ ۚ إِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌ", "si": "وآخرون اعترفوا بذنوبهم خلطوا عملا صالحا وآخر سيئا عسى الله أن يتوب عليهم ۚ إن الله غفور رحيم", "en": "And [there are] others who have acknowledged their sins. They had mixed a righteous deed with another that was bad. Perhaps Allah will turn to them in forgiveness. Indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/9/102"}, {"k": "9:113", "s": 9, "a": 113, "sa": "سُورَةُ التَّوۡبَةِ", "se": "At-Tawba", "st": "The Repentance", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["يستغفروا"], "ar": "مَا كَانَ لِلنَّبِىِّ وَٱلَّذِينَ ءَامَنُوٓا۟ أَن يَسْتَغْفِرُوا۟ لِلْمُشْرِكِينَ وَلَوْ كَانُوٓا۟ أُو۟لِى قُرْبَىٰ مِنۢ بَعْدِ مَا تَبَيَّنَ لَهُمْ أَنَّهُمْ أَصْحَٰبُ ٱلْجَحِيمِ", "si": "ما كان للنبي والذين آمنوا أن يستغفروا للمشركين ولو كانوا أولي قربى من بعد ما تبين لهم أنهم أصحاب الجحيم", "en": "It is not for the Prophet and those who have believed to ask forgiveness for the polytheists, even if they were relatives, after it has become clear to them that they are companions of Hellfire.", "u": "https://quran.com/ar/9/113"}, {"k": "9:114", "s": 9, "a": 114, "sa": "سُورَةُ التَّوۡبَةِ", "se": "At-Tawba", "st": "The Repentance", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["استغفار"], "ar": "وَمَا كَانَ ٱسْتِغْفَارُ إِبْرَٰهِيمَ لِأَبِيهِ إِلَّا عَن مَّوْعِدَةٍۢ وَعَدَهَآ إِيَّاهُ فَلَمَّا تَبَيَّنَ لَهُۥٓ أَنَّهُۥ عَدُوٌّۭ لِّلَّهِ تَبَرَّأَ مِنْهُ ۚ إِنَّ إِبْرَٰهِيمَ لَأَوَّٰهٌ حَلِيمٌۭ", "si": "وما كان استغفار إبراهيم لأبيه إلا عن موعدة وعدها إياه فلما تبين له أنه عدو لله تبرأ منه ۚ إن إبراهيم لأواه حليم", "en": "And the request of forgiveness of Abraham for his father was only because of a promise he had made to him. But when it became apparent to Abraham that his father was an enemy to Allah, he disassociated himself from him. Indeed was Abraham compassionate and patient.", "u": "https://quran.com/ar/9/114"}, {"k": "10:107", "s": 10, "a": 107, "sa": "سُورَةُ يُونُسَ", "se": "Yunus", "st": "Jonas", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["الغفور"], "ar": "وَإِن يَمْسَسْكَ ٱللَّهُ بِضُرٍّۢ فَلَا كَاشِفَ لَهُۥٓ إِلَّا هُوَ ۖ وَإِن يُرِدْكَ بِخَيْرٍۢ فَلَا رَآدَّ لِفَضْلِهِۦ ۚ يُصِيبُ بِهِۦ مَن يَشَآءُ مِنْ عِبَادِهِۦ ۚ وَهُوَ ٱلْغَفُورُ ٱلرَّحِيمُ", "si": "وإن يمسسك الله بضر فلا كاشف له إلا هو ۖ وإن يردك بخير فلا راد لفضله ۚ يصيب به من يشاء من عباده ۚ وهو الغفور الرحيم", "en": "And if Allah should touch you with adversity, there is no remover of it except Him; and if He intends for you good, then there is no repeller of His bounty. He causes it to reach whom He wills of His servants. And He is the Forgiving, the Merciful", "u": "https://quran.com/ar/10/107"}, {"k": "11:3", "s": 11, "a": 3, "sa": "سُورَةُ هُودٍ", "se": "Hud", "st": "Hud", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["استغفروا"], "ar": "وَأَنِ ٱسْتَغْفِرُوا۟ رَبَّكُمْ ثُمَّ تُوبُوٓا۟ إِلَيْهِ يُمَتِّعْكُم مَّتَٰعًا حَسَنًا إِلَىٰٓ أَجَلٍۢ مُّسَمًّۭى وَيُؤْتِ كُلَّ ذِى فَضْلٍۢ فَضْلَهُۥ ۖ وَإِن تَوَلَّوْا۟ فَإِنِّىٓ أَخَافُ عَلَيْكُمْ عَذَابَ يَوْمٍۢ كَبِيرٍ", "si": "وأن استغفروا ربكم ثم توبوا إليه يمتعكم متاعا حسنا إلى أجل مسمى ويؤت كل ذي فضل فضله ۖ وإن تولوا فإني أخاف عليكم عذاب يوم كبير", "en": "And [saying], \"Seek forgiveness of your Lord and repent to Him, [and] He will let you enjoy a good provision for a specified term and give every doer of favor his favor. But if you turn away, then indeed, I fear for you the punishment of a great Day.", "u": "https://quran.com/ar/11/3"}, {"k": "11:11", "s": 11, "a": 11, "sa": "سُورَةُ هُودٍ", "se": "Hud", "st": "Hud", "r": "Meccan", "c": "Maghfirah (Noun)", "cu": true, "mw": ["مغفرة"], "ar": "إِلَّا ٱلَّذِينَ صَبَرُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ أُو۟لَٰٓئِكَ لَهُم مَّغْفِرَةٌۭ وَأَجْرٌۭ كَبِيرٌۭ", "si": "إلا الذين صبروا وعملوا الصالحات أولئك لهم مغفرة وأجر كبير", "en": "Except for those who are patient and do righteous deeds; those will have forgiveness and great reward.", "u": "https://quran.com/ar/11/11"}, {"k": "11:41", "s": 11, "a": 41, "sa": "سُورَةُ هُودٍ", "se": "Hud", "st": "Hud", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["لغفور"], "ar": "۞ وَقَالَ ٱرْكَبُوا۟ فِيهَا بِسْمِ ٱللَّهِ مَجْر۪ىٰهَا وَمُرْسَىٰهَآ ۚ إِنَّ رَبِّى لَغَفُورٌۭ رَّحِيمٌۭ", "si": "۞ وقال اركبوا فيها بسم الله مجراها ومرساها ۚ إن ربي لغفور رحيم", "en": "And [Noah] said, \"Embark therein; in the name of Allah is its course and its anchorage. Indeed, my Lord is Forgiving and Merciful.\"", "u": "https://quran.com/ar/11/41"}, {"k": "11:47", "s": 11, "a": 47, "sa": "سُورَةُ هُودٍ", "se": "Hud", "st": "Hud", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["تغفر"], "ar": "قَالَ رَبِّ إِنِّىٓ أَعُوذُ بِكَ أَنْ أَسْـَٔلَكَ مَا لَيْسَ لِى بِهِۦ عِلْمٌۭ ۖ وَإِلَّا تَغْفِرْ لِى وَتَرْحَمْنِىٓ أَكُن مِّنَ ٱلْخَٰسِرِينَ", "si": "قال رب إني أعوذ بك أن أسألك ما ليس لي به علم ۖ وإلا تغفر لي وترحمني أكن من الخاسرين", "en": "[Noah] said, \"My Lord, I seek refuge in You from asking that of which I have no knowledge. And unless You forgive me and have mercy upon me, I will be among the losers.\"", "u": "https://quran.com/ar/11/47"}, {"k": "11:52", "s": 11, "a": 52, "sa": "سُورَةُ هُودٍ", "se": "Hud", "st": "Hud", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["استغفروا"], "ar": "وَيَٰقَوْمِ ٱسْتَغْفِرُوا۟ رَبَّكُمْ ثُمَّ تُوبُوٓا۟ إِلَيْهِ يُرْسِلِ ٱلسَّمَآءَ عَلَيْكُم مِّدْرَارًۭا وَيَزِدْكُمْ قُوَّةً إِلَىٰ قُوَّتِكُمْ وَلَا تَتَوَلَّوْا۟ مُجْرِمِينَ", "si": "ويا قوم استغفروا ربكم ثم توبوا إليه يرسل السماء عليكم مدرارا ويزدكم قوة إلى قوتكم ولا تتولوا مجرمين", "en": "And O my people, ask forgiveness of your Lord and then repent to Him. He will send [rain from] the sky upon you in showers and increase you in strength [added] to your strength. And do not turn away, [being] criminals.\"", "u": "https://quran.com/ar/11/52"}, {"k": "11:61", "s": 11, "a": 61, "sa": "سُورَةُ هُودٍ", "se": "Hud", "st": "Hud", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["فاستغفروه"], "ar": "۞ وَإِلَىٰ ثَمُودَ أَخَاهُمْ صَٰلِحًۭا ۚ قَالَ يَٰقَوْمِ ٱعْبُدُوا۟ ٱللَّهَ مَا لَكُم مِّنْ إِلَٰهٍ غَيْرُهُۥ ۖ هُوَ أَنشَأَكُم مِّنَ ٱلْأَرْضِ وَٱسْتَعْمَرَكُمْ فِيهَا فَٱسْتَغْفِرُوهُ ثُمَّ تُوبُوٓا۟ إِلَيْهِ ۚ إِنَّ رَبِّى قَرِيبٌۭ مُّجِيبٌۭ", "si": "۞ وإلى ثمود أخاهم صالحا ۚ قال يا قوم اعبدوا الله ما لكم من إله غيره ۖ هو أنشأكم من الأرض واستعمركم فيها فاستغفروه ثم توبوا إليه ۚ إن ربي قريب مجيب", "en": "And to Thamud [We sent] their brother Salih. He said, \"O my people, worship Allah; you have no deity other than Him. He has produced you from the earth and settled you in it, so ask forgiveness of Him and then repent to Him. Indeed, my Lord is near and responsive.\"", "u": "https://quran.com/ar/11/61"}, {"k": "11:90", "s": 11, "a": 90, "sa": "سُورَةُ هُودٍ", "se": "Hud", "st": "Hud", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["واستغفروا"], "ar": "وَٱسْتَغْفِرُوا۟ رَبَّكُمْ ثُمَّ تُوبُوٓا۟ إِلَيْهِ ۚ إِنَّ رَبِّى رَحِيمٌۭ وَدُودٌۭ", "si": "واستغفروا ربكم ثم توبوا إليه ۚ إن ربي رحيم ودود", "en": "And ask forgiveness of your Lord and then repent to Him. Indeed, my Lord is Merciful and Affectionate.\"", "u": "https://quran.com/ar/11/90"}, {"k": "12:29", "s": 12, "a": 29, "sa": "سُورَةُ يُوسُفَ", "se": "Yusuf", "st": "Joseph", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["واستغفري"], "ar": "يُوسُفُ أَعْرِضْ عَنْ هَٰذَا ۚ وَٱسْتَغْفِرِى لِذَنۢبِكِ ۖ إِنَّكِ كُنتِ مِنَ ٱلْخَاطِـِٔينَ", "si": "يوسف أعرض عن هذا ۚ واستغفري لذنبك ۖ إنك كنت من الخاطئين", "en": "Joseph, ignore this. And, [my wife], ask forgiveness for your sin. Indeed, you were of the sinful.\"", "u": "https://quran.com/ar/12/29"}, {"k": "12:53", "s": 12, "a": 53, "sa": "سُورَةُ يُوسُفَ", "se": "Yusuf", "st": "Joseph", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "۞ وَمَآ أُبَرِّئُ نَفْسِىٓ ۚ إِنَّ ٱلنَّفْسَ لَأَمَّارَةٌۢ بِٱلسُّوٓءِ إِلَّا مَا رَحِمَ رَبِّىٓ ۚ إِنَّ رَبِّى غَفُورٌۭ رَّحِيمٌۭ", "si": "۞ وما أبرئ نفسي ۚ إن النفس لأمارة بالسوء إلا ما رحم ربي ۚ إن ربي غفور رحيم", "en": "And I do not acquit myself. Indeed, the soul is a persistent enjoiner of evil, except those upon which my Lord has mercy. Indeed, my Lord is Forgiving and Merciful.\"", "u": "https://quran.com/ar/12/53"}, {"k": "12:92", "s": 12, "a": 92, "sa": "سُورَةُ يُوسُفَ", "se": "Yusuf", "st": "Joseph", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["يغفر"], "ar": "قَالَ لَا تَثْرِيبَ عَلَيْكُمُ ٱلْيَوْمَ ۖ يَغْفِرُ ٱللَّهُ لَكُمْ ۖ وَهُوَ أَرْحَمُ ٱلرَّٰحِمِينَ", "si": "قال لا تثريب عليكم اليوم ۖ يغفر الله لكم ۖ وهو أرحم الراحمين", "en": "He said, \"No blame will there be upon you today. Allah will forgive you; and He is the most merciful of the merciful.\"", "u": "https://quran.com/ar/12/92"}, {"k": "12:97", "s": 12, "a": 97, "sa": "سُورَةُ يُوسُفَ", "se": "Yusuf", "st": "Joseph", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["استغفر"], "ar": "قَالُوا۟ يَٰٓأَبَانَا ٱسْتَغْفِرْ لَنَا ذُنُوبَنَآ إِنَّا كُنَّا خَٰطِـِٔينَ", "si": "قالوا يا أبانا استغفر لنا ذنوبنا إنا كنا خاطئين", "en": "They said, \"O our father, ask for us forgiveness of our sins; indeed, we have been sinners.\"", "u": "https://quran.com/ar/12/97"}, {"k": "12:98", "s": 12, "a": 98, "sa": "سُورَةُ يُوسُفَ", "se": "Yusuf", "st": "Joseph", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["أستغفر", "الغفور"], "ar": "قَالَ سَوْفَ أَسْتَغْفِرُ لَكُمْ رَبِّىٓ ۖ إِنَّهُۥ هُوَ ٱلْغَفُورُ ٱلرَّحِيمُ", "si": "قال سوف أستغفر لكم ربي ۖ إنه هو الغفور الرحيم", "en": "He said, \"I will ask forgiveness for you from my Lord. Indeed, it is He who is the Forgiving, the Merciful.\"", "u": "https://quran.com/ar/12/98"}, {"k": "13:6", "s": 13, "a": 6, "sa": "سُورَةُ الرَّعۡدِ", "se": "Ar-Ra'd", "st": "The Thunder", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": true, "mw": ["مغفرة"], "ar": "وَيَسْتَعْجِلُونَكَ بِٱلسَّيِّئَةِ قَبْلَ ٱلْحَسَنَةِ وَقَدْ خَلَتْ مِن قَبْلِهِمُ ٱلْمَثُلَٰتُ ۗ وَإِنَّ رَبَّكَ لَذُو مَغْفِرَةٍۢ لِّلنَّاسِ عَلَىٰ ظُلْمِهِمْ ۖ وَإِنَّ رَبَّكَ لَشَدِيدُ ٱلْعِقَابِ", "si": "ويستعجلونك بالسيئة قبل الحسنة وقد خلت من قبلهم المثلات ۗ وإن ربك لذو مغفرة للناس على ظلمهم ۖ وإن ربك لشديد العقاب", "en": "They impatiently urge you to bring about evil before good, while there has already occurred before them similar punishments [to what they demand]. And indeed, your Lord is full of forgiveness for the people despite their wrongdoing, and indeed, your Lord is severe in penalty.", "u": "https://quran.com/ar/13/6"}, {"k": "14:10", "s": 14, "a": 10, "sa": "سُورَةُ إِبۡرَاهِيمَ", "se": "Ibrahim", "st": "Abraham", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": true, "mw": ["ليغفر"], "ar": "۞ قَالَتْ رُسُلُهُمْ أَفِى ٱللَّهِ شَكٌّۭ فَاطِرِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۖ يَدْعُوكُمْ لِيَغْفِرَ لَكُم مِّن ذُنُوبِكُمْ وَيُؤَخِّرَكُمْ إِلَىٰٓ أَجَلٍۢ مُّسَمًّۭى ۚ قَالُوٓا۟ إِنْ أَنتُمْ إِلَّا بَشَرٌۭ مِّثْلُنَا تُرِيدُونَ أَن تَصُدُّونَا عَمَّا كَانَ يَعْبُدُ ءَابَآؤُنَا فَأْتُونَا بِسُلْطَٰنٍۢ مُّبِينٍۢ", "si": "۞ قالت رسلهم أفي الله شك فاطر السماوات والأرض ۖ يدعوكم ليغفر لكم من ذنوبكم ويؤخركم إلى أجل مسمى ۚ قالوا إن أنتم إلا بشر مثلنا تريدون أن تصدونا عما كان يعبد آباؤنا فأتونا بسلطان مبين", "en": "Their messengers said, \"Can there be doubt about Allah, Creator of the heavens and earth? He invites you that He may forgive you of your sins, and He delays your death for a specified term.\" They said, \"You are not but men like us who wish to avert us from what our fathers were worshipping. So bring us a clear authority.\"", "u": "https://quran.com/ar/14/10"}, {"k": "14:36", "s": 14, "a": 36, "sa": "سُورَةُ إِبۡرَاهِيمَ", "se": "Ibrahim", "st": "Abraham", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "رَبِّ إِنَّهُنَّ أَضْلَلْنَ كَثِيرًۭا مِّنَ ٱلنَّاسِ ۖ فَمَن تَبِعَنِى فَإِنَّهُۥ مِنِّى ۖ وَمَنْ عَصَانِى فَإِنَّكَ غَفُورٌۭ رَّحِيمٌۭ", "si": "رب إنهن أضللن كثيرا من الناس ۖ فمن تبعني فإنه مني ۖ ومن عصاني فإنك غفور رحيم", "en": "My Lord, indeed they have led astray many among the people. So whoever follows me - then he is of me; and whoever disobeys me - indeed, You are [yet] Forgiving and Merciful.", "u": "https://quran.com/ar/14/36"}, {"k": "14:41", "s": 14, "a": 41, "sa": "سُورَةُ إِبۡرَاهِيمَ", "se": "Ibrahim", "st": "Abraham", "r": "Meccan", "c": "Ighfir (Imperative)", "cu": true, "mw": ["اغفر"], "ar": "رَبَّنَا ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ ٱلْحِسَابُ", "si": "ربنا اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب", "en": "Our Lord, forgive me and my parents and the believers the Day the account is established.\"", "u": "https://quran.com/ar/14/41"}, {"k": "15:49", "s": 15, "a": 49, "sa": "سُورَةُ الحِجۡرِ", "se": "Al-Hijr", "st": "The Rock", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["الغفور"], "ar": "۞ نَبِّئْ عِبَادِىٓ أَنِّىٓ أَنَا ٱلْغَفُورُ ٱلرَّحِيمُ", "si": "۞ نبئ عبادي أني أنا الغفور الرحيم", "en": "[O Muhammad], inform My servants that it is I who am the Forgiving, the Merciful.", "u": "https://quran.com/ar/15/49"}, {"k": "16:18", "s": 16, "a": 18, "sa": "سُورَةُ النَّحۡلِ", "se": "An-Nahl", "st": "The Bee", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["لغفور"], "ar": "وَإِن تَعُدُّوا۟ نِعْمَةَ ٱللَّهِ لَا تُحْصُوهَآ ۗ إِنَّ ٱللَّهَ لَغَفُورٌۭ رَّحِيمٌۭ", "si": "وإن تعدوا نعمة الله لا تحصوها ۗ إن الله لغفور رحيم", "en": "And if you should count the favors of Allah, you could not enumerate them. Indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/16/18"}, {"k": "16:110", "s": 16, "a": 110, "sa": "سُورَةُ النَّحۡلِ", "se": "An-Nahl", "st": "The Bee", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["لغفور"], "ar": "ثُمَّ إِنَّ رَبَّكَ لِلَّذِينَ هَاجَرُوا۟ مِنۢ بَعْدِ مَا فُتِنُوا۟ ثُمَّ جَٰهَدُوا۟ وَصَبَرُوٓا۟ إِنَّ رَبَّكَ مِنۢ بَعْدِهَا لَغَفُورٌۭ رَّحِيمٌۭ", "si": "ثم إن ربك للذين هاجروا من بعد ما فتنوا ثم جاهدوا وصبروا إن ربك من بعدها لغفور رحيم", "en": "Then, indeed your Lord, to those who emigrated after they had been compelled [to renounce their religion] and thereafter fought [for the cause of Allah] and were patient - indeed, your Lord, after that, is Forgiving and Merciful", "u": "https://quran.com/ar/16/110"}, {"k": "16:115", "s": 16, "a": 115, "sa": "سُورَةُ النَّحۡلِ", "se": "An-Nahl", "st": "The Bee", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "إِنَّمَا حَرَّمَ عَلَيْكُمُ ٱلْمَيْتَةَ وَٱلدَّمَ وَلَحْمَ ٱلْخِنزِيرِ وَمَآ أُهِلَّ لِغَيْرِ ٱللَّهِ بِهِۦ ۖ فَمَنِ ٱضْطُرَّ غَيْرَ بَاغٍۢ وَلَا عَادٍۢ فَإِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ", "si": "إنما حرم عليكم الميتة والدم ولحم الخنزير وما أهل لغير الله به ۖ فمن اضطر غير باغ ولا عاد فإن الله غفور رحيم", "en": "He has only forbidden to you dead animals, blood, the flesh of swine, and that which has been dedicated to other than Allah. But whoever is forced [by necessity], neither desiring [it] nor transgressing [its limit] - then indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/16/115"}, {"k": "16:119", "s": 16, "a": 119, "sa": "سُورَةُ النَّحۡلِ", "se": "An-Nahl", "st": "The Bee", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["لغفور"], "ar": "ثُمَّ إِنَّ رَبَّكَ لِلَّذِينَ عَمِلُوا۟ ٱلسُّوٓءَ بِجَهَٰلَةٍۢ ثُمَّ تَابُوا۟ مِنۢ بَعْدِ ذَٰلِكَ وَأَصْلَحُوٓا۟ إِنَّ رَبَّكَ مِنۢ بَعْدِهَا لَغَفُورٌۭ رَّحِيمٌ", "si": "ثم إن ربك للذين عملوا السوء بجهالة ثم تابوا من بعد ذلك وأصلحوا إن ربك من بعدها لغفور رحيم", "en": "Then, indeed your Lord, to those who have done wrong out of ignorance and then repent after that and correct themselves - indeed, your Lord, thereafter, is Forgiving and Merciful.", "u": "https://quran.com/ar/16/119"}, {"k": "17:25", "s": 17, "a": 25, "sa": "سُورَةُ الإِسۡرَاءِ", "se": "Al-Israa", "st": "The Night Journey", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غفورا"], "ar": "رَّبُّكُمْ أَعْلَمُ بِمَا فِى نُفُوسِكُمْ ۚ إِن تَكُونُوا۟ صَٰلِحِينَ فَإِنَّهُۥ كَانَ لِلْأَوَّٰبِينَ غَفُورًۭا", "si": "ربكم أعلم بما في نفوسكم ۚ إن تكونوا صالحين فإنه كان للأوابين غفورا", "en": "Your Lord is most knowing of what is within yourselves. If you should be righteous [in intention] - then indeed He is ever, to the often returning [to Him], Forgiving.", "u": "https://quran.com/ar/17/25"}, {"k": "17:44", "s": 17, "a": 44, "sa": "سُورَةُ الإِسۡرَاءِ", "se": "Al-Israa", "st": "The Night Journey", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غفورا"], "ar": "تُسَبِّحُ لَهُ ٱلسَّمَٰوَٰتُ ٱلسَّبْعُ وَٱلْأَرْضُ وَمَن فِيهِنَّ ۚ وَإِن مِّن شَىْءٍ إِلَّا يُسَبِّحُ بِحَمْدِهِۦ وَلَٰكِن لَّا تَفْقَهُونَ تَسْبِيحَهُمْ ۗ إِنَّهُۥ كَانَ حَلِيمًا غَفُورًۭا", "si": "تسبح له السماوات السبع والأرض ومن فيهن ۚ وإن من شيء إلا يسبح بحمده ولكن لا تفقهون تسبيحهم ۗ إنه كان حليما غفورا", "en": "The seven heavens and the earth and whatever is in them exalt Him. And there is not a thing except that it exalts [Allah] by His praise, but you do not understand their [way of] exalting. Indeed, He is ever Forbearing and Forgiving.", "u": "https://quran.com/ar/17/44"}, {"k": "18:55", "s": 18, "a": 55, "sa": "سُورَةُ الكَهۡفِ", "se": "Al-Kahf", "st": "The Cave", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["ويستغفروا"], "ar": "وَمَا مَنَعَ ٱلنَّاسَ أَن يُؤْمِنُوٓا۟ إِذْ جَآءَهُمُ ٱلْهُدَىٰ وَيَسْتَغْفِرُوا۟ رَبَّهُمْ إِلَّآ أَن تَأْتِيَهُمْ سُنَّةُ ٱلْأَوَّلِينَ أَوْ يَأْتِيَهُمُ ٱلْعَذَابُ قُبُلًۭا", "si": "وما منع الناس أن يؤمنوا إذ جاءهم الهدى ويستغفروا ربهم إلا أن تأتيهم سنة الأولين أو يأتيهم العذاب قبلا", "en": "And nothing has prevented the people from believing when guidance came to them and from asking forgiveness of their Lord except that there [must] befall them the [accustomed] precedent of the former peoples or that the punishment should come [directly] before them.", "u": "https://quran.com/ar/18/55"}, {"k": "18:58", "s": 18, "a": 58, "sa": "سُورَةُ الكَهۡفِ", "se": "Al-Kahf", "st": "The Cave", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["الغفور"], "ar": "وَرَبُّكَ ٱلْغَفُورُ ذُو ٱلرَّحْمَةِ ۖ لَوْ يُؤَاخِذُهُم بِمَا كَسَبُوا۟ لَعَجَّلَ لَهُمُ ٱلْعَذَابَ ۚ بَل لَّهُم مَّوْعِدٌۭ لَّن يَجِدُوا۟ مِن دُونِهِۦ مَوْئِلًۭا", "si": "وربك الغفور ذو الرحمة ۖ لو يؤاخذهم بما كسبوا لعجل لهم العذاب ۚ بل لهم موعد لن يجدوا من دونه موئلا", "en": "And your Lord is the Forgiving, full of mercy. If He were to impose blame upon them for what they earned, He would have hastened for them the punishment. Rather, for them is an appointment from which they will never find an escape.", "u": "https://quran.com/ar/18/58"}, {"k": "19:47", "s": 19, "a": 47, "sa": "سُورَةُ مَرۡيَمَ", "se": "Maryam", "st": "Mary", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["سأستغفر"], "ar": "قَالَ سَلَٰمٌ عَلَيْكَ ۖ سَأَسْتَغْفِرُ لَكَ رَبِّىٓ ۖ إِنَّهُۥ كَانَ بِى حَفِيًّۭا", "si": "قال سلام عليك ۖ سأستغفر لك ربي ۖ إنه كان بي حفيا", "en": "[Abraham] said, \"Peace will be upon you. I will ask forgiveness for you of my Lord. Indeed, He is ever gracious to me.", "u": "https://quran.com/ar/19/47"}, {"k": "20:73", "s": 20, "a": 73, "sa": "سُورَةُ طه", "se": "Taa-Haa", "st": "Taa-Haa", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["ليغفر"], "ar": "إِنَّآ ءَامَنَّا بِرَبِّنَا لِيَغْفِرَ لَنَا خَطَٰيَٰنَا وَمَآ أَكْرَهْتَنَا عَلَيْهِ مِنَ ٱلسِّحْرِ ۗ وَٱللَّهُ خَيْرٌۭ وَأَبْقَىٰٓ", "si": "إنا آمنا بربنا ليغفر لنا خطايانا وما أكرهتنا عليه من السحر ۗ والله خير وأبقى", "en": "Indeed, we have believed in our Lord that He may forgive us our sins and what you compelled us [to do] of magic. And Allah is better and more enduring.\"", "u": "https://quran.com/ar/20/73"}, {"k": "20:82", "s": 20, "a": 82, "sa": "سُورَةُ طه", "se": "Taa-Haa", "st": "Taa-Haa", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["لغفار"], "ar": "وَإِنِّى لَغَفَّارٌۭ لِّمَن تَابَ وَءَامَنَ وَعَمِلَ صَٰلِحًۭا ثُمَّ ٱهْتَدَىٰ", "si": "وإني لغفار لمن تاب وآمن وعمل صالحا ثم اهتدى", "en": "But indeed, I am the Perpetual Forgiver of whoever repents and believes and does righteousness and then continues in guidance.", "u": "https://quran.com/ar/20/82"}, {"k": "22:50", "s": 22, "a": 50, "sa": "سُورَةُ الحَجِّ", "se": "Al-Hajj", "st": "The Pilgrimage", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": true, "mw": ["مغفرة"], "ar": "فَٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ لَهُم مَّغْفِرَةٌۭ وَرِزْقٌۭ كَرِيمٌۭ", "si": "فالذين آمنوا وعملوا الصالحات لهم مغفرة ورزق كريم", "en": "And those who have believed and done righteous deeds - for them is forgiveness and noble provision.", "u": "https://quran.com/ar/22/50"}, {"k": "22:60", "s": 22, "a": 60, "sa": "سُورَةُ الحَجِّ", "se": "Al-Hajj", "st": "The Pilgrimage", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "۞ ذَٰلِكَ وَمَنْ عَاقَبَ بِمِثْلِ مَا عُوقِبَ بِهِۦ ثُمَّ بُغِىَ عَلَيْهِ لَيَنصُرَنَّهُ ٱللَّهُ ۗ إِنَّ ٱللَّهَ لَعَفُوٌّ غَفُورٌۭ", "si": "۞ ذلك ومن عاقب بمثل ما عوقب به ثم بغي عليه لينصرنه الله ۗ إن الله لعفو غفور", "en": "That [is so]. And whoever responds [to injustice] with the equivalent of that with which he was harmed and then is tyrannized - Allah will surely aid him. Indeed, Allah is Pardoning and Forgiving.", "u": "https://quran.com/ar/22/60"}, {"k": "23:109", "s": 23, "a": 109, "sa": "سُورَةُ المُؤۡمِنُونَ", "se": "Al-Muminoon", "st": "The Believers", "r": "Meccan", "c": "Ighfir (Imperative)", "cu": true, "mw": ["فاغفر"], "ar": "إِنَّهُۥ كَانَ فَرِيقٌۭ مِّنْ عِبَادِى يَقُولُونَ رَبَّنَآ ءَامَنَّا فَٱغْفِرْ لَنَا وَٱرْحَمْنَا وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ", "si": "إنه كان فريق من عبادي يقولون ربنا آمنا فاغفر لنا وارحمنا وأنت خير الراحمين", "en": "Indeed, there was a party of My servants who said, 'Our Lord, we have believed, so forgive us and have mercy upon us, and You are the best of the merciful.'", "u": "https://quran.com/ar/23/109"}, {"k": "23:118", "s": 23, "a": 118, "sa": "سُورَةُ المُؤۡمِنُونَ", "se": "Al-Muminoon", "st": "The Believers", "r": "Meccan", "c": "Ighfir (Imperative)", "cu": true, "mw": ["اغفر"], "ar": "وَقُل رَّبِّ ٱغْفِرْ وَٱرْحَمْ وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ", "si": "وقل رب اغفر وارحم وأنت خير الراحمين", "en": "And, [O Muhammad], say, \"My Lord, forgive and have mercy, and You are the best of the merciful.\"", "u": "https://quran.com/ar/23/118"}, {"k": "24:5", "s": 24, "a": 5, "sa": "سُورَةُ النُّورِ", "se": "An-Noor", "st": "The Light", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "إِلَّا ٱلَّذِينَ تَابُوا۟ مِنۢ بَعْدِ ذَٰلِكَ وَأَصْلَحُوا۟ فَإِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ", "si": "إلا الذين تابوا من بعد ذلك وأصلحوا فإن الله غفور رحيم", "en": "Except for those who repent thereafter and reform, for indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/24/5"}, {"k": "24:22", "s": 24, "a": 22, "sa": "سُورَةُ النُّورِ", "se": "An-Noor", "st": "The Light", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": true, "mw": ["يغفر", "غفور"], "ar": "وَلَا يَأْتَلِ أُو۟لُوا۟ ٱلْفَضْلِ مِنكُمْ وَٱلسَّعَةِ أَن يُؤْتُوٓا۟ أُو۟لِى ٱلْقُرْبَىٰ وَٱلْمَسَٰكِينَ وَٱلْمُهَٰجِرِينَ فِى سَبِيلِ ٱللَّهِ ۖ وَلْيَعْفُوا۟ وَلْيَصْفَحُوٓا۟ ۗ أَلَا تُحِبُّونَ أَن يَغْفِرَ ٱللَّهُ لَكُمْ ۗ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌ", "si": "ولا يأتل أولو الفضل منكم والسعة أن يؤتوا أولي القربى والمساكين والمهاجرين في سبيل الله ۖ وليعفوا وليصفحوا ۗ ألا تحبون أن يغفر الله لكم ۗ والله غفور رحيم", "en": "And let not those of virtue among you and wealth swear not to give [aid] to their relatives and the needy and the emigrants for the cause of Allah, and let them pardon and overlook. Would you not like that Allah should forgive you? And Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/24/22"}, {"k": "24:26", "s": 24, "a": 26, "sa": "سُورَةُ النُّورِ", "se": "An-Noor", "st": "The Light", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": false, "mw": ["مغفرة"], "ar": "ٱلْخَبِيثَٰتُ لِلْخَبِيثِينَ وَٱلْخَبِيثُونَ لِلْخَبِيثَٰتِ ۖ وَٱلطَّيِّبَٰتُ لِلطَّيِّبِينَ وَٱلطَّيِّبُونَ لِلطَّيِّبَٰتِ ۚ أُو۟لَٰٓئِكَ مُبَرَّءُونَ مِمَّا يَقُولُونَ ۖ لَهُم مَّغْفِرَةٌۭ وَرِزْقٌۭ كَرِيمٌۭ", "si": "الخبيثات للخبيثين والخبيثون للخبيثات ۖ والطيبات للطيبين والطيبون للطيبات ۚ أولئك مبرءون مما يقولون ۖ لهم مغفرة ورزق كريم", "en": "Evil words are for evil men, and evil men are [subjected] to evil words. And good words are for good men, and good men are [an object] of good words. Those [good people] are declared innocent of what the slanderers say. For them is forgiveness and noble provision.", "u": "https://quran.com/ar/24/26"}, {"k": "24:33", "s": 24, "a": 33, "sa": "سُورَةُ النُّورِ", "se": "An-Noor", "st": "The Light", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "وَلْيَسْتَعْفِفِ ٱلَّذِينَ لَا يَجِدُونَ نِكَاحًا حَتَّىٰ يُغْنِيَهُمُ ٱللَّهُ مِن فَضْلِهِۦ ۗ وَٱلَّذِينَ يَبْتَغُونَ ٱلْكِتَٰبَ مِمَّا مَلَكَتْ أَيْمَٰنُكُمْ فَكَاتِبُوهُمْ إِنْ عَلِمْتُمْ فِيهِمْ خَيْرًۭا ۖ وَءَاتُوهُم مِّن مَّالِ ٱللَّهِ ٱلَّذِىٓ ءَاتَىٰكُمْ ۚ وَلَا تُكْرِهُوا۟ فَتَيَٰتِكُمْ عَلَى ٱلْبِغَآءِ إِنْ أَرَدْنَ تَحَصُّنًۭا لِّتَبْتَغُوا۟ عَرَضَ ٱلْحَيَوٰةِ ٱلدُّنْيَا ۚ وَمَن يُكْرِههُّنَّ فَإِنَّ ٱللَّهَ مِنۢ بَعْدِ إِكْرَٰهِهِنَّ غَفُورٌۭ رَّحِيمٌۭ", "si": "وليستعفف الذين لا يجدون نكاحا حتى يغنيهم الله من فضله ۗ والذين يبتغون الكتاب مما ملكت أيمانكم فكاتبوهم إن علمتم فيهم خيرا ۖ وآتوهم من مال الله الذي آتاكم ۚ ولا تكرهوا فتياتكم على البغاء إن أردن تحصنا لتبتغوا عرض الحياة الدنيا ۚ ومن يكرههن فإن الله من بعد إكراههن غفور رحيم", "en": "But let them who find not [the means for] marriage abstain [from sexual relations] until Allah enriches them from His bounty. And those who seek a contract [for eventual emancipation] from among whom your right hands possess - then make a contract with them if you know there is within them goodness and give them from the wealth of Allah which He has given you. And do not compel your slave girls to prostitution, if they desire chastity, to seek [thereby] the temporary interests of worldly life. And if someone should compel them, then indeed, Allah is [to them], after their compulsion, Forgiving and Merciful.", "u": "https://quran.com/ar/24/33"}, {"k": "24:62", "s": 24, "a": 62, "sa": "سُورَةُ النُّورِ", "se": "An-Noor", "st": "The Light", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["واستغفر", "غفور"], "ar": "إِنَّمَا ٱلْمُؤْمِنُونَ ٱلَّذِينَ ءَامَنُوا۟ بِٱللَّهِ وَرَسُولِهِۦ وَإِذَا كَانُوا۟ مَعَهُۥ عَلَىٰٓ أَمْرٍۢ جَامِعٍۢ لَّمْ يَذْهَبُوا۟ حَتَّىٰ يَسْتَـْٔذِنُوهُ ۚ إِنَّ ٱلَّذِينَ يَسْتَـْٔذِنُونَكَ أُو۟لَٰٓئِكَ ٱلَّذِينَ يُؤْمِنُونَ بِٱللَّهِ وَرَسُولِهِۦ ۚ فَإِذَا ٱسْتَـْٔذَنُوكَ لِبَعْضِ شَأْنِهِمْ فَأْذَن لِّمَن شِئْتَ مِنْهُمْ وَٱسْتَغْفِرْ لَهُمُ ٱللَّهَ ۚ إِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ", "si": "إنما المؤمنون الذين آمنوا بالله ورسوله وإذا كانوا معه على أمر جامع لم يذهبوا حتى يستأذنوه ۚ إن الذين يستأذنونك أولئك الذين يؤمنون بالله ورسوله ۚ فإذا استأذنوك لبعض شأنهم فأذن لمن شئت منهم واستغفر لهم الله ۚ إن الله غفور رحيم", "en": "The believers are only those who believe in Allah and His Messenger and, when they are [meeting] with him for a matter of common interest, do not depart until they have asked his permission. Indeed, those who ask your permission, [O Muhammad] - those are the ones who believe in Allah and His Messenger. So when they ask your permission for something of their affairs, then give permission to whom you will among them and ask forgiveness for them of Allah. Indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/24/62"}, {"k": "25:6", "s": 25, "a": 6, "sa": "سُورَةُ الفُرۡقَانِ", "se": "Al-Furqaan", "st": "The Criterion", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غفورا"], "ar": "قُلْ أَنزَلَهُ ٱلَّذِى يَعْلَمُ ٱلسِّرَّ فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۚ إِنَّهُۥ كَانَ غَفُورًۭا رَّحِيمًۭا", "si": "قل أنزله الذي يعلم السر في السماوات والأرض ۚ إنه كان غفورا رحيما", "en": "Say, [O Muhammad], \"It has been revealed by He who knows [every] secret within the heavens and the earth. Indeed, He is ever Forgiving and Merciful.\"", "u": "https://quran.com/ar/25/6"}, {"k": "25:70", "s": 25, "a": 70, "sa": "سُورَةُ الفُرۡقَانِ", "se": "Al-Furqaan", "st": "The Criterion", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غفورا"], "ar": "إِلَّا مَن تَابَ وَءَامَنَ وَعَمِلَ عَمَلًۭا صَٰلِحًۭا فَأُو۟لَٰٓئِكَ يُبَدِّلُ ٱللَّهُ سَيِّـَٔاتِهِمْ حَسَنَٰتٍۢ ۗ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًۭا", "si": "إلا من تاب وآمن وعمل عملا صالحا فأولئك يبدل الله سيئاتهم حسنات ۗ وكان الله غفورا رحيما", "en": "Except for those who repent, believe and do righteous work. For them Allah will replace their evil deeds with good. And ever is Allah Forgiving and Merciful.", "u": "https://quran.com/ar/25/70"}, {"k": "26:51", "s": 26, "a": 51, "sa": "سُورَةُ الشُّعَرَاءِ", "se": "Ash-Shu'araa", "st": "The Poets", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": true, "mw": ["يغفر"], "ar": "إِنَّا نَطْمَعُ أَن يَغْفِرَ لَنَا رَبُّنَا خَطَٰيَٰنَآ أَن كُنَّآ أَوَّلَ ٱلْمُؤْمِنِينَ", "si": "إنا نطمع أن يغفر لنا ربنا خطايانا أن كنا أول المؤمنين", "en": "Indeed, we aspire that our Lord will forgive us our sins because we were the first of the believers.\"", "u": "https://quran.com/ar/26/51"}, {"k": "26:82", "s": 26, "a": 82, "sa": "سُورَةُ الشُّعَرَاءِ", "se": "Ash-Shu'araa", "st": "The Poets", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": true, "mw": ["يغفر"], "ar": "وَٱلَّذِىٓ أَطْمَعُ أَن يَغْفِرَ لِى خَطِيٓـَٔتِى يَوْمَ ٱلدِّينِ", "si": "والذي أطمع أن يغفر لي خطيئتي يوم الدين", "en": "And who I aspire that He will forgive me my sin on the Day of Recompense.\"", "u": "https://quran.com/ar/26/82"}, {"k": "26:86", "s": 26, "a": 86, "sa": "سُورَةُ الشُّعَرَاءِ", "se": "Ash-Shu'araa", "st": "The Poets", "r": "Meccan", "c": "Ighfir (Imperative)", "cu": true, "mw": ["واغفر"], "ar": "وَٱغْفِرْ لِأَبِىٓ إِنَّهُۥ كَانَ مِنَ ٱلضَّآلِّينَ", "si": "واغفر لأبي إنه كان من الضالين", "en": "And forgive my father. Indeed, he has been of those astray.", "u": "https://quran.com/ar/26/86"}, {"k": "27:11", "s": 27, "a": 11, "sa": "سُورَةُ النَّمۡلِ", "se": "An-Naml", "st": "The Ant", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "إِلَّا مَن ظَلَمَ ثُمَّ بَدَّلَ حُسْنًۢا بَعْدَ سُوٓءٍۢ فَإِنِّى غَفُورٌۭ رَّحِيمٌۭ", "si": "إلا من ظلم ثم بدل حسنا بعد سوء فإني غفور رحيم", "en": "Otherwise, he who wrongs, then substitutes good after evil - indeed, I am Forgiving and Merciful.", "u": "https://quran.com/ar/27/11"}, {"k": "27:46", "s": 27, "a": 46, "sa": "سُورَةُ النَّمۡلِ", "se": "An-Naml", "st": "The Ant", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["تستغفرون"], "ar": "قَالَ يَٰقَوْمِ لِمَ تَسْتَعْجِلُونَ بِٱلسَّيِّئَةِ قَبْلَ ٱلْحَسَنَةِ ۖ لَوْلَا تَسْتَغْفِرُونَ ٱللَّهَ لَعَلَّكُمْ تُرْحَمُونَ", "si": "قال يا قوم لم تستعجلون بالسيئة قبل الحسنة ۖ لولا تستغفرون الله لعلكم ترحمون", "en": "He said, \"O my people, why are you impatient for evil instead of good? Why do you not seek forgiveness of Allah that you may receive mercy?\"", "u": "https://quran.com/ar/27/46"}, {"k": "28:16", "s": 28, "a": 16, "sa": "سُورَةُ القَصَصِ", "se": "Al-Qasas", "st": "The Stories", "r": "Meccan", "c": "Ighfir (Imperative)", "cu": true, "mw": ["فاغفر", "فغفر", "الغفور"], "ar": "قَالَ رَبِّ إِنِّى ظَلَمْتُ نَفْسِى فَٱغْفِرْ لِى فَغَفَرَ لَهُۥٓ ۚ إِنَّهُۥ هُوَ ٱلْغَفُورُ ٱلرَّحِيمُ", "si": "قال رب إني ظلمت نفسي فاغفر لي فغفر له ۚ إنه هو الغفور الرحيم", "en": "He said, \"My Lord, indeed I have wronged myself, so forgive me,\" and He forgave him. Indeed, He is the Forgiving, the Merciful.", "u": "https://quran.com/ar/28/16"}, {"k": "33:5", "s": 33, "a": 5, "sa": "سُورَةُ الأَحۡزَابِ", "se": "Al-Ahzaab", "st": "The Clans", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفورا"], "ar": "ٱدْعُوهُمْ لِءَابَآئِهِمْ هُوَ أَقْسَطُ عِندَ ٱللَّهِ ۚ فَإِن لَّمْ تَعْلَمُوٓا۟ ءَابَآءَهُمْ فَإِخْوَٰنُكُمْ فِى ٱلدِّينِ وَمَوَٰلِيكُمْ ۚ وَلَيْسَ عَلَيْكُمْ جُنَاحٌۭ فِيمَآ أَخْطَأْتُم بِهِۦ وَلَٰكِن مَّا تَعَمَّدَتْ قُلُوبُكُمْ ۚ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًا", "si": "ادعوهم لآبائهم هو أقسط عند الله ۚ فإن لم تعلموا آباءهم فإخوانكم في الدين ومواليكم ۚ وليس عليكم جناح فيما أخطأتم به ولكن ما تعمدت قلوبكم ۚ وكان الله غفورا رحيما", "en": "Call them by [the names of] their fathers; it is more just in the sight of Allah. But if you do not know their fathers - then they are [still] your brothers in religion and those entrusted to you. And there is no blame upon you for that in which you have erred but [only for] what your hearts intended. And ever is Allah Forgiving and Merciful.", "u": "https://quran.com/ar/33/5"}, {"k": "33:24", "s": 33, "a": 24, "sa": "سُورَةُ الأَحۡزَابِ", "se": "Al-Ahzaab", "st": "The Clans", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفورا"], "ar": "لِّيَجْزِىَ ٱللَّهُ ٱلصَّٰدِقِينَ بِصِدْقِهِمْ وَيُعَذِّبَ ٱلْمُنَٰفِقِينَ إِن شَآءَ أَوْ يَتُوبَ عَلَيْهِمْ ۚ إِنَّ ٱللَّهَ كَانَ غَفُورًۭا رَّحِيمًۭا", "si": "ليجزي الله الصادقين بصدقهم ويعذب المنافقين إن شاء أو يتوب عليهم ۚ إن الله كان غفورا رحيما", "en": "That Allah may reward the truthful for their truth and punish the hypocrites if He wills or accept their repentance. Indeed, Allah is ever Forgiving and Merciful.", "u": "https://quran.com/ar/33/24"}, {"k": "33:35", "s": 33, "a": 35, "sa": "سُورَةُ الأَحۡزَابِ", "se": "Al-Ahzaab", "st": "The Clans", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": true, "mw": ["مغفرة"], "ar": "إِنَّ ٱلْمُسْلِمِينَ وَٱلْمُسْلِمَٰتِ وَٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ وَٱلْقَٰنِتِينَ وَٱلْقَٰنِتَٰتِ وَٱلصَّٰدِقِينَ وَٱلصَّٰدِقَٰتِ وَٱلصَّٰبِرِينَ وَٱلصَّٰبِرَٰتِ وَٱلْخَٰشِعِينَ وَٱلْخَٰشِعَٰتِ وَٱلْمُتَصَدِّقِينَ وَٱلْمُتَصَدِّقَٰتِ وَٱلصَّٰٓئِمِينَ وَٱلصَّٰٓئِمَٰتِ وَٱلْحَٰفِظِينَ فُرُوجَهُمْ وَٱلْحَٰفِظَٰتِ وَٱلذَّٰكِرِينَ ٱللَّهَ كَثِيرًۭا وَٱلذَّٰكِرَٰتِ أَعَدَّ ٱللَّهُ لَهُم مَّغْفِرَةًۭ وَأَجْرًا عَظِيمًۭا", "si": "إن المسلمين والمسلمات والمؤمنين والمؤمنات والقانتين والقانتات والصادقين والصادقات والصابرين والصابرات والخاشعين والخاشعات والمتصدقين والمتصدقات والصائمين والصائمات والحافظين فروجهم والحافظات والذاكرين الله كثيرا والذاكرات أعد الله لهم مغفرة وأجرا عظيما", "en": "Indeed, the Muslim men and Muslim women, the believing men and believing women, the obedient men and obedient women, the truthful men and truthful women, the patient men and patient women, the humble men and humble women, the charitable men and charitable women, the fasting men and fasting women, the men who guard their private parts and the women who do so, and the men who remember Allah often and the women who do so - for them Allah has prepared forgiveness and a great reward.", "u": "https://quran.com/ar/33/35"}, {"k": "33:50", "s": 33, "a": 50, "sa": "سُورَةُ الأَحۡزَابِ", "se": "Al-Ahzaab", "st": "The Clans", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفورا"], "ar": "يَٰٓأَيُّهَا ٱلنَّبِىُّ إِنَّآ أَحْلَلْنَا لَكَ أَزْوَٰجَكَ ٱلَّٰتِىٓ ءَاتَيْتَ أُجُورَهُنَّ وَمَا مَلَكَتْ يَمِينُكَ مِمَّآ أَفَآءَ ٱللَّهُ عَلَيْكَ وَبَنَاتِ عَمِّكَ وَبَنَاتِ عَمَّٰتِكَ وَبَنَاتِ خَالِكَ وَبَنَاتِ خَٰلَٰتِكَ ٱلَّٰتِى هَاجَرْنَ مَعَكَ وَٱمْرَأَةًۭ مُّؤْمِنَةً إِن وَهَبَتْ نَفْسَهَا لِلنَّبِىِّ إِنْ أَرَادَ ٱلنَّبِىُّ أَن يَسْتَنكِحَهَا خَالِصَةًۭ لَّكَ مِن دُونِ ٱلْمُؤْمِنِينَ ۗ قَدْ عَلِمْنَا مَا فَرَضْنَا عَلَيْهِمْ فِىٓ أَزْوَٰجِهِمْ وَمَا مَلَكَتْ أَيْمَٰنُهُمْ لِكَيْلَا يَكُونَ عَلَيْكَ حَرَجٌۭ ۗ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًۭا", "si": "يا أيها النبي إنا أحللنا لك أزواجك اللاتي آتيت أجورهن وما ملكت يمينك مما أفاء الله عليك وبنات عمك وبنات عماتك وبنات خالك وبنات خالاتك اللاتي هاجرن معك وامرأة مؤمنة إن وهبت نفسها للنبي إن أراد النبي أن يستنكحها خالصة لك من دون المؤمنين ۗ قد علمنا ما فرضنا عليهم في أزواجهم وما ملكت أيمانهم لكيلا يكون عليك حرج ۗ وكان الله غفورا رحيما", "en": "O Prophet, indeed We have made lawful to you your wives to whom you have given their due compensation and those your right hand possesses from what Allah has returned to you [of captives] and the daughters of your paternal uncles and the daughters of your paternal aunts and the daughters of your maternal uncles and the daughters of your maternal aunts who emigrated with you and a believing woman if she gives herself to the Prophet [and] if the Prophet wishes to marry her, [this is] only for you, excluding the [other] believers. We certainly know what We have made obligatory upon them concerning their wives and those their right hands possess, [but this is for you] in order that there will be upon you no discomfort. And ever is Allah Forgiving and Merciful.", "u": "https://quran.com/ar/33/50"}, {"k": "33:59", "s": 33, "a": 59, "sa": "سُورَةُ الأَحۡزَابِ", "se": "Al-Ahzaab", "st": "The Clans", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفورا"], "ar": "يَٰٓأَيُّهَا ٱلنَّبِىُّ قُل لِّأَزْوَٰجِكَ وَبَنَاتِكَ وَنِسَآءِ ٱلْمُؤْمِنِينَ يُدْنِينَ عَلَيْهِنَّ مِن جَلَٰبِيبِهِنَّ ۚ ذَٰلِكَ أَدْنَىٰٓ أَن يُعْرَفْنَ فَلَا يُؤْذَيْنَ ۗ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًۭا", "si": "يا أيها النبي قل لأزواجك وبناتك ونساء المؤمنين يدنين عليهن من جلابيبهن ۚ ذلك أدنى أن يعرفن فلا يؤذين ۗ وكان الله غفورا رحيما", "en": "O Prophet, tell your wives and your daughters and the women of the believers to bring down over themselves [part] of their outer garments. That is more suitable that they will be known and not be abused. And ever is Allah Forgiving and Merciful.", "u": "https://quran.com/ar/33/59"}, {"k": "33:71", "s": 33, "a": 71, "sa": "سُورَةُ الأَحۡزَابِ", "se": "Al-Ahzaab", "st": "The Clans", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": true, "mw": ["ويغفر"], "ar": "يُصْلِحْ لَكُمْ أَعْمَٰلَكُمْ وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ ۗ وَمَن يُطِعِ ٱللَّهَ وَرَسُولَهُۥ فَقَدْ فَازَ فَوْزًا عَظِيمًا", "si": "يصلح لكم أعمالكم ويغفر لكم ذنوبكم ۗ ومن يطع الله ورسوله فقد فاز فوزا عظيما", "en": "He will [then] amend for you your deeds and forgive you your sins. And whoever obeys Allah and His Messenger has certainly attained a great attainment.", "u": "https://quran.com/ar/33/71"}, {"k": "33:73", "s": 33, "a": 73, "sa": "سُورَةُ الأَحۡزَابِ", "se": "Al-Ahzaab", "st": "The Clans", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفورا"], "ar": "لِّيُعَذِّبَ ٱللَّهُ ٱلْمُنَٰفِقِينَ وَٱلْمُنَٰفِقَٰتِ وَٱلْمُشْرِكِينَ وَٱلْمُشْرِكَٰتِ وَيَتُوبَ ٱللَّهُ عَلَى ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ ۗ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًۢا", "si": "ليعذب الله المنافقين والمنافقات والمشركين والمشركات ويتوب الله على المؤمنين والمؤمنات ۗ وكان الله غفورا رحيما", "en": "[It was] so that Allah may punish the hypocrite men and hypocrite women and the men and women who associate others with Him and that Allah may accept repentance from the believing men and believing women. And ever is Allah Forgiving and Merciful.", "u": "https://quran.com/ar/33/73"}, {"k": "34:2", "s": 34, "a": 2, "sa": "سُورَةُ سَبَإٍ", "se": "Saba", "st": "Sheba", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["الغفور"], "ar": "يَعْلَمُ مَا يَلِجُ فِى ٱلْأَرْضِ وَمَا يَخْرُجُ مِنْهَا وَمَا يَنزِلُ مِنَ ٱلسَّمَآءِ وَمَا يَعْرُجُ فِيهَا ۚ وَهُوَ ٱلرَّحِيمُ ٱلْغَفُورُ", "si": "يعلم ما يلج في الأرض وما يخرج منها وما ينزل من السماء وما يعرج فيها ۚ وهو الرحيم الغفور", "en": "He knows what penetrates into the earth and what emerges from it and what descends from the heaven and what ascends therein. And He is the Merciful, the Forgiving.", "u": "https://quran.com/ar/34/2"}, {"k": "34:4", "s": 34, "a": 4, "sa": "سُورَةُ سَبَإٍ", "se": "Saba", "st": "Sheba", "r": "Meccan", "c": "Maghfirah (Noun)", "cu": true, "mw": ["مغفرة"], "ar": "لِّيَجْزِىَ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ ۚ أُو۟لَٰٓئِكَ لَهُم مَّغْفِرَةٌۭ وَرِزْقٌۭ كَرِيمٌۭ", "si": "ليجزي الذين آمنوا وعملوا الصالحات ۚ أولئك لهم مغفرة ورزق كريم", "en": "That He may reward those who believe and do righteous deeds. Those will have forgiveness and noble provision.", "u": "https://quran.com/ar/34/4"}, {"k": "34:15", "s": 34, "a": 15, "sa": "سُورَةُ سَبَإٍ", "se": "Saba", "st": "Sheba", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "لَقَدْ كَانَ لِسَبَإٍۢ فِى مَسْكَنِهِمْ ءَايَةٌۭ ۖ جَنَّتَانِ عَن يَمِينٍۢ وَشِمَالٍۢ ۖ كُلُوا۟ مِن رِّزْقِ رَبِّكُمْ وَٱشْكُرُوا۟ لَهُۥ ۚ بَلْدَةٌۭ طَيِّبَةٌۭ وَرَبٌّ غَفُورٌۭ", "si": "لقد كان لسبإ في مسكنهم آية ۖ جنتان عن يمين وشمال ۖ كلوا من رزق ربكم واشكروا له ۚ بلدة طيبة ورب غفور", "en": "There was for [the tribe of] Saba' in their dwelling place a sign: two [fields of] gardens on the right and on the left. [They were told], \"Eat from the provisions of your Lord and be grateful to Him. A good land [have you], and a forgiving Lord.\"", "u": "https://quran.com/ar/34/15"}, {"k": "35:7", "s": 35, "a": 7, "sa": "سُورَةُ فَاطِرٍ", "se": "Faatir", "st": "The Originator", "r": "Meccan", "c": "Maghfirah (Noun)", "cu": true, "mw": ["مغفرة"], "ar": "ٱلَّذِينَ كَفَرُوا۟ لَهُمْ عَذَابٌۭ شَدِيدٌۭ ۖ وَٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ لَهُم مَّغْفِرَةٌۭ وَأَجْرٌۭ كَبِيرٌ", "si": "الذين كفروا لهم عذاب شديد ۖ والذين آمنوا وعملوا الصالحات لهم مغفرة وأجر كبير", "en": "Those who disbelieve will have a severe punishment, and those who believe and do righteous deeds will have forgiveness and great reward.", "u": "https://quran.com/ar/35/7"}, {"k": "35:28", "s": 35, "a": 28, "sa": "سُورَةُ فَاطِرٍ", "se": "Faatir", "st": "The Originator", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "وَمِنَ ٱلنَّاسِ وَٱلدَّوَآبِّ وَٱلْأَنْعَٰمِ مُخْتَلِفٌ أَلْوَٰنُهُۥ كَذَٰلِكَ ۗ إِنَّمَا يَخْشَى ٱللَّهَ مِنْ عِبَادِهِ ٱلْعُلَمَٰٓؤُا۟ ۗ إِنَّ ٱللَّهَ عَزِيزٌ غَفُورٌ", "si": "ومن الناس والدواب والأنعام مختلف ألوانه كذلك ۗ إنما يخشى الله من عباده العلماء ۗ إن الله عزيز غفور", "en": "And among people and moving creatures and grazing livestock are various colors similarly. Only those fear Allah, from among His servants, who have knowledge. Indeed, Allah is Exalted in Might and Forgiving.", "u": "https://quran.com/ar/35/28"}, {"k": "35:30", "s": 35, "a": 30, "sa": "سُورَةُ فَاطِرٍ", "se": "Faatir", "st": "The Originator", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "لِيُوَفِّيَهُمْ أُجُورَهُمْ وَيَزِيدَهُم مِّن فَضْلِهِۦٓ ۚ إِنَّهُۥ غَفُورٌۭ شَكُورٌۭ", "si": "ليوفيهم أجورهم ويزيدهم من فضله ۚ إنه غفور شكور", "en": "That He may give them in full their rewards and increase for them of His bounty. Indeed, He is Forgiving and Appreciative.", "u": "https://quran.com/ar/35/30"}, {"k": "35:34", "s": 35, "a": 34, "sa": "سُورَةُ فَاطِرٍ", "se": "Faatir", "st": "The Originator", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["لغفور"], "ar": "وَقَالُوا۟ ٱلْحَمْدُ لِلَّهِ ٱلَّذِىٓ أَذْهَبَ عَنَّا ٱلْحَزَنَ ۖ إِنَّ رَبَّنَا لَغَفُورٌۭ شَكُورٌ", "si": "وقالوا الحمد لله الذي أذهب عنا الحزن ۖ إن ربنا لغفور شكور", "en": "And they will say, \"Praise to Allah, who has removed from us [all] sorrow. Indeed, our Lord is Forgiving and Appreciative -", "u": "https://quran.com/ar/35/34"}, {"k": "35:41", "s": 35, "a": 41, "sa": "سُورَةُ فَاطِرٍ", "se": "Faatir", "st": "The Originator", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غفورا"], "ar": "۞ إِنَّ ٱللَّهَ يُمْسِكُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ أَن تَزُولَا ۚ وَلَئِن زَالَتَآ إِنْ أَمْسَكَهُمَا مِنْ أَحَدٍۢ مِّنۢ بَعْدِهِۦٓ ۚ إِنَّهُۥ كَانَ حَلِيمًا غَفُورًۭا", "si": "۞ إن الله يمسك السماوات والأرض أن تزولا ۚ ولئن زالتا إن أمسكهما من أحد من بعده ۚ إنه كان حليما غفورا", "en": "Indeed, Allah holds the heavens and the earth, lest they cease. And if they should cease, no one could hold them [in place] after Him. Indeed, He is Forbearing and Forgiving.", "u": "https://quran.com/ar/35/41"}, {"k": "36:11", "s": 36, "a": 11, "sa": "سُورَةُ يسٓ", "se": "Yaseen", "st": "Yaseen", "r": "Meccan", "c": "Maghfirah (Noun)", "cu": true, "mw": ["بمغفرة"], "ar": "إِنَّمَا تُنذِرُ مَنِ ٱتَّبَعَ ٱلذِّكْرَ وَخَشِىَ ٱلرَّحْمَٰنَ بِٱلْغَيْبِ ۖ فَبَشِّرْهُ بِمَغْفِرَةٍۢ وَأَجْرٍۢ كَرِيمٍ", "si": "إنما تنذر من اتبع الذكر وخشي الرحمن بالغيب ۖ فبشره بمغفرة وأجر كريم", "en": "You can only warn one who follows the message and fears the Most Merciful unseen. So give him good tidings of forgiveness and noble reward.", "u": "https://quran.com/ar/36/11"}, {"k": "36:27", "s": 36, "a": 27, "sa": "سُورَةُ يسٓ", "se": "Yaseen", "st": "Yaseen", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": true, "mw": ["غفر"], "ar": "بِمَا غَفَرَ لِى رَبِّى وَجَعَلَنِى مِنَ ٱلْمُكْرَمِينَ", "si": "بما غفر لي ربي وجعلني من المكرمين", "en": "Of how my Lord has forgiven me and placed me among the honored.\"", "u": "https://quran.com/ar/36/27"}, {"k": "38:24", "s": 38, "a": 24, "sa": "سُورَةُ صٓ", "se": "Saad", "st": "The letter Saad", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["فاستغفر"], "ar": "قَالَ لَقَدْ ظَلَمَكَ بِسُؤَالِ نَعْجَتِكَ إِلَىٰ نِعَاجِهِۦ ۖ وَإِنَّ كَثِيرًۭا مِّنَ ٱلْخُلَطَآءِ لَيَبْغِى بَعْضُهُمْ عَلَىٰ بَعْضٍ إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَقَلِيلٌۭ مَّا هُمْ ۗ وَظَنَّ دَاوُۥدُ أَنَّمَا فَتَنَّٰهُ فَٱسْتَغْفَرَ رَبَّهُۥ وَخَرَّ رَاكِعًۭا وَأَنَابَ ۩", "si": "قال لقد ظلمك بسؤال نعجتك إلى نعاجه ۖ وإن كثيرا من الخلطاء ليبغي بعضهم على بعض إلا الذين آمنوا وعملوا الصالحات وقليل ما هم ۗ وظن داوود أنما فتناه فاستغفر ربه وخر راكعا وأناب ۩", "en": "[David] said, \"He has certainly wronged you in demanding your ewe [in addition] to his ewes. And indeed, many associates oppress one another, except for those who believe and do righteous deeds - and few are they.\" And David became certain that We had tried him, and he asked forgiveness of his Lord and fell down bowing [in prostration] and turned in repentance [to Allah].", "u": "https://quran.com/ar/38/24"}, {"k": "38:25", "s": 38, "a": 25, "sa": "سُورَةُ صٓ", "se": "Saad", "st": "The letter Saad", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["فغفرنا"], "ar": "فَغَفَرْنَا لَهُۥ ذَٰلِكَ ۖ وَإِنَّ لَهُۥ عِندَنَا لَزُلْفَىٰ وَحُسْنَ مَـَٔابٍۢ", "si": "فغفرنا له ذلك ۖ وإن له عندنا لزلفى وحسن مآب", "en": "So We forgave him that; and indeed, for him is nearness to Us and a good place of return.", "u": "https://quran.com/ar/38/25"}, {"k": "38:35", "s": 38, "a": 35, "sa": "سُورَةُ صٓ", "se": "Saad", "st": "The letter Saad", "r": "Meccan", "c": "Ighfir (Imperative)", "cu": true, "mw": ["اغفر"], "ar": "قَالَ رَبِّ ٱغْفِرْ لِى وَهَبْ لِى مُلْكًۭا لَّا يَنۢبَغِى لِأَحَدٍۢ مِّنۢ بَعْدِىٓ ۖ إِنَّكَ أَنتَ ٱلْوَهَّابُ", "si": "قال رب اغفر لي وهب لي ملكا لا ينبغي لأحد من بعدي ۖ إنك أنت الوهاب", "en": "He said, \"My Lord, forgive me and grant me a kingdom such as will not belong to anyone after me. Indeed, You are the Bestower.\"", "u": "https://quran.com/ar/38/35"}, {"k": "38:66", "s": 38, "a": 66, "sa": "سُورَةُ صٓ", "se": "Saad", "st": "The letter Saad", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["الغفار"], "ar": "رَبُّ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَا ٱلْعَزِيزُ ٱلْغَفَّٰرُ", "si": "رب السماوات والأرض وما بينهما العزيز الغفار", "en": "Lord of the heavens and the earth and whatever is between them, the Exalted in Might, the Perpetual Forgiver.\"", "u": "https://quran.com/ar/38/66"}, {"k": "39:5", "s": 39, "a": 5, "sa": "سُورَةُ الزُّمَرِ", "se": "Az-Zumar", "st": "The Groups", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["الغفار"], "ar": "خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ بِٱلْحَقِّ ۖ يُكَوِّرُ ٱلَّيْلَ عَلَى ٱلنَّهَارِ وَيُكَوِّرُ ٱلنَّهَارَ عَلَى ٱلَّيْلِ ۖ وَسَخَّرَ ٱلشَّمْسَ وَٱلْقَمَرَ ۖ كُلٌّۭ يَجْرِى لِأَجَلٍۢ مُّسَمًّى ۗ أَلَا هُوَ ٱلْعَزِيزُ ٱلْغَفَّٰرُ", "si": "خلق السماوات والأرض بالحق ۖ يكور الليل على النهار ويكور النهار على الليل ۖ وسخر الشمس والقمر ۖ كل يجري لأجل مسمى ۗ ألا هو العزيز الغفار", "en": "He created the heavens and earth in truth. He wraps the night over the day and wraps the day over the night and has subjected the sun and the moon, each running [its course] for a specified term. Unquestionably, He is the Exalted in Might, the Perpetual Forgiver.", "u": "https://quran.com/ar/39/5"}, {"k": "39:53", "s": 39, "a": 53, "sa": "سُورَةُ الزُّمَرِ", "se": "Az-Zumar", "st": "The Groups", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": true, "mw": ["يغفر", "الغفور"], "ar": "۞ قُلْ يَٰعِبَادِىَ ٱلَّذِينَ أَسْرَفُوا۟ عَلَىٰٓ أَنفُسِهِمْ لَا تَقْنَطُوا۟ مِن رَّحْمَةِ ٱللَّهِ ۚ إِنَّ ٱللَّهَ يَغْفِرُ ٱلذُّنُوبَ جَمِيعًا ۚ إِنَّهُۥ هُوَ ٱلْغَفُورُ ٱلرَّحِيمُ", "si": "۞ قل يا عبادي الذين أسرفوا على أنفسهم لا تقنطوا من رحمة الله ۚ إن الله يغفر الذنوب جميعا ۚ إنه هو الغفور الرحيم", "en": "Say, \"O My servants who have transgressed against themselves [by sinning], do not despair of the mercy of Allah. Indeed, Allah forgives all sins. Indeed, it is He who is the Forgiving, the Merciful.\"", "u": "https://quran.com/ar/39/53"}, {"k": "40:3", "s": 40, "a": 3, "sa": "سُورَةُ غَافِرٍ", "se": "Ghafir", "st": "The Forgiver", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غافر"], "ar": "غَافِرِ ٱلذَّنۢبِ وَقَابِلِ ٱلتَّوْبِ شَدِيدِ ٱلْعِقَابِ ذِى ٱلطَّوْلِ ۖ لَآ إِلَٰهَ إِلَّا هُوَ ۖ إِلَيْهِ ٱلْمَصِيرُ", "si": "غافر الذنب وقابل التوب شديد العقاب ذي الطول ۖ لا إله إلا هو ۖ إليه المصير", "en": "The forgiver of sin, acceptor of repentance, severe in punishment, owner of abundance. There is no deity except Him; to Him is the destination.", "u": "https://quran.com/ar/40/3"}, {"k": "40:7", "s": 40, "a": 7, "sa": "سُورَةُ غَافِرٍ", "se": "Ghafir", "st": "The Forgiver", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["ويستغفرون", "فاغفر"], "ar": "ٱلَّذِينَ يَحْمِلُونَ ٱلْعَرْشَ وَمَنْ حَوْلَهُۥ يُسَبِّحُونَ بِحَمْدِ رَبِّهِمْ وَيُؤْمِنُونَ بِهِۦ وَيَسْتَغْفِرُونَ لِلَّذِينَ ءَامَنُوا۟ رَبَّنَا وَسِعْتَ كُلَّ شَىْءٍۢ رَّحْمَةًۭ وَعِلْمًۭا فَٱغْفِرْ لِلَّذِينَ تَابُوا۟ وَٱتَّبَعُوا۟ سَبِيلَكَ وَقِهِمْ عَذَابَ ٱلْجَحِيمِ", "si": "الذين يحملون العرش ومن حوله يسبحون بحمد ربهم ويؤمنون به ويستغفرون للذين آمنوا ربنا وسعت كل شيء رحمة وعلما فاغفر للذين تابوا واتبعوا سبيلك وقهم عذاب الجحيم", "en": "Those [angels] who carry the Throne and those around it exalt [Allah] with praise of their Lord and believe in Him and ask forgiveness for those who have believed, [saying], \"Our Lord, You have encompassed all things in mercy and knowledge, so forgive those who have repented and followed Your way and protect them from the punishment of Hellfire.", "u": "https://quran.com/ar/40/7"}, {"k": "40:42", "s": 40, "a": 42, "sa": "سُورَةُ غَافِرٍ", "se": "Ghafir", "st": "The Forgiver", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["الغفار"], "ar": "تَدْعُونَنِى لِأَكْفُرَ بِٱللَّهِ وَأُشْرِكَ بِهِۦ مَا لَيْسَ لِى بِهِۦ عِلْمٌۭ وَأَنَا۠ أَدْعُوكُمْ إِلَى ٱلْعَزِيزِ ٱلْغَفَّٰرِ", "si": "تدعونني لأكفر بالله وأشرك به ما ليس لي به علم وأنا أدعوكم إلى العزيز الغفار", "en": "You invite me to disbelieve in Allah and associate with Him that of which I have no knowledge, and I invite you to the Exalted in Might, the Perpetual Forgiver.", "u": "https://quran.com/ar/40/42"}, {"k": "40:55", "s": 40, "a": 55, "sa": "سُورَةُ غَافِرٍ", "se": "Ghafir", "st": "The Forgiver", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["واستغفر"], "ar": "فَٱصْبِرْ إِنَّ وَعْدَ ٱللَّهِ حَقٌّۭ وَٱسْتَغْفِرْ لِذَنۢبِكَ وَسَبِّحْ بِحَمْدِ رَبِّكَ بِٱلْعَشِىِّ وَٱلْإِبْكَٰرِ", "si": "فاصبر إن وعد الله حق واستغفر لذنبك وسبح بحمد ربك بالعشي والإبكار", "en": "So be patient, [O Muhammad]. Indeed, the promise of Allah is truth. And ask forgiveness for your sin and exalt [Allah] with praise of your Lord in the evening and the morning.", "u": "https://quran.com/ar/40/55"}, {"k": "41:6", "s": 41, "a": 6, "sa": "سُورَةُ فُصِّلَتۡ", "se": "Fussilat", "st": "Explained in detail", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["واستغفروه"], "ar": "قُلْ إِنَّمَآ أَنَا۠ بَشَرٌۭ مِّثْلُكُمْ يُوحَىٰٓ إِلَىَّ أَنَّمَآ إِلَٰهُكُمْ إِلَٰهٌۭ وَٰحِدٌۭ فَٱسْتَقِيمُوٓا۟ إِلَيْهِ وَٱسْتَغْفِرُوهُ ۗ وَوَيْلٌۭ لِّلْمُشْرِكِينَ", "si": "قل إنما أنا بشر مثلكم يوحى إلي أنما إلهكم إله واحد فاستقيموا إليه واستغفروه ۗ وويل للمشركين", "en": "Say, O [Muhammad], \"I am only a man like you to whom it has been revealed that your god is but one God; so take a straight course to Him and seek His forgiveness.\" And woe to those who associate others with Allah -", "u": "https://quran.com/ar/41/6"}, {"k": "41:32", "s": 41, "a": 32, "sa": "سُورَةُ فُصِّلَتۡ", "se": "Fussilat", "st": "Explained in detail", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "نُزُلًۭا مِّنْ غَفُورٍۢ رَّحِيمٍۢ", "si": "نزلا من غفور رحيم", "en": "As accommodation from a [Lord who is] Forgiving and Merciful.\"", "u": "https://quran.com/ar/41/32"}, {"k": "41:43", "s": 41, "a": 43, "sa": "سُورَةُ فُصِّلَتۡ", "se": "Fussilat", "st": "Explained in detail", "r": "Meccan", "c": "Maghfirah (Noun)", "cu": false, "mw": ["مغفرة"], "ar": "مَّا يُقَالُ لَكَ إِلَّا مَا قَدْ قِيلَ لِلرُّسُلِ مِن قَبْلِكَ ۚ إِنَّ رَبَّكَ لَذُو مَغْفِرَةٍۢ وَذُو عِقَابٍ أَلِيمٍۢ", "si": "ما يقال لك إلا ما قد قيل للرسل من قبلك ۚ إن ربك لذو مغفرة وذو عقاب أليم", "en": "Nothing is said to you, [O Muhammad], except what was already said to the messengers before you. Indeed, your Lord is a possessor of forgiveness and a possessor of painful penalty.", "u": "https://quran.com/ar/41/43"}, {"k": "42:5", "s": 42, "a": 5, "sa": "سُورَةُ الشُّورَىٰ", "se": "Ash-Shura", "st": "Consultation", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["ويستغفرون", "الغفور"], "ar": "تَكَادُ ٱلسَّمَٰوَٰتُ يَتَفَطَّرْنَ مِن فَوْقِهِنَّ ۚ وَٱلْمَلَٰٓئِكَةُ يُسَبِّحُونَ بِحَمْدِ رَبِّهِمْ وَيَسْتَغْفِرُونَ لِمَن فِى ٱلْأَرْضِ ۗ أَلَآ إِنَّ ٱللَّهَ هُوَ ٱلْغَفُورُ ٱلرَّحِيمُ", "si": "تكاد السماوات يتفطرن من فوقهن ۚ والملائكة يسبحون بحمد ربهم ويستغفرون لمن في الأرض ۗ ألا إن الله هو الغفور الرحيم", "en": "The heavens almost break from above them, and the angels exalt [Allah] with praise of their Lord and ask forgiveness for those on earth. Unquestionably, it is Allah who is the Forgiving, the Merciful.", "u": "https://quran.com/ar/42/5"}, {"k": "42:23", "s": 42, "a": 23, "sa": "سُورَةُ الشُّورَىٰ", "se": "Ash-Shura", "st": "Consultation", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "ذَٰلِكَ ٱلَّذِى يُبَشِّرُ ٱللَّهُ عِبَادَهُ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ ۗ قُل لَّآ أَسْـَٔلُكُمْ عَلَيْهِ أَجْرًا إِلَّا ٱلْمَوَدَّةَ فِى ٱلْقُرْبَىٰ ۗ وَمَن يَقْتَرِفْ حَسَنَةًۭ نَّزِدْ لَهُۥ فِيهَا حُسْنًا ۚ إِنَّ ٱللَّهَ غَفُورٌۭ شَكُورٌ", "si": "ذلك الذي يبشر الله عباده الذين آمنوا وعملوا الصالحات ۗ قل لا أسألكم عليه أجرا إلا المودة في القربى ۗ ومن يقترف حسنة نزد له فيها حسنا ۚ إن الله غفور شكور", "en": "It is that of which Allah gives good tidings to His servants who believe and do righteous deeds. Say, [O Muhammad], \"I do not ask you for this message any payment [but] only good will through kinship.\" And whoever commits a good deed - We will increase for him good therein. Indeed, Allah is Forgiving and Appreciative.", "u": "https://quran.com/ar/42/23"}, {"k": "42:37", "s": 42, "a": 37, "sa": "سُورَةُ الشُّورَىٰ", "se": "Ash-Shura", "st": "Consultation", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["يغفرون"], "ar": "وَٱلَّذِينَ يَجْتَنِبُونَ كَبَٰٓئِرَ ٱلْإِثْمِ وَٱلْفَوَٰحِشَ وَإِذَا مَا غَضِبُوا۟ هُمْ يَغْفِرُونَ", "si": "والذين يجتنبون كبائر الإثم والفواحش وإذا ما غضبوا هم يغفرون", "en": "And those who avoid the major sins and immoralities, and when they are angry, they forgive,", "u": "https://quran.com/ar/42/37"}, {"k": "42:43", "s": 42, "a": 43, "sa": "سُورَةُ الشُّورَىٰ", "se": "Ash-Shura", "st": "Consultation", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["وغفر"], "ar": "وَلَمَن صَبَرَ وَغَفَرَ إِنَّ ذَٰلِكَ لَمِنْ عَزْمِ ٱلْأُمُورِ", "si": "ولمن صبر وغفر إن ذلك لمن عزم الأمور", "en": "And whoever is patient and forgives - indeed, that is of the matters [requiring] determination.", "u": "https://quran.com/ar/42/43"}, {"k": "45:14", "s": 45, "a": 14, "sa": "سُورَةُ الجَاثِيَةِ", "se": "Al-Jaathiya", "st": "Crouching", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["يغفروا"], "ar": "قُل لِّلَّذِينَ ءَامَنُوا۟ يَغْفِرُوا۟ لِلَّذِينَ لَا يَرْجُونَ أَيَّامَ ٱللَّهِ لِيَجْزِىَ قَوْمًۢا بِمَا كَانُوا۟ يَكْسِبُونَ", "si": "قل للذين آمنوا يغفروا للذين لا يرجون أيام الله ليجزي قوما بما كانوا يكسبون", "en": "Say, [O Muhammad], to those who have believed that they [should] forgive those who expect not the days of Allah so that He may recompense a people for what they used to earn.", "u": "https://quran.com/ar/45/14"}, {"k": "46:8", "s": 46, "a": 8, "sa": "سُورَةُ الأَحۡقَافِ", "se": "Al-Ahqaf", "st": "The Dunes", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["الغفور"], "ar": "أَمْ يَقُولُونَ ٱفْتَرَىٰهُ ۖ قُلْ إِنِ ٱفْتَرَيْتُهُۥ فَلَا تَمْلِكُونَ لِى مِنَ ٱللَّهِ شَيْـًٔا ۖ هُوَ أَعْلَمُ بِمَا تُفِيضُونَ فِيهِ ۖ كَفَىٰ بِهِۦ شَهِيدًۢا بَيْنِى وَبَيْنَكُمْ ۖ وَهُوَ ٱلْغَفُورُ ٱلرَّحِيمُ", "si": "أم يقولون افتراه ۖ قل إن افتريته فلا تملكون لي من الله شيئا ۖ هو أعلم بما تفيضون فيه ۖ كفى به شهيدا بيني وبينكم ۖ وهو الغفور الرحيم", "en": "Or do they say, \"He has invented it?\" Say, \"If I have invented it, you will not possess for me [the power of protection] from Allah at all. He is most knowing of that in which you are involved. Sufficient is He as Witness between me and you, and He is the Forgiving the Merciful.\"", "u": "https://quran.com/ar/46/8"}, {"k": "46:31", "s": 46, "a": 31, "sa": "سُورَةُ الأَحۡقَافِ", "se": "Al-Ahqaf", "st": "The Dunes", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["يغفر"], "ar": "يَٰقَوْمَنَآ أَجِيبُوا۟ دَاعِىَ ٱللَّهِ وَءَامِنُوا۟ بِهِۦ يَغْفِرْ لَكُم مِّن ذُنُوبِكُمْ وَيُجِرْكُم مِّنْ عَذَابٍ أَلِيمٍۢ", "si": "يا قومنا أجيبوا داعي الله وآمنوا به يغفر لكم من ذنوبكم ويجركم من عذاب أليم", "en": "O our people, respond to the Messenger of Allah and believe in him; Allah will forgive for you your sins and protect you from a painful punishment.", "u": "https://quran.com/ar/46/31"}, {"k": "47:15", "s": 47, "a": 15, "sa": "سُورَةُ مُحَمَّدٍ", "se": "Muhammad", "st": "Muhammad", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": false, "mw": ["ومغفرة"], "ar": "مَّثَلُ ٱلْجَنَّةِ ٱلَّتِى وُعِدَ ٱلْمُتَّقُونَ ۖ فِيهَآ أَنْهَٰرٌۭ مِّن مَّآءٍ غَيْرِ ءَاسِنٍۢ وَأَنْهَٰرٌۭ مِّن لَّبَنٍۢ لَّمْ يَتَغَيَّرْ طَعْمُهُۥ وَأَنْهَٰرٌۭ مِّنْ خَمْرٍۢ لَّذَّةٍۢ لِّلشَّٰرِبِينَ وَأَنْهَٰرٌۭ مِّنْ عَسَلٍۢ مُّصَفًّۭى ۖ وَلَهُمْ فِيهَا مِن كُلِّ ٱلثَّمَرَٰتِ وَمَغْفِرَةٌۭ مِّن رَّبِّهِمْ ۖ كَمَنْ هُوَ خَٰلِدٌۭ فِى ٱلنَّارِ وَسُقُوا۟ مَآءً حَمِيمًۭا فَقَطَّعَ أَمْعَآءَهُمْ", "si": "مثل الجنة التي وعد المتقون ۖ فيها أنهار من ماء غير آسن وأنهار من لبن لم يتغير طعمه وأنهار من خمر لذة للشاربين وأنهار من عسل مصفى ۖ ولهم فيها من كل الثمرات ومغفرة من ربهم ۖ كمن هو خالد في النار وسقوا ماء حميما فقطع أمعاءهم", "en": "Is the description of Paradise, which the righteous are promised, wherein are rivers of water unaltered, rivers of milk the taste of which never changes, rivers of wine delicious to those who drink, and rivers of purified honey, in which they will have from all [kinds of] fruits and forgiveness from their Lord, like [that of] those who abide eternally in the Fire and are given to drink scalding water that will sever their intestines?", "u": "https://quran.com/ar/47/15"}, {"k": "47:19", "s": 47, "a": 19, "sa": "سُورَةُ مُحَمَّدٍ", "se": "Muhammad", "st": "Muhammad", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["واستغفر"], "ar": "فَٱعْلَمْ أَنَّهُۥ لَآ إِلَٰهَ إِلَّا ٱللَّهُ وَٱسْتَغْفِرْ لِذَنۢبِكَ وَلِلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ ۗ وَٱللَّهُ يَعْلَمُ مُتَقَلَّبَكُمْ وَمَثْوَىٰكُمْ", "si": "فاعلم أنه لا إله إلا الله واستغفر لذنبك وللمؤمنين والمؤمنات ۗ والله يعلم متقلبكم ومثواكم", "en": "So know, [O Muhammad], that there is no deity except Allah and ask forgiveness for your sin and for the believing men and believing women. And Allah knows of your movement and your resting place.", "u": "https://quran.com/ar/47/19"}, {"k": "47:34", "s": 47, "a": 34, "sa": "سُورَةُ مُحَمَّدٍ", "se": "Muhammad", "st": "Muhammad", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["يغفر"], "ar": "إِنَّ ٱلَّذِينَ كَفَرُوا۟ وَصَدُّوا۟ عَن سَبِيلِ ٱللَّهِ ثُمَّ مَاتُوا۟ وَهُمْ كُفَّارٌۭ فَلَن يَغْفِرَ ٱللَّهُ لَهُمْ", "si": "إن الذين كفروا وصدوا عن سبيل الله ثم ماتوا وهم كفار فلن يغفر الله لهم", "en": "Indeed, those who disbelieved and averted [people] from the path of Allah and then died while they were disbelievers - never will Allah forgive them.", "u": "https://quran.com/ar/47/34"}, {"k": "48:2", "s": 48, "a": 2, "sa": "سُورَةُ الفَتۡحِ", "se": "Al-Fath", "st": "The Victory", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["ليغفر"], "ar": "لِّيَغْفِرَ لَكَ ٱللَّهُ مَا تَقَدَّمَ مِن ذَنۢبِكَ وَمَا تَأَخَّرَ وَيُتِمَّ نِعْمَتَهُۥ عَلَيْكَ وَيَهْدِيَكَ صِرَٰطًۭا مُّسْتَقِيمًۭا", "si": "ليغفر لك الله ما تقدم من ذنبك وما تأخر ويتم نعمته عليك ويهديك صراطا مستقيما", "en": "That Allah may forgive for you what preceded of your sin and what will follow and complete His favor upon you and guide you to a straight path", "u": "https://quran.com/ar/48/2"}, {"k": "48:11", "s": 48, "a": 11, "sa": "سُورَةُ الفَتۡحِ", "se": "Al-Fath", "st": "The Victory", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["فاستغفر"], "ar": "سَيَقُولُ لَكَ ٱلْمُخَلَّفُونَ مِنَ ٱلْأَعْرَابِ شَغَلَتْنَآ أَمْوَٰلُنَا وَأَهْلُونَا فَٱسْتَغْفِرْ لَنَا ۚ يَقُولُونَ بِأَلْسِنَتِهِم مَّا لَيْسَ فِى قُلُوبِهِمْ ۚ قُلْ فَمَن يَمْلِكُ لَكُم مِّنَ ٱللَّهِ شَيْـًٔا إِنْ أَرَادَ بِكُمْ ضَرًّا أَوْ أَرَادَ بِكُمْ نَفْعًۢا ۚ بَلْ كَانَ ٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرًۢا", "si": "سيقول لك المخلفون من الأعراب شغلتنا أموالنا وأهلونا فاستغفر لنا ۚ يقولون بألسنتهم ما ليس في قلوبهم ۚ قل فمن يملك لكم من الله شيئا إن أراد بكم ضرا أو أراد بكم نفعا ۚ بل كان الله بما تعملون خبيرا", "en": "Those who remained behind of the bedouins will say to you, \"Our properties and our families occupied us, so ask forgiveness for us.\" They say with their tongues what is not within their hearts. Say, \"Then who could prevent Allah at all if He intended for you harm or intended for you benefit? Rather, ever is Allah, with what you do, Acquainted.", "u": "https://quran.com/ar/48/11"}, {"k": "48:14", "s": 48, "a": 14, "sa": "سُورَةُ الفَتۡحِ", "se": "Al-Fath", "st": "The Victory", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": true, "mw": ["يغفر", "غفورا"], "ar": "وَلِلَّهِ مُلْكُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۚ يَغْفِرُ لِمَن يَشَآءُ وَيُعَذِّبُ مَن يَشَآءُ ۚ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًۭا", "si": "ولله ملك السماوات والأرض ۚ يغفر لمن يشاء ويعذب من يشاء ۚ وكان الله غفورا رحيما", "en": "And to Allah belongs the dominion of the heavens and the earth. He forgives whom He wills and punishes whom He wills. And ever is Allah Forgiving and Merciful.", "u": "https://quran.com/ar/48/14"}, {"k": "48:29", "s": 48, "a": 29, "sa": "سُورَةُ الفَتۡحِ", "se": "Al-Fath", "st": "The Victory", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": true, "mw": ["مغفرة"], "ar": "مُّحَمَّدٌۭ رَّسُولُ ٱللَّهِ ۚ وَٱلَّذِينَ مَعَهُۥٓ أَشِدَّآءُ عَلَى ٱلْكُفَّارِ رُحَمَآءُ بَيْنَهُمْ ۖ تَرَىٰهُمْ رُكَّعًۭا سُجَّدًۭا يَبْتَغُونَ فَضْلًۭا مِّنَ ٱللَّهِ وَرِضْوَٰنًۭا ۖ سِيمَاهُمْ فِى وُجُوهِهِم مِّنْ أَثَرِ ٱلسُّجُودِ ۚ ذَٰلِكَ مَثَلُهُمْ فِى ٱلتَّوْرَىٰةِ ۚ وَمَثَلُهُمْ فِى ٱلْإِنجِيلِ كَزَرْعٍ أَخْرَجَ شَطْـَٔهُۥ فَـَٔازَرَهُۥ فَٱسْتَغْلَظَ فَٱسْتَوَىٰ عَلَىٰ سُوقِهِۦ يُعْجِبُ ٱلزُّرَّاعَ لِيَغِيظَ بِهِمُ ٱلْكُفَّارَ ۗ وَعَدَ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ مِنْهُم مَّغْفِرَةًۭ وَأَجْرًا عَظِيمًۢا", "si": "محمد رسول الله ۚ والذين معه أشداء على الكفار رحماء بينهم ۖ تراهم ركعا سجدا يبتغون فضلا من الله ورضوانا ۖ سيماهم في وجوههم من أثر السجود ۚ ذلك مثلهم في التوراة ۚ ومثلهم في الإنجيل كزرع أخرج شطأه فآزره فاستغلظ فاستوى على سوقه يعجب الزراع ليغيظ بهم الكفار ۗ وعد الله الذين آمنوا وعملوا الصالحات منهم مغفرة وأجرا عظيما", "en": "Muhammad is the Messenger of Allah; and those with him are forceful against the disbelievers, merciful among themselves. You see them bowing and prostrating [in prayer], seeking bounty from Allah and [His] pleasure. Their mark is on their faces from the trace of prostration. That is their description in the Torah. And their description in the Gospel is as a plant which produces its offshoots and strengthens them so they grow firm and stand upon their stalks, delighting the sowers - so that Allah may enrage by them the disbelievers. Allah has promised those who believe and do righteous deeds among them forgiveness and a great reward.", "u": "https://quran.com/ar/48/29"}, {"k": "49:3", "s": 49, "a": 3, "sa": "سُورَةُ الحُجُرَاتِ", "se": "Al-Hujuraat", "st": "The Inner Apartments", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": false, "mw": ["مغفرة"], "ar": "إِنَّ ٱلَّذِينَ يَغُضُّونَ أَصْوَٰتَهُمْ عِندَ رَسُولِ ٱللَّهِ أُو۟لَٰٓئِكَ ٱلَّذِينَ ٱمْتَحَنَ ٱللَّهُ قُلُوبَهُمْ لِلتَّقْوَىٰ ۚ لَهُم مَّغْفِرَةٌۭ وَأَجْرٌ عَظِيمٌ", "si": "إن الذين يغضون أصواتهم عند رسول الله أولئك الذين امتحن الله قلوبهم للتقوى ۚ لهم مغفرة وأجر عظيم", "en": "Indeed, those who lower their voices before the Messenger of Allah - they are the ones whose hearts Allah has tested for righteousness. For them is forgiveness and great reward.", "u": "https://quran.com/ar/49/3"}, {"k": "49:5", "s": 49, "a": 5, "sa": "سُورَةُ الحُجُرَاتِ", "se": "Al-Hujuraat", "st": "The Inner Apartments", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "وَلَوْ أَنَّهُمْ صَبَرُوا۟ حَتَّىٰ تَخْرُجَ إِلَيْهِمْ لَكَانَ خَيْرًۭا لَّهُمْ ۚ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ", "si": "ولو أنهم صبروا حتى تخرج إليهم لكان خيرا لهم ۚ والله غفور رحيم", "en": "And if they had been patient until you [could] come out to them, it would have been better for them. But Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/49/5"}, {"k": "49:14", "s": 49, "a": 14, "sa": "سُورَةُ الحُجُرَاتِ", "se": "Al-Hujuraat", "st": "The Inner Apartments", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "۞ قَالَتِ ٱلْأَعْرَابُ ءَامَنَّا ۖ قُل لَّمْ تُؤْمِنُوا۟ وَلَٰكِن قُولُوٓا۟ أَسْلَمْنَا وَلَمَّا يَدْخُلِ ٱلْإِيمَٰنُ فِى قُلُوبِكُمْ ۖ وَإِن تُطِيعُوا۟ ٱللَّهَ وَرَسُولَهُۥ لَا يَلِتْكُم مِّنْ أَعْمَٰلِكُمْ شَيْـًٔا ۚ إِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌ", "si": "۞ قالت الأعراب آمنا ۖ قل لم تؤمنوا ولكن قولوا أسلمنا ولما يدخل الإيمان في قلوبكم ۖ وإن تطيعوا الله ورسوله لا يلتكم من أعمالكم شيئا ۚ إن الله غفور رحيم", "en": "The bedouins say, \"We have believed.\" Say, \"You have not [yet] believed; but say [instead], 'We have submitted,' for faith has not yet entered your hearts. And if you obey Allah and His Messenger, He will not deprive you from your deeds of anything. Indeed, Allah is Forgiving and Merciful.\"", "u": "https://quran.com/ar/49/14"}, {"k": "51:18", "s": 51, "a": 18, "sa": "سُورَةُ الذَّارِيَاتِ", "se": "Adh-Dhaariyat", "st": "The Winnowing Winds", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["يستغفرون"], "ar": "وَبِٱلْأَسْحَارِ هُمْ يَسْتَغْفِرُونَ", "si": "وبالأسحار هم يستغفرون", "en": "And in the hours before dawn they would ask forgiveness,", "u": "https://quran.com/ar/51/18"}, {"k": "53:32", "s": 53, "a": 32, "sa": "سُورَةُ النَّجۡمِ", "se": "An-Najm", "st": "The Star", "r": "Meccan", "c": "Maghfirah (Noun)", "cu": false, "mw": ["المغفرة"], "ar": "ٱلَّذِينَ يَجْتَنِبُونَ كَبَٰٓئِرَ ٱلْإِثْمِ وَٱلْفَوَٰحِشَ إِلَّا ٱللَّمَمَ ۚ إِنَّ رَبَّكَ وَٰسِعُ ٱلْمَغْفِرَةِ ۚ هُوَ أَعْلَمُ بِكُمْ إِذْ أَنشَأَكُم مِّنَ ٱلْأَرْضِ وَإِذْ أَنتُمْ أَجِنَّةٌۭ فِى بُطُونِ أُمَّهَٰتِكُمْ ۖ فَلَا تُزَكُّوٓا۟ أَنفُسَكُمْ ۖ هُوَ أَعْلَمُ بِمَنِ ٱتَّقَىٰٓ", "si": "الذين يجتنبون كبائر الإثم والفواحش إلا اللمم ۚ إن ربك واسع المغفرة ۚ هو أعلم بكم إذ أنشأكم من الأرض وإذ أنتم أجنة في بطون أمهاتكم ۖ فلا تزكوا أنفسكم ۖ هو أعلم بمن اتقى", "en": "Those who avoid the major sins and immoralities, only [committing] slight ones. Indeed, your Lord is vast in forgiveness. He was most knowing of you when He produced you from the earth and when you were fetuses in the wombs of your mothers. So do not claim yourselves to be pure; He is most knowing of who fears Him.", "u": "https://quran.com/ar/53/32"}, {"k": "57:20", "s": 57, "a": 20, "sa": "سُورَةُ الحَدِيدِ", "se": "Al-Hadid", "st": "The Iron", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": true, "mw": ["ومغفرة"], "ar": "ٱعْلَمُوٓا۟ أَنَّمَا ٱلْحَيَوٰةُ ٱلدُّنْيَا لَعِبٌۭ وَلَهْوٌۭ وَزِينَةٌۭ وَتَفَاخُرٌۢ بَيْنَكُمْ وَتَكَاثُرٌۭ فِى ٱلْأَمْوَٰلِ وَٱلْأَوْلَٰدِ ۖ كَمَثَلِ غَيْثٍ أَعْجَبَ ٱلْكُفَّارَ نَبَاتُهُۥ ثُمَّ يَهِيجُ فَتَرَىٰهُ مُصْفَرًّۭا ثُمَّ يَكُونُ حُطَٰمًۭا ۖ وَفِى ٱلْءَاخِرَةِ عَذَابٌۭ شَدِيدٌۭ وَمَغْفِرَةٌۭ مِّنَ ٱللَّهِ وَرِضْوَٰنٌۭ ۚ وَمَا ٱلْحَيَوٰةُ ٱلدُّنْيَآ إِلَّا مَتَٰعُ ٱلْغُرُورِ", "si": "اعلموا أنما الحياة الدنيا لعب ولهو وزينة وتفاخر بينكم وتكاثر في الأموال والأولاد ۖ كمثل غيث أعجب الكفار نباته ثم يهيج فتراه مصفرا ثم يكون حطاما ۖ وفي الآخرة عذاب شديد ومغفرة من الله ورضوان ۚ وما الحياة الدنيا إلا متاع الغرور", "en": "Know that the life of this world is but amusement and diversion and adornment and boasting to one another and competition in increase of wealth and children - like the example of a rain whose [resulting] plant growth pleases the tillers; then it dries and you see it turned yellow; then it becomes [scattered] debris. And in the Hereafter is severe punishment and forgiveness from Allah and approval. And what is the worldly life except the enjoyment of delusion.", "u": "https://quran.com/ar/57/20"}, {"k": "57:21", "s": 57, "a": 21, "sa": "سُورَةُ الحَدِيدِ", "se": "Al-Hadid", "st": "The Iron", "r": "Medinan", "c": "Maghfirah (Noun)", "cu": true, "mw": ["مغفرة"], "ar": "سَابِقُوٓا۟ إِلَىٰ مَغْفِرَةٍۢ مِّن رَّبِّكُمْ وَجَنَّةٍ عَرْضُهَا كَعَرْضِ ٱلسَّمَآءِ وَٱلْأَرْضِ أُعِدَّتْ لِلَّذِينَ ءَامَنُوا۟ بِٱللَّهِ وَرُسُلِهِۦ ۚ ذَٰلِكَ فَضْلُ ٱللَّهِ يُؤْتِيهِ مَن يَشَآءُ ۚ وَٱللَّهُ ذُو ٱلْفَضْلِ ٱلْعَظِيمِ", "si": "سابقوا إلى مغفرة من ربكم وجنة عرضها كعرض السماء والأرض أعدت للذين آمنوا بالله ورسله ۚ ذلك فضل الله يؤتيه من يشاء ۚ والله ذو الفضل العظيم", "en": "Race toward forgiveness from your Lord and a Garden whose width is like the width of the heavens and earth, prepared for those who believed in Allah and His messengers. That is the bounty of Allah which He gives to whom He wills, and Allah is the possessor of great bounty.", "u": "https://quran.com/ar/57/21"}, {"k": "57:28", "s": 57, "a": 28, "sa": "سُورَةُ الحَدِيدِ", "se": "Al-Hadid", "st": "The Iron", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": true, "mw": ["ويغفر", "غفور"], "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَءَامِنُوا۟ بِرَسُولِهِۦ يُؤْتِكُمْ كِفْلَيْنِ مِن رَّحْمَتِهِۦ وَيَجْعَل لَّكُمْ نُورًۭا تَمْشُونَ بِهِۦ وَيَغْفِرْ لَكُمْ ۚ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ", "si": "يا أيها الذين آمنوا اتقوا الله وآمنوا برسوله يؤتكم كفلين من رحمته ويجعل لكم نورا تمشون به ويغفر لكم ۚ والله غفور رحيم", "en": "O you who have believed, fear Allah and believe in His Messenger; He will [then] give you a double portion of His mercy and make for you a light by which you will walk and forgive you; and Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/57/28"}, {"k": "58:2", "s": 58, "a": 2, "sa": "سُورَةُ المُجَادلَةِ", "se": "Al-Mujaadila", "st": "The Pleading Woman", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "ٱلَّذِينَ يُظَٰهِرُونَ مِنكُم مِّن نِّسَآئِهِم مَّا هُنَّ أُمَّهَٰتِهِمْ ۖ إِنْ أُمَّهَٰتُهُمْ إِلَّا ٱلَّٰٓـِٔى وَلَدْنَهُمْ ۚ وَإِنَّهُمْ لَيَقُولُونَ مُنكَرًۭا مِّنَ ٱلْقَوْلِ وَزُورًۭا ۚ وَإِنَّ ٱللَّهَ لَعَفُوٌّ غَفُورٌۭ", "si": "الذين يظاهرون منكم من نسائهم ما هن أمهاتهم ۖ إن أمهاتهم إلا اللائي ولدنهم ۚ وإنهم ليقولون منكرا من القول وزورا ۚ وإن الله لعفو غفور", "en": "Those who pronounce thihar among you [to separate] from their wives - they are not [consequently] their mothers. Their mothers are none but those who gave birth to them. And indeed, they are saying an objectionable statement and a falsehood. But indeed, Allah is Pardoning and Forgiving.", "u": "https://quran.com/ar/58/2"}, {"k": "58:12", "s": 58, "a": 12, "sa": "سُورَةُ المُجَادلَةِ", "se": "Al-Mujaadila", "st": "The Pleading Woman", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا نَٰجَيْتُمُ ٱلرَّسُولَ فَقَدِّمُوا۟ بَيْنَ يَدَىْ نَجْوَىٰكُمْ صَدَقَةًۭ ۚ ذَٰلِكَ خَيْرٌۭ لَّكُمْ وَأَطْهَرُ ۚ فَإِن لَّمْ تَجِدُوا۟ فَإِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌ", "si": "يا أيها الذين آمنوا إذا ناجيتم الرسول فقدموا بين يدي نجواكم صدقة ۚ ذلك خير لكم وأطهر ۚ فإن لم تجدوا فإن الله غفور رحيم", "en": "O you who have believed, when you [wish to] privately consult the Messenger, present before your consultation a charity. That is better for you and purer. But if you find not [the means] - then indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/58/12"}, {"k": "59:10", "s": 59, "a": 10, "sa": "سُورَةُ الحَشۡرِ", "se": "Al-Hashr", "st": "The Exile", "r": "Medinan", "c": "Ighfir (Imperative)", "cu": true, "mw": ["اغفر"], "ar": "وَٱلَّذِينَ جَآءُو مِنۢ بَعْدِهِمْ يَقُولُونَ رَبَّنَا ٱغْفِرْ لَنَا وَلِإِخْوَٰنِنَا ٱلَّذِينَ سَبَقُونَا بِٱلْإِيمَٰنِ وَلَا تَجْعَلْ فِى قُلُوبِنَا غِلًّۭا لِّلَّذِينَ ءَامَنُوا۟ رَبَّنَآ إِنَّكَ رَءُوفٌۭ رَّحِيمٌ", "si": "والذين جاءوا من بعدهم يقولون ربنا اغفر لنا ولإخواننا الذين سبقونا بالإيمان ولا تجعل في قلوبنا غلا للذين آمنوا ربنا إنك رءوف رحيم", "en": "And [there is a share for] those who came after them, saying, \"Our Lord, forgive us and our brothers who preceded us in faith and put not in our hearts [any] resentment toward those who have believed. Our Lord, indeed You are Kind and Merciful.\"", "u": "https://quran.com/ar/59/10"}, {"k": "60:4", "s": 60, "a": 4, "sa": "سُورَةُ المُمۡتَحنَةِ", "se": "Al-Mumtahana", "st": "She that is to be examined", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["لأستغفرن"], "ar": "قَدْ كَانَتْ لَكُمْ أُسْوَةٌ حَسَنَةٌۭ فِىٓ إِبْرَٰهِيمَ وَٱلَّذِينَ مَعَهُۥٓ إِذْ قَالُوا۟ لِقَوْمِهِمْ إِنَّا بُرَءَٰٓؤُا۟ مِنكُمْ وَمِمَّا تَعْبُدُونَ مِن دُونِ ٱللَّهِ كَفَرْنَا بِكُمْ وَبَدَا بَيْنَنَا وَبَيْنَكُمُ ٱلْعَدَٰوَةُ وَٱلْبَغْضَآءُ أَبَدًا حَتَّىٰ تُؤْمِنُوا۟ بِٱللَّهِ وَحْدَهُۥٓ إِلَّا قَوْلَ إِبْرَٰهِيمَ لِأَبِيهِ لَأَسْتَغْفِرَنَّ لَكَ وَمَآ أَمْلِكُ لَكَ مِنَ ٱللَّهِ مِن شَىْءٍۢ ۖ رَّبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ ٱلْمَصِيرُ", "si": "قد كانت لكم أسوة حسنة في إبراهيم والذين معه إذ قالوا لقومهم إنا برآء منكم ومما تعبدون من دون الله كفرنا بكم وبدا بيننا وبينكم العداوة والبغضاء أبدا حتى تؤمنوا بالله وحده إلا قول إبراهيم لأبيه لأستغفرن لك وما أملك لك من الله من شيء ۖ ربنا عليك توكلنا وإليك أنبنا وإليك المصير", "en": "There has already been for you an excellent pattern in Abraham and those with him, when they said to their people, \"Indeed, we are disassociated from you and from whatever you worship other than Allah. We have denied you, and there has appeared between us and you animosity and hatred forever until you believe in Allah alone\" except for the saying of Abraham to his father, \"I will surely ask forgiveness for you, but I have not [power to do] for you anything against Allah. Our Lord, upon You we have relied, and to You we have returned, and to You is the destination.", "u": "https://quran.com/ar/60/4"}, {"k": "60:5", "s": 60, "a": 5, "sa": "سُورَةُ المُمۡتَحنَةِ", "se": "Al-Mumtahana", "st": "She that is to be examined", "r": "Medinan", "c": "Ighfir (Imperative)", "cu": true, "mw": ["واغفر"], "ar": "رَبَّنَا لَا تَجْعَلْنَا فِتْنَةًۭ لِّلَّذِينَ كَفَرُوا۟ وَٱغْفِرْ لَنَا رَبَّنَآ ۖ إِنَّكَ أَنتَ ٱلْعَزِيزُ ٱلْحَكِيمُ", "si": "ربنا لا تجعلنا فتنة للذين كفروا واغفر لنا ربنا ۖ إنك أنت العزيز الحكيم", "en": "Our Lord, make us not [objects of] torment for the disbelievers and forgive us, our Lord. Indeed, it is You who is the Exalted in Might, the Wise.\"", "u": "https://quran.com/ar/60/5"}, {"k": "60:7", "s": 60, "a": 7, "sa": "سُورَةُ المُمۡتَحنَةِ", "se": "Al-Mumtahana", "st": "She that is to be examined", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "۞ عَسَى ٱللَّهُ أَن يَجْعَلَ بَيْنَكُمْ وَبَيْنَ ٱلَّذِينَ عَادَيْتُم مِّنْهُم مَّوَدَّةًۭ ۚ وَٱللَّهُ قَدِيرٌۭ ۚ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ", "si": "۞ عسى الله أن يجعل بينكم وبين الذين عاديتم منهم مودة ۚ والله قدير ۚ والله غفور رحيم", "en": "Perhaps Allah will put, between you and those to whom you have been enemies among them, affection. And Allah is competent, and Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/60/7"}, {"k": "60:12", "s": 60, "a": 12, "sa": "سُورَةُ المُمۡتَحنَةِ", "se": "Al-Mumtahana", "st": "She that is to be examined", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["واستغفر", "غفور"], "ar": "يَٰٓأَيُّهَا ٱلنَّبِىُّ إِذَا جَآءَكَ ٱلْمُؤْمِنَٰتُ يُبَايِعْنَكَ عَلَىٰٓ أَن لَّا يُشْرِكْنَ بِٱللَّهِ شَيْـًۭٔا وَلَا يَسْرِقْنَ وَلَا يَزْنِينَ وَلَا يَقْتُلْنَ أَوْلَٰدَهُنَّ وَلَا يَأْتِينَ بِبُهْتَٰنٍۢ يَفْتَرِينَهُۥ بَيْنَ أَيْدِيهِنَّ وَأَرْجُلِهِنَّ وَلَا يَعْصِينَكَ فِى مَعْرُوفٍۢ ۙ فَبَايِعْهُنَّ وَٱسْتَغْفِرْ لَهُنَّ ٱللَّهَ ۖ إِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ", "si": "يا أيها النبي إذا جاءك المؤمنات يبايعنك على أن لا يشركن بالله شيئا ولا يسرقن ولا يزنين ولا يقتلن أولادهن ولا يأتين ببهتان يفترينه بين أيديهن وأرجلهن ولا يعصينك في معروف ۙ فبايعهن واستغفر لهن الله ۖ إن الله غفور رحيم", "en": "O Prophet, when the believing women come to you pledging to you that they will not associate anything with Allah, nor will they steal, nor will they commit unlawful sexual intercourse, nor will they kill their children, nor will they bring forth a slander they have invented between their arms and legs, nor will they disobey you in what is right - then accept their pledge and ask forgiveness for them of Allah. Indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/60/12"}, {"k": "61:12", "s": 61, "a": 12, "sa": "سُورَةُ الصَّفِّ", "se": "As-Saff", "st": "The Ranks", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": true, "mw": ["يغفر"], "ar": "يَغْفِرْ لَكُمْ ذُنُوبَكُمْ وَيُدْخِلْكُمْ جَنَّٰتٍۢ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ وَمَسَٰكِنَ طَيِّبَةًۭ فِى جَنَّٰتِ عَدْنٍۢ ۚ ذَٰلِكَ ٱلْفَوْزُ ٱلْعَظِيمُ", "si": "يغفر لكم ذنوبكم ويدخلكم جنات تجري من تحتها الأنهار ومساكن طيبة في جنات عدن ۚ ذلك الفوز العظيم", "en": "He will forgive for you your sins and admit you to gardens beneath which rivers flow and pleasant dwellings in gardens of perpetual residence. That is the great attainment.", "u": "https://quran.com/ar/61/12"}, {"k": "63:5", "s": 63, "a": 5, "sa": "سُورَةُ المُنَافِقُونَ", "se": "Al-Munaafiqoon", "st": "The Hypocrites", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["يستغفر"], "ar": "وَإِذَا قِيلَ لَهُمْ تَعَالَوْا۟ يَسْتَغْفِرْ لَكُمْ رَسُولُ ٱللَّهِ لَوَّوْا۟ رُءُوسَهُمْ وَرَأَيْتَهُمْ يَصُدُّونَ وَهُم مُّسْتَكْبِرُونَ", "si": "وإذا قيل لهم تعالوا يستغفر لكم رسول الله لووا رءوسهم ورأيتهم يصدون وهم مستكبرون", "en": "And when it is said to them, \"Come, the Messenger of Allah will ask forgiveness for you,\" they turn their heads aside and you see them evading while they are arrogant.", "u": "https://quran.com/ar/63/5"}, {"k": "63:6", "s": 63, "a": 6, "sa": "سُورَةُ المُنَافِقُونَ", "se": "Al-Munaafiqoon", "st": "The Hypocrites", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["أستغفرت", "تستغفر", "يغفر"], "ar": "سَوَآءٌ عَلَيْهِمْ أَسْتَغْفَرْتَ لَهُمْ أَمْ لَمْ تَسْتَغْفِرْ لَهُمْ لَن يَغْفِرَ ٱللَّهُ لَهُمْ ۚ إِنَّ ٱللَّهَ لَا يَهْدِى ٱلْقَوْمَ ٱلْفَٰسِقِينَ", "si": "سواء عليهم أستغفرت لهم أم لم تستغفر لهم لن يغفر الله لهم ۚ إن الله لا يهدي القوم الفاسقين", "en": "It is all the same for them whether you ask forgiveness for them or do not ask forgiveness for them; never will Allah forgive them. Indeed, Allah does not guide the defiantly disobedient people.", "u": "https://quran.com/ar/63/6"}, {"k": "64:14", "s": 64, "a": 14, "sa": "سُورَةُ التَّغَابُنِ", "se": "At-Taghaabun", "st": "Mutual Disillusion", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["وتغفروا", "غفور"], "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِنَّ مِنْ أَزْوَٰجِكُمْ وَأَوْلَٰدِكُمْ عَدُوًّۭا لَّكُمْ فَٱحْذَرُوهُمْ ۚ وَإِن تَعْفُوا۟ وَتَصْفَحُوا۟ وَتَغْفِرُوا۟ فَإِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌ", "si": "يا أيها الذين آمنوا إن من أزواجكم وأولادكم عدوا لكم فاحذروهم ۚ وإن تعفوا وتصفحوا وتغفروا فإن الله غفور رحيم", "en": "O you who have believed, indeed, among your wives and your children are enemies to you, so beware of them. But if you pardon and overlook and forgive - then indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/64/14"}, {"k": "64:17", "s": 64, "a": 17, "sa": "سُورَةُ التَّغَابُنِ", "se": "At-Taghaabun", "st": "Mutual Disillusion", "r": "Medinan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["ويغفر"], "ar": "إِن تُقْرِضُوا۟ ٱللَّهَ قَرْضًا حَسَنًۭا يُضَٰعِفْهُ لَكُمْ وَيَغْفِرْ لَكُمْ ۚ وَٱللَّهُ شَكُورٌ حَلِيمٌ", "si": "إن تقرضوا الله قرضا حسنا يضاعفه لكم ويغفر لكم ۚ والله شكور حليم", "en": "If you loan Allah a goodly loan, He will multiply it for you and forgive you. And Allah is Most Appreciative and Forbearing.", "u": "https://quran.com/ar/64/17"}, {"k": "66:1", "s": 66, "a": 1, "sa": "سُورَةُ التَّحۡرِيمِ", "se": "At-Tahrim", "st": "The Prohibition", "r": "Medinan", "c": "Divine Name", "cu": false, "mw": ["غفور"], "ar": "يَٰٓأَيُّهَا ٱلنَّبِىُّ لِمَ تُحَرِّمُ مَآ أَحَلَّ ٱللَّهُ لَكَ ۖ تَبْتَغِى مَرْضَاتَ أَزْوَٰجِكَ ۚ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ", "si": "بسم الله الرحمن الرحيم يا أيها النبي لم تحرم ما أحل الله لك ۖ تبتغي مرضات أزواجك ۚ والله غفور رحيم", "en": "O Prophet, why do you prohibit [yourself from] what Allah has made lawful for you, seeking the approval of your wives? And Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/66/1"}, {"k": "66:8", "s": 66, "a": 8, "sa": "سُورَةُ التَّحۡرِيمِ", "se": "At-Tahrim", "st": "The Prohibition", "r": "Medinan", "c": "Ighfir (Imperative)", "cu": true, "mw": ["واغفر"], "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ تُوبُوٓا۟ إِلَى ٱللَّهِ تَوْبَةًۭ نَّصُوحًا عَسَىٰ رَبُّكُمْ أَن يُكَفِّرَ عَنكُمْ سَيِّـَٔاتِكُمْ وَيُدْخِلَكُمْ جَنَّٰتٍۢ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ يَوْمَ لَا يُخْزِى ٱللَّهُ ٱلنَّبِىَّ وَٱلَّذِينَ ءَامَنُوا۟ مَعَهُۥ ۖ نُورُهُمْ يَسْعَىٰ بَيْنَ أَيْدِيهِمْ وَبِأَيْمَٰنِهِمْ يَقُولُونَ رَبَّنَآ أَتْمِمْ لَنَا نُورَنَا وَٱغْفِرْ لَنَآ ۖ إِنَّكَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ", "si": "يا أيها الذين آمنوا توبوا إلى الله توبة نصوحا عسى ربكم أن يكفر عنكم سيئاتكم ويدخلكم جنات تجري من تحتها الأنهار يوم لا يخزي الله النبي والذين آمنوا معه ۖ نورهم يسعى بين أيديهم وبأيمانهم يقولون ربنا أتمم لنا نورنا واغفر لنا ۖ إنك على كل شيء قدير", "en": "O you who have believed, repent to Allah with sincere repentance. Perhaps your Lord will remove from you your misdeeds and admit you into gardens beneath which rivers flow [on] the Day when Allah will not disgrace the Prophet and those who believed with him. Their light will proceed before them and on their right; they will say, \"Our Lord, perfect for us our light and forgive us. Indeed, You are over all things competent.\"", "u": "https://quran.com/ar/66/8"}, {"k": "67:2", "s": 67, "a": 2, "sa": "سُورَةُ المُلۡكِ", "se": "Al-Mulk", "st": "The Sovereignty", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["الغفور"], "ar": "ٱلَّذِى خَلَقَ ٱلْمَوْتَ وَٱلْحَيَوٰةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًۭا ۚ وَهُوَ ٱلْعَزِيزُ ٱلْغَفُورُ", "si": "الذي خلق الموت والحياة ليبلوكم أيكم أحسن عملا ۚ وهو العزيز الغفور", "en": "[He] who created death and life to test you [as to] which of you is best in deed - and He is the Exalted in Might, the Forgiving -", "u": "https://quran.com/ar/67/2"}, {"k": "67:12", "s": 67, "a": 12, "sa": "سُورَةُ المُلۡكِ", "se": "Al-Mulk", "st": "The Sovereignty", "r": "Meccan", "c": "Maghfirah (Noun)", "cu": true, "mw": ["مغفرة"], "ar": "إِنَّ ٱلَّذِينَ يَخْشَوْنَ رَبَّهُم بِٱلْغَيْبِ لَهُم مَّغْفِرَةٌۭ وَأَجْرٌۭ كَبِيرٌۭ", "si": "إن الذين يخشون ربهم بالغيب لهم مغفرة وأجر كبير", "en": "Indeed, those who fear their Lord unseen will have forgiveness and great reward.", "u": "https://quran.com/ar/67/12"}, {"k": "71:4", "s": 71, "a": 4, "sa": "سُورَةُ نُوحٍ", "se": "Nooh", "st": "Noah", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["يغفر"], "ar": "يَغْفِرْ لَكُم مِّن ذُنُوبِكُمْ وَيُؤَخِّرْكُمْ إِلَىٰٓ أَجَلٍۢ مُّسَمًّى ۚ إِنَّ أَجَلَ ٱللَّهِ إِذَا جَآءَ لَا يُؤَخَّرُ ۖ لَوْ كُنتُمْ تَعْلَمُونَ", "si": "يغفر لكم من ذنوبكم ويؤخركم إلى أجل مسمى ۚ إن أجل الله إذا جاء لا يؤخر ۖ لو كنتم تعلمون", "en": "Allah will forgive you of your sins and delay you for a specified term. Indeed, the time [set by] Allah, when it comes, will not be delayed, if you only knew.' \"", "u": "https://quran.com/ar/71/4"}, {"k": "71:7", "s": 71, "a": 7, "sa": "سُورَةُ نُوحٍ", "se": "Nooh", "st": "Noah", "r": "Meccan", "c": "Ghafara / Yaghfir (Verb)", "cu": false, "mw": ["لتغفر"], "ar": "وَإِنِّى كُلَّمَا دَعَوْتُهُمْ لِتَغْفِرَ لَهُمْ جَعَلُوٓا۟ أَصَٰبِعَهُمْ فِىٓ ءَاذَانِهِمْ وَٱسْتَغْشَوْا۟ ثِيَابَهُمْ وَأَصَرُّوا۟ وَٱسْتَكْبَرُوا۟ ٱسْتِكْبَارًۭا", "si": "وإني كلما دعوتهم لتغفر لهم جعلوا أصابعهم في آذانهم واستغشوا ثيابهم وأصروا واستكبروا استكبارا", "en": "And indeed, every time I invited them that You may forgive them, they put their fingers in their ears, covered themselves with their garments, persisted, and were arrogant with [great] arrogance.", "u": "https://quran.com/ar/71/7"}, {"k": "71:10", "s": 71, "a": 10, "sa": "سُورَةُ نُوحٍ", "se": "Nooh", "st": "Noah", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["استغفروا", "غفارا"], "ar": "فَقُلْتُ ٱسْتَغْفِرُوا۟ رَبَّكُمْ إِنَّهُۥ كَانَ غَفَّارًۭا", "si": "فقلت استغفروا ربكم إنه كان غفارا", "en": "And said, 'Ask forgiveness of your Lord. Indeed, He is ever a Perpetual Forgiver.", "u": "https://quran.com/ar/71/10"}, {"k": "71:28", "s": 71, "a": 28, "sa": "سُورَةُ نُوحٍ", "se": "Nooh", "st": "Noah", "r": "Meccan", "c": "Ighfir (Imperative)", "cu": true, "mw": ["اغفر"], "ar": "رَّبِّ ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِمَن دَخَلَ بَيْتِىَ مُؤْمِنًۭا وَلِلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ وَلَا تَزِدِ ٱلظَّٰلِمِينَ إِلَّا تَبَارًۢا", "si": "رب اغفر لي ولوالدي ولمن دخل بيتي مؤمنا وللمؤمنين والمؤمنات ولا تزد الظالمين إلا تبارا", "en": "My Lord, forgive me and my parents and whoever enters my house a believer and the believing men and believing women. And do not increase the wrongdoers except in destruction.\"", "u": "https://quran.com/ar/71/28"}, {"k": "73:20", "s": 73, "a": 20, "sa": "سُورَةُ المُزَّمِّلِ", "se": "Al-Muzzammil", "st": "The Enshrouded One", "r": "Meccan", "c": "Istighfar (Form X)", "cu": true, "mw": ["واستغفروا", "غفور"], "ar": "۞ إِنَّ رَبَّكَ يَعْلَمُ أَنَّكَ تَقُومُ أَدْنَىٰ مِن ثُلُثَىِ ٱلَّيْلِ وَنِصْفَهُۥ وَثُلُثَهُۥ وَطَآئِفَةٌۭ مِّنَ ٱلَّذِينَ مَعَكَ ۚ وَٱللَّهُ يُقَدِّرُ ٱلَّيْلَ وَٱلنَّهَارَ ۚ عَلِمَ أَن لَّن تُحْصُوهُ فَتَابَ عَلَيْكُمْ ۖ فَٱقْرَءُوا۟ مَا تَيَسَّرَ مِنَ ٱلْقُرْءَانِ ۚ عَلِمَ أَن سَيَكُونُ مِنكُم مَّرْضَىٰ ۙ وَءَاخَرُونَ يَضْرِبُونَ فِى ٱلْأَرْضِ يَبْتَغُونَ مِن فَضْلِ ٱللَّهِ ۙ وَءَاخَرُونَ يُقَٰتِلُونَ فِى سَبِيلِ ٱللَّهِ ۖ فَٱقْرَءُوا۟ مَا تَيَسَّرَ مِنْهُ ۚ وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ وَأَقْرِضُوا۟ ٱللَّهَ قَرْضًا حَسَنًۭا ۚ وَمَا تُقَدِّمُوا۟ لِأَنفُسِكُم مِّنْ خَيْرٍۢ تَجِدُوهُ عِندَ ٱللَّهِ هُوَ خَيْرًۭا وَأَعْظَمَ أَجْرًۭا ۚ وَٱسْتَغْفِرُوا۟ ٱللَّهَ ۖ إِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۢ", "si": "۞ إن ربك يعلم أنك تقوم أدنى من ثلثي الليل ونصفه وثلثه وطائفة من الذين معك ۚ والله يقدر الليل والنهار ۚ علم أن لن تحصوه فتاب عليكم ۖ فاقرءوا ما تيسر من القرآن ۚ علم أن سيكون منكم مرضى ۙ وآخرون يضربون في الأرض يبتغون من فضل الله ۙ وآخرون يقاتلون في سبيل الله ۖ فاقرءوا ما تيسر منه ۚ وأقيموا الصلاة وآتوا الزكاة وأقرضوا الله قرضا حسنا ۚ وما تقدموا لأنفسكم من خير تجدوه عند الله هو خيرا وأعظم أجرا ۚ واستغفروا الله ۖ إن الله غفور رحيم", "en": "Indeed, your Lord knows, [O Muhammad], that you stand [in prayer] almost two thirds of the night or half of it or a third of it, and [so do] a group of those with you. And Allah determines [the extent of] the night and the day. He has known that you [Muslims] will not be able to do it and has turned to you in forgiveness, so recite what is easy [for you] of the Qur'an. He has known that there will be among you those who are ill and others traveling throughout the land seeking [something] of the bounty of Allah and others fighting for the cause of Allah. So recite what is easy from it and establish prayer and give zakah and loan Allah a goodly loan. And whatever good you put forward for yourselves - you will find it with Allah. It is better and greater in reward. And seek forgiveness of Allah. Indeed, Allah is Forgiving and Merciful.", "u": "https://quran.com/ar/73/20"}, {"k": "74:56", "s": 74, "a": 56, "sa": "سُورَةُ المُدَّثِّرِ", "se": "Al-Muddaththir", "st": "The Cloaked One", "r": "Meccan", "c": "Maghfirah (Noun)", "cu": false, "mw": ["المغفرة"], "ar": "وَمَا يَذْكُرُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ ۚ هُوَ أَهْلُ ٱلتَّقْوَىٰ وَأَهْلُ ٱلْمَغْفِرَةِ", "si": "وما يذكرون إلا أن يشاء الله ۚ هو أهل التقوى وأهل المغفرة", "en": "And they will not remember except that Allah wills. He is worthy of fear and adequate for [granting] forgiveness.", "u": "https://quran.com/ar/74/56"}, {"k": "85:14", "s": 85, "a": 14, "sa": "سُورَةُ البُرُوجِ", "se": "Al-Burooj", "st": "The Constellations", "r": "Meccan", "c": "Divine Name", "cu": false, "mw": ["الغفور"], "ar": "وَهُوَ ٱلْغَفُورُ ٱلْوَدُودُ", "si": "وهو الغفور الودود", "en": "And He is the Forgiving, the Affectionate,", "u": "https://quran.com/ar/85/14"}, {"k": "110:3", "s": 110, "a": 3, "sa": "سُورَةُ النَّصۡرِ", "se": "An-Nasr", "st": "Divine Support", "r": "Medinan", "c": "Istighfar (Form X)", "cu": true, "mw": ["واستغفره"], "ar": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا", "si": "فسبح بحمد ربك واستغفره ۚ إنه كان توابا", "en": "Then exalt [Him] with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of repentance.", "u": "https://quran.com/ar/110/3"}];
+
+    const CATEGORIES = [
+      { id: "all", label: "All Verses" },
+      { id: "curated", label: "Curated Highlights" },
+      { id: "Istighfar (Form X)", label: "Istighfar" },
+      { id: "Ighfir (Imperative)", label: "Ighfir" },
+      { id: "Ghufranaka (Dua)", label: "Ghufranaka" },
+      { id: "Maghfirah (Noun)", label: "Maghfirah" },
+      { id: "Ghafara / Yaghfir (Verb)", label: "Ghafara / Yaghfir" },
+      { id: "Divine Name", label: "Divine Names" },
+      { id: "favorites", label: "Favorites" },
+    ];
+
+    const state = {
+      category: "all",
+      search: "",
+      surah: "all",
+      revelation: "all",
+      highlight: true,
+      showEn: true,
+      fontSize: parseFloat(localStorage.getItem("agh_font_size") || "1.72"),
+      favorites: new Set(JSON.parse(localStorage.getItem("agh_favs") || "[]")),
+      theme: localStorage.getItem("agh_theme") || "light",
+      filtered: [],
+      modalIndex: 0,
+      featuredKey: "39:53",
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function stripDiacritics(s) {
+      return (s || "")
+        .replace(/[\u064b-\u065f\u0670\u06d6-\u06ed\u0640\u0671]/g, "")
+        .replace(/[إأآٱ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function highlightArabic(uthmani) {
+      if (!state.highlight) return escapeHtml(uthmani);
+      return uthmani
+        .split(/\s+/)
+        .map((w) => {
+          const clean = stripDiacritics(w);
+          const isMatch = /غ[اوي]?ف[اوي]?ر/.test(clean);
+          return isMatch ? `<span class="hl">${escapeHtml(w)}</span>` : escapeHtml(w);
+        })
+        .join(" ");
+    }
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("agh_theme", theme);
+      const isDark = theme === "dark";
+      $("themeLabel").textContent = isDark ? "Light" : "Dark";
+      $("themeIcon").innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>'
+        : '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>';
+    }
+
+    function applyFontSize(size) {
+      state.fontSize = Math.min(2.6, Math.max(1.25, Math.round(size * 100) / 100));
+      document.documentElement.style.setProperty("--arabic-size", `${state.fontSize}rem`);
+      localStorage.setItem("agh_font_size", String(state.fontSize));
+    }
+
+    function countForCategory(catId) {
+      if (catId === "all") return VERSES.length;
+      if (catId === "curated") return VERSES.filter((v) => v.cu).length;
+      if (catId === "favorites") return VERSES.filter((v) => state.favorites.has(v.k)).length;
+      return VERSES.filter((v) => v.c === catId).length;
+    }
+
+    function renderTabs() {
+      const container = $("categoryTabs");
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = state.category === cat.id ? "active" : "";
+        return `<button class="tab-btn ${active}" data-cat="${cat.id}" role="tab" aria-selected="${state.category === cat.id}">
+          <span>${cat.label}</span>
+          <span class="tab-count">${countForCategory(cat.id)}</span>
+        </button>`;
+      }).join("");
+      container.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          renderTabs();
+          renderVerses();
+        });
+      });
+    }
+
+    function populateSurahFilter() {
+      const seen = new Map();
+      VERSES.forEach((v) => {
+        if (!seen.has(v.s)) seen.set(v.s, `${v.s}. ${v.se} (${v.sa})`);
+      });
+      const sel = $("surahFilter");
+      [...seen.entries()].forEach(([num, label]) => {
+        const opt = document.createElement("option");
+        opt.value = String(num);
+        opt.textContent = label;
+        sel.appendChild(opt);
+      });
+    }
+
+    function getFiltered() {
+      const q = state.search.trim().toLowerCase();
+      const qNorm = stripDiacritics(q);
+      return VERSES.filter((v) => {
+        if (state.category === "curated" && !v.cu) return false;
+        if (state.category === "favorites" && !state.favorites.has(v.k)) return false;
+        if (!["all", "curated", "favorites"].includes(state.category) && v.c !== state.category) return false;
+        if (state.surah !== "all" && String(v.s) !== state.surah) return false;
+        if (state.revelation !== "all" && v.r !== state.revelation) return false;
+        if (q) {
+          const hit =
+            v.k.includes(q) ||
+            v.en.toLowerCase().includes(q) ||
+            v.se.toLowerCase().includes(q) ||
+            v.st.toLowerCase().includes(q) ||
+            v.c.toLowerCase().includes(q) ||
+            stripDiacritics(v.si).includes(qNorm) ||
+            stripDiacritics(v.sa).includes(qNorm);
+          if (!hit) return false;
+        }
+        return true;
+      });
+    }
+
+    function copyVerse(v) {
+      const text = `${v.ar}\n\n"${v.en}"\n— Surah ${v.se} (${v.k}) | ${v.u}`;
+      navigator.clipboard.writeText(text).then(
+        () => showToast(`Copied ${v.se} ${v.k}`),
+        () => showToast("Copy failed")
+      );
+    }
+
+    function toggleFavorite(key) {
+      if (state.favorites.has(key)) {
+        state.favorites.delete(key);
+        showToast("Removed from favorites");
+      } else {
+        state.favorites.add(key);
+        showToast("Saved to favorites");
+      }
+      localStorage.setItem("agh_favs", JSON.stringify([...state.favorites]));
+      renderTabs();
+      renderVerses();
+    }
+
+    function renderFeatured(key) {
+      const v = VERSES.find((x) => x.k === key) || VERSES[0];
+      state.featuredKey = v.k;
+      $("featuredAr").innerHTML = highlightArabic(v.ar);
+      $("featuredEn").textContent = v.en;
+      $("featuredRef").innerHTML = `Surah ${escapeHtml(v.se)} (<bdi dir="rtl">${escapeHtml(v.sa)}</bdi>) &middot; ${v.k} &middot; ${escapeHtml(v.c)}`;
+      $("featuredLink").href = v.u;
+      $("featuredCopy").onclick = () => copyVerse(v);
+    }
+
+    function renderVerses() {
+      const list = getFiltered();
+      state.filtered = list;
+      $("resultsCount").textContent = `Showing ${list.length} of ${VERSES.length} verses`;
+      const grid = $("verseGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty">
+          <div class="empty-ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</div>
+          <p>No verses matched your current filters. Try clearing your search or selecting another category.</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((v, idx) => {
+        const isFav = state.favorites.has(v.k);
+        return `<article class="card" data-key="${v.k}">
+          <div>
+            <div class="card-header">
+              <div class="ref-group">
+                <span class="ayah-badge">${v.k}</span>
+                <span class="surah-label">${escapeHtml(v.se)}</span>
+                <span class="surah-ar">${escapeHtml(v.sa)}</span>
+              </div>
+              <span class="cat-tag">${escapeHtml(v.c)}</span>
+            </div>
+            <p class="arabic">${highlightArabic(v.ar)}</p>
+            <p class="translation">${escapeHtml(v.en)}</p>
+          </div>
+          <div class="card-footer">
+            <div class="meta-mini">
+              <span>${v.r}</span>
+              <span>&middot;</span>
+              <span dir="rtl">${escapeHtml(v.mw.join("، "))}</span>
+            </div>
+            <div class="card-actions">
+              <button class="action-btn ${isFav ? "fav-active" : ""}" data-fav="${v.k}" title="Save to favorites">
+                <svg viewBox="0 0 24 24" fill="${isFav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+              </button>
+              <button class="action-btn" data-focus="${idx}" title="Focus reading mode">Focus</button>
+              <button class="action-btn" data-copy="${idx}" title="Copy verse">Copy</button>
+              <a class="action-btn" href="${v.u}" target="_blank" rel="noopener" title="Open on Quran.com">&nearr;</a>
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+
+      grid.querySelectorAll("[data-fav]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleFavorite(btn.dataset.fav));
+      });
+      grid.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => copyVerse(state.filtered[Number(btn.dataset.copy)]));
+      });
+      grid.querySelectorAll("[data-focus]").forEach((btn) => {
+        btn.addEventListener("click", () => openModal(Number(btn.dataset.focus)));
+      });
+    }
+
+    function openModal(idx) {
+      if (!state.filtered.length) return;
+      state.modalIndex = (idx + state.filtered.length) % state.filtered.length;
+      const v = state.filtered[state.modalIndex];
+      $("modalRef").textContent = v.k;
+      $("modalSurah").innerHTML = `${escapeHtml(v.se)} (<bdi dir="rtl">${escapeHtml(v.sa)}</bdi>)`;
+      $("modalCat").textContent = v.c;
+      $("modalAr").innerHTML = highlightArabic(v.ar);
+      $("modalEn").textContent = v.en;
+      $("modalLink").href = v.u;
+      $("modalFav").textContent = state.favorites.has(v.k) ? "Saved" : "Save";
+      $("modalFav").classList.toggle("fav-active", state.favorites.has(v.k));
+      $("modalCopy").onclick = () => copyVerse(v);
+      $("modalFav").onclick = () => {
+        toggleFavorite(v.k);
+        $("modalFav").textContent = state.favorites.has(v.k) ? "Saved" : "Save";
+        $("modalFav").classList.toggle("fav-active", state.favorites.has(v.k));
+      };
+      $("focusModal").classList.add("open");
+    }
+
+    function closeModal() { $("focusModal").classList.remove("open"); }
+
+    // Wire events
+    $("themeToggle").addEventListener("click", () => applyTheme(state.theme === "light" ? "dark" : "light"));
+    $("fontUp").addEventListener("click", () => applyFontSize(state.fontSize + 0.14));
+    $("fontDown").addEventListener("click", () => applyFontSize(state.fontSize - 0.14));
+    $("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      $("clearSearch").style.display = state.search ? "block" : "none";
+      renderVerses();
+    });
+    $("clearSearch").addEventListener("click", () => {
+      state.search = "";
+      $("searchInput").value = "";
+      $("clearSearch").style.display = "none";
+      renderVerses();
+    });
+    $("surahFilter").addEventListener("change", (e) => { state.surah = e.target.value; renderVerses(); });
+    $("revFilter").addEventListener("change", (e) => { state.revelation = e.target.value; renderVerses(); });
+    $("toggleHighlight").addEventListener("change", (e) => {
+      state.highlight = e.target.checked;
+      renderFeatured(state.featuredKey);
+      renderVerses();
+    });
+    $("toggleTranslation").addEventListener("change", (e) => {
+      state.showEn = e.target.checked;
+      document.body.classList.toggle("hide-en", !state.showEn);
+    });
+    $("shuffleFeatured").addEventListener("click", () => {
+      const pool = VERSES.filter((v) => v.cu);
+      const next = pool[Math.floor(Math.random() * pool.length)];
+      renderFeatured(next.k);
+    });
+    $("randomBtn").addEventListener("click", () => {
+      const idx = Math.floor(Math.random() * Math.max(1, state.filtered.length));
+      openModal(idx);
+    });
+    $("closeModal").addEventListener("click", closeModal);
+    $("focusModal").addEventListener("click", (e) => { if (e.target.id === "focusModal") closeModal(); });
+    $("prevVerse").addEventListener("click", () => openModal(state.modalIndex - 1));
+    $("nextVerse").addEventListener("click", () => openModal(state.modalIndex + 1));
+    document.addEventListener("keydown", (e) => {
+      if (!$("focusModal").classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft") openModal(state.modalIndex - 1);
+      if (e.key === "ArrowRight") openModal(state.modalIndex + 1);
+    });
+
+    // Init
+    applyTheme(state.theme);
+    applyFontSize(state.fontSize);
+    populateSurahFilter();
+    renderTabs();
+    renderFeatured("39:53");
+    renderVerses();
+  </script>
+</body>
+</html>
